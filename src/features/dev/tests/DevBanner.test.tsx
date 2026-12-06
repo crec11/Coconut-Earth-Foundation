@@ -24,7 +24,6 @@ describe('DevBanner', () => {
       'Home',
       'Why it matters',
       'The evidence',
-      'Videos',
       'Overview',
       'Our approach',
       'Progress',
@@ -32,6 +31,7 @@ describe('DevBanner', () => {
       'Support',
       'Due diligence',
       'Downloads',
+      'Videos',
     ]);
   });
 

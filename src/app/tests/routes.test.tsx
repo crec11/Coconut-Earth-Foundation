@@ -42,7 +42,6 @@ describe('appRoutes', () => {
   it.each([
     ['/dev/why-it-matters', 'Why it matters'],
     ['/dev/evidence', 'The evidence'],
-    ['/dev/videos', 'Videos'],
     ['/dev/overview', 'Overview'],
     ['/dev/approach', 'Our approach'],
     ['/dev/progress', 'Progress'],
@@ -50,6 +49,7 @@ describe('appRoutes', () => {
     ['/dev/support', 'Support'],
     ['/dev/due-diligence', 'Due diligence'],
     ['/dev/downloads', 'Downloads'],
+    ['/dev/videos', 'Videos'],
   ])('renders the %s section page', (path, label) => {
     renderAt(path);
 

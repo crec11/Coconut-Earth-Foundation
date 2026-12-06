@@ -22,11 +22,6 @@ export const devPages: readonly DevPageInfo[] = [
     summary: 'What laboratory tests and published research show, and what still needs proving.',
   },
   {
-    id: 'videos',
-    label: 'Videos',
-    summary: 'Short clips of the kiln and the charcoal burning.',
-  },
-  {
     id: 'overview',
     label: 'Overview',
     summary: 'Who is behind the Foundation and what it aims to achieve.',
@@ -60,6 +55,11 @@ export const devPages: readonly DevPageInfo[] = [
     id: 'downloads',
     label: 'Downloads',
     summary: 'The one-pager and full presentation for further detail.',
+  },
+  {
+    id: 'videos',
+    label: 'Videos',
+    summary: 'Short clips of the kiln and the charcoal burning.',
   },
 ];
 

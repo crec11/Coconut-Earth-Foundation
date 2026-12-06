@@ -260,8 +260,8 @@ export function EvidenceSection() {
       <SourceList sources={sources} />
 
       <NextPageCard
-        description="Watch short clips of the kiln and the charcoal burning."
-        pageId="videos"
+        description="Meet the founding team and read the Foundation's mission and initial objective."
+        pageId="overview"
       />
     </>
   );

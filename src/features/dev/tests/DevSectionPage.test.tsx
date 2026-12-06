@@ -18,7 +18,6 @@ const pages = [
     'Charcoal demand is growing, and forests are paying for it.',
   ],
   ['/dev/evidence', 'The evidence', 'What the research shows, and what still needs proving.'],
-  ['/dev/videos', 'Videos', 'See the process and the fuel in action.'],
   ['/dev/overview', 'Overview', 'A model designed for careful evaluation and local adaptation.'],
   [
     '/dev/approach',
@@ -40,8 +39,13 @@ const pages = [
   ['/dev/downloads', 'Downloads', 'Review the available materials.'],
 ] as const;
 
+const allPages = [
+  ...pages,
+  ['/dev/videos', 'Videos', 'See the process and the fuel in action.'],
+] as const;
+
 describe('DevSectionPage', () => {
-  it.each(pages)('renders %s as its own page', (path, label, contentHeading) => {
+  it.each(allPages)('renders %s as its own page', (path, label, contentHeading) => {
     renderDevRoute(path);
 
     expect(screen.getByRole('heading', { level: 1, name: label })).toBeDefined();

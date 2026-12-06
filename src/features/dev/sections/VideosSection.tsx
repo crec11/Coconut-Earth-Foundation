@@ -1,5 +1,4 @@
 import { PanelIntro } from '../../home/components/PanelIntro';
-import { NextPageCard } from '../components/NextPageCard';
 
 // Served by GitHub Pages from the pushed repository, not bundled into the single-file build.
 const videoBaseUrl = 'https://coconutearth.foundation/src/assets';
@@ -59,11 +58,6 @@ export function VideosSection() {
           </li>
         ))}
       </ul>
-
-      <NextPageCard
-        description="Meet the founding team and read the Foundation's mission and initial objective."
-        pageId="overview"
-      />
     </>
   );
 }

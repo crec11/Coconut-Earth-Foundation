@@ -449,6 +449,11 @@
   line-height: 1.1;
 }
 
+.section-page-panel .panel-intro,
+.section-page-panel .panel-lead {
+  max-width: none;
+}
+
 .section-page-panel {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--line);
@@ -550,7 +555,6 @@
 }
 
 .content-block > p {
-  max-width: 52rem;
   margin: 0;
   color: var(--body);
   line-height: 1.7;
@@ -570,7 +574,6 @@
 
 .plain-list {
   display: grid;
-  max-width: 52rem;
   gap: 0.6rem;
   margin: 0.75rem 0 0;
   padding-left: 1.2rem;

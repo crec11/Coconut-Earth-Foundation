@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderDevRoute } from './renderDevRoute';
@@ -96,11 +98,11 @@ describe('The evidence page', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(9);
   });
 
-  it('links on to the videos page', () => {
+  it('links on to the overview page', () => {
     renderDevRoute('/dev/evidence');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/dev/videos');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/dev/overview');
   });
 });
 
@@ -137,11 +139,10 @@ describe('Videos page', () => {
     }
   });
 
-  it('links on to the overview page', () => {
+  it('is the last page, so it has no next-page callout', () => {
     renderDevRoute('/dev/videos');
 
-    const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/dev/overview');
+    expect(screen.queryByRole('complementary', { name: 'Continue exploring' })).toBeNull();
   });
 });
 
@@ -154,4 +155,13 @@ describe('Dev content wording', () => {
       expect(screen.queryByText(/barbecue|bbq/i)).toBeNull();
     },
   );
+});
+
+describe('Dev content layout', () => {
+  it('does not cap the width of body text on the content pages', () => {
+    const css = readFileSync(resolve(__dirname, '../DevLayout.css'), 'utf8');
+
+    expect(css).not.toMatch(/max-width:\s*52rem/);
+    expect(css).toMatch(/\.section-page-panel \.panel-lead\s*\{\s*max-width:\s*none;/);
+  });
 });
