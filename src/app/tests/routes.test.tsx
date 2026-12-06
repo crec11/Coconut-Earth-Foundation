@@ -1,9 +1,16 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { appRoutes } from '../routes';
 
-afterEach(cleanup);
+beforeEach(() => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 function renderAt(path: string) {
   const router = createMemoryRouter(appRoutes, { initialEntries: [path] });
@@ -12,15 +19,19 @@ function renderAt(path: string) {
 }
 
 describe('appRoutes', () => {
-  it('renders the current site at the root path', () => {
+  it('renders the current tabbed site at the root path', () => {
     renderAt('/');
 
     expect(
       screen.getByRole('heading', { level: 1, name: /Protect forests\. ?Share what works\./ }),
     ).toBeDefined();
+    expect(screen.getByRole('tablist')).toBeDefined();
+    expect(
+      screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),
+    ).toBe('/');
   });
 
-  it('renders the dev page at /dev', () => {
+  it('renders the dev home page at /dev', () => {
     renderAt('/dev');
 
     expect(
@@ -28,18 +39,24 @@ describe('appRoutes', () => {
     ).toBeDefined();
   });
 
-  it('redirects unknown paths to the root', () => {
-    const router = renderAt('/does-not-exist');
+  it.each([
+    ['/dev/overview', 'Overview'],
+    ['/dev/approach', 'Our approach'],
+    ['/dev/progress', 'Progress'],
+    ['/dev/impact', 'Impact'],
+    ['/dev/support', 'Support'],
+    ['/dev/due-diligence', 'Due diligence'],
+    ['/dev/downloads', 'Downloads'],
+  ])('renders the %s section page', (path, label) => {
+    renderAt(path);
+
+    expect(screen.getByRole('heading', { level: 1, name: label })).toBeDefined();
+  });
+
+  it.each(['/does-not-exist', '/dev/not-a-page'])('redirects %s to the root', (path) => {
+    const router = renderAt(path);
 
     expect(router.state.location.pathname).toBe('/');
     expect(screen.getByRole('heading', { level: 1, name: /Protect forests\./ })).toBeDefined();
-  });
-
-  it('links the header brand back to the root page', () => {
-    renderAt('/dev');
-
-    expect(
-      screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),
-    ).toBe('/');
   });
 });

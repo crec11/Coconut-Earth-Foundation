@@ -1,11 +1,8 @@
+import { Link } from 'react-router';
 import coconutCanopy from '../../../assets/coconut-canopy.jpg';
+import { devPagePath } from '../devPages';
 
-interface DevHeroProps {
-  onSeePlan: () => void;
-  onSupport: () => void;
-}
-
-export function DevHero({ onSeePlan, onSupport }: DevHeroProps) {
+export function DevHero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -21,12 +18,12 @@ export function DevHero({ onSeePlan, onSupport }: DevHeroProps) {
           results in the open so others can copy what works.
         </p>
         <div className="hero-actions">
-          <button className="primary-button" type="button" onClick={onSeePlan}>
+          <Link className="primary-button" to={devPagePath('approach')}>
             See the plan <span aria-hidden="true">→</span>
-          </button>
-          <button className="secondary-button" type="button" onClick={onSupport}>
+          </Link>
+          <Link className="secondary-button" to={devPagePath('support')}>
             Ways to support
-          </button>
+          </Link>
         </div>
         <p className="hero-founders">
           Founded by Captain Britt Reynolds, a San Diego-born boat captain, and Skipper Eric James

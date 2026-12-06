@@ -1,10 +1,23 @@
 import { Navigate } from 'react-router';
 import type { RouteObject } from 'react-router';
-import { DevPage } from '../features/dev/DevPage';
+import { DevHomePage } from '../features/dev/DevHomePage';
+import { DevLayout } from '../features/dev/DevLayout';
+import { devBasePath, devPages } from '../features/dev/devPages';
+import { DevSectionPage } from '../features/dev/DevSectionPage';
 import { HomePage } from '../features/home/HomePage';
 
 export const appRoutes: RouteObject[] = [
   { path: '/', element: <HomePage /> },
-  { path: '/dev', element: <DevPage /> },
+  {
+    path: devBasePath,
+    element: <DevLayout />,
+    children: [
+      { index: true, element: <DevHomePage /> },
+      ...devPages.map((page) => ({
+        path: page.id,
+        element: <DevSectionPage pageId={page.id} />,
+      })),
+    ],
+  },
   { path: '*', element: <Navigate replace to="/" /> },
 ];
