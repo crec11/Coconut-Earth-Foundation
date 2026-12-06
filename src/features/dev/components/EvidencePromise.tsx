@@ -1,3 +1,6 @@
+import { Link } from 'react-router';
+import { devPagePath } from '../devPages';
+
 const plannedTests = [
   { id: 'heat', label: 'Heat per kilogram' },
   { id: 'burn-time', label: 'Burn time' },
@@ -26,6 +29,9 @@ export function EvidencePromise() {
             <li key={test.id}>{test.label}</li>
           ))}
         </ul>
+        <Link className="section-link" to={devPagePath('evidence')}>
+          See what the evidence shows <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

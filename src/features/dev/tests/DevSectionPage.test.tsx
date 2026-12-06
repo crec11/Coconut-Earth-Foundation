@@ -12,6 +12,13 @@ afterEach(() => {
 });
 
 const pages = [
+  [
+    '/dev/why-it-matters',
+    'Why it matters',
+    'Charcoal demand is growing, and forests are paying for it.',
+  ],
+  ['/dev/evidence', 'The evidence', 'What the research shows, and what still needs proving.'],
+  ['/dev/videos', 'Videos', 'See the process and the fuel in action.'],
   ['/dev/overview', 'Overview', 'A model designed for careful evaluation and local adaptation.'],
   [
     '/dev/approach',
@@ -49,11 +56,13 @@ describe('DevSectionPage', () => {
   });
 
   it('walks through every page using the next-section callouts', () => {
-    const router = renderDevRoute('/dev/overview');
+    const router = renderDevRoute('/dev/why-it-matters');
 
     for (const [nextPath, nextLabel] of pages.slice(1).map(([path, label]) => [path, label])) {
       const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-      fireEvent.click(within(callout).getByRole('button'));
+      const nextControl =
+        within(callout).queryByRole('link') ?? within(callout).getByRole('button');
+      fireEvent.click(nextControl);
 
       expect(router.state.location.pathname).toBe(nextPath);
       expect(screen.getByRole('heading', { level: 1, name: nextLabel })).toBeDefined();

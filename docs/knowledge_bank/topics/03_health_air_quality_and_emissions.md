@@ -19,6 +19,12 @@ factory is based, has a serious air-quality problem. Back to the
 | Up to 4 million deaths a year from indoor air pollution, mostly from cooking with wood, charcoal, coal, dung or kerosene; 3 billion people use these fuels | Forbes clipping, Doc 97, p. 2720 |
 | More than 4 million early deaths a year from *outdoor* air pollution | *Nature* comment (2019), Doc 108, p. 2763 |
 
+**Latest WHO figure (web, checked December 2026):** the current WHO fact sheet estimates household
+air pollution caused about **2.9 million deaths in 2021**, including more than 309,000 children under
+five, and that around 2.1 billion people cook with open fires or inefficient stoves. Use this rather
+than the older binder figures in public material.
+[WHO: Household air pollution fact sheet](https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health)
+
 Regional examples (Doc 139, p. 2938):
 
 - **Central America:** 37,000 premature deaths a year from household air pollution; about 20 million

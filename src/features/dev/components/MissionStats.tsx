@@ -1,9 +1,12 @@
+import { Link } from 'react-router';
+import { devPagePath } from '../devPages';
+
 const missionStats = [
   {
     id: 'global-production',
-    value: '51.2M tonnes',
-    description: 'of charcoal produced worldwide in 2017, up from 37 million tonnes in 2000.',
-    source: 'Nabukalu & Gieré, 2020',
+    value: '54M tonnes',
+    description: 'of charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
+    source: 'FAO',
   },
   {
     id: 'germany-imports',
@@ -50,6 +53,9 @@ export function MissionStats() {
           </li>
         ))}
       </ul>
+      <Link className="section-link" to={devPagePath('why-it-matters')}>
+        Read why it matters <span aria-hidden="true">→</span>
+      </Link>
     </section>
   );
 }

@@ -51,7 +51,7 @@ describe('DevHomePage', () => {
 
     expect(stats).toHaveLength(4);
     stats.forEach((stat) => expect(within(stat).getByText(/^Source:/)).toBeDefined());
-    expect(within(statsSection).getByText('51.2M tonnes')).toBeDefined();
+    expect(within(statsSection).getByText('54M tonnes')).toBeDefined();
   });
 
   it('compares current charcoal practice with the proposed model', () => {
@@ -90,6 +90,9 @@ describe('DevHomePage', () => {
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual([
+      '/dev/why-it-matters',
+      '/dev/evidence',
+      '/dev/videos',
       '/dev/overview',
       '/dev/approach',
       '/dev/progress',
@@ -108,6 +111,17 @@ describe('DevHomePage', () => {
 
     expect(router.state.location.pathname).toBe('/dev/progress');
     expect(screen.getByRole('heading', { level: 1, name: 'Progress' })).toBeDefined();
+  });
+
+  it('links the stats and testing promise to the detailed pages', () => {
+    renderDevRoute('/dev');
+
+    expect(screen.getByRole('link', { name: /Read why it matters/ }).getAttribute('href')).toBe(
+      '/dev/why-it-matters',
+    );
+    expect(
+      screen.getByRole('link', { name: /See what the evidence shows/ }).getAttribute('href'),
+    ).toBe('/dev/evidence');
   });
 
   it('no longer shows the tabbed section on the home page', () => {

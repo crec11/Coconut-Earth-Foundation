@@ -40,6 +40,9 @@ describe('appRoutes', () => {
   });
 
   it.each([
+    ['/dev/why-it-matters', 'Why it matters'],
+    ['/dev/evidence', 'The evidence'],
+    ['/dev/videos', 'Videos'],
     ['/dev/overview', 'Overview'],
     ['/dev/approach', 'Our approach'],
     ['/dev/progress', 'Progress'],

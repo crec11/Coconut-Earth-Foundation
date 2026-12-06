@@ -1,7 +1,9 @@
 import type { HomeTabId } from '../home/homeTabs';
 
+export type DevPageId = 'why-it-matters' | 'evidence' | 'videos' | HomeTabId;
+
 export interface DevPageInfo {
-  id: HomeTabId;
+  id: DevPageId;
   label: string;
   summary: string;
 }
@@ -9,6 +11,21 @@ export interface DevPageInfo {
 export const devBasePath = '/dev';
 
 export const devPages: readonly DevPageInfo[] = [
+  {
+    id: 'why-it-matters',
+    label: 'Why it matters',
+    summary: 'How charcoal demand drives forest loss, harms health, and where coconut shells fit.',
+  },
+  {
+    id: 'evidence',
+    label: 'The evidence',
+    summary: 'What laboratory tests and published research show, and what still needs proving.',
+  },
+  {
+    id: 'videos',
+    label: 'Videos',
+    summary: 'Short clips of the kiln and the charcoal burning.',
+  },
   {
     id: 'overview',
     label: 'Overview',
@@ -46,6 +63,6 @@ export const devPages: readonly DevPageInfo[] = [
   },
 ];
 
-export function devPagePath(id: HomeTabId) {
+export function devPagePath(id: DevPageId) {
   return `${devBasePath}/${id}`;
 }

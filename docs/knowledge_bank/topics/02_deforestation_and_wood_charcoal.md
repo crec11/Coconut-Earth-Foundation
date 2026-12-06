@@ -86,6 +86,24 @@ is linked to forest loss in producer countries. Back to the [knowledge bank over
 - The California wildfire clippings (Doc 132, pp. 2881–2886) support the "no flying embers" safety
   message for parks and campsites.
 
+## Updates from outside the binder (checked December 2026)
+
+These facts come from web sources, not the binder, and are used on the `/dev` site.
+
+- **Newer production figures:** an FAO foresight brief reports global wood charcoal production rising
+  from 36 million tonnes in 1995 to **54 million tonnes in 2019**, with Africa producing nearly 60%.
+  A 2024 peer-reviewed study using FAO data estimates production could be about 70.5 million tonnes,
+  roughly 50% higher than earlier figures.
+- **Charcoal is now regulated in the EU:** WWF's 2018 complaint that charcoal sat outside the EU Timber
+  Regulation is being addressed. The **EU Deforestation Regulation (EUDR)** applies from **30 December
+  2026** for large and medium operators and from 30 June 2027 for micro and small operators. Trade
+  sources list wood charcoal (HS 4402) in its Annex I, so importers must show it is
+  deforestation-free and legal. The European Commission confirmed in May 2026 that there would be no
+  further delay. *Check Annex I on EUR-Lex before citing HS 4402 coverage formally.*
+  - [European Commission: delay until December 2026](https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation)
+  - [Council of the EU: targeted revision adopted (Dec 2025)](https://www.consilium.europa.eu/en/press/press-releases/2025/12/18/deforestation-council-signs-off-targeted-revision-to-simplify-and-postpone-the-regulation/)
+  - [EY: application postponed to 30 December 2026](https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026)
+
 ## Caveats
 
 - Several founder memos repeat statistics without a primary source. For example, "more than 10,000

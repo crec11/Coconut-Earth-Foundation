@@ -22,6 +22,9 @@ describe('DevBanner', () => {
         .map((link) => link.textContent),
     ).toEqual([
       'Home',
+      'Why it matters',
+      'The evidence',
+      'Videos',
       'Overview',
       'Our approach',
       'Progress',

@@ -44,12 +44,14 @@ billions of trees" (Doc 10, pp. 45, 75).
 The binder's collected evidence builds a three-part case:
 
 1. **Wood charcoal drives deforestation.** Global charcoal production rose from 37 million tonnes in
-   2000 to 51.2 million tonnes in 2017, mostly from rudimentary earth kilns with untracked tree
+   2000 to 51.2 million tonnes in 2017 (newer FAO figure: 54 million tonnes in 2019; see topic 02),
+   mostly from rudimentary earth kilns with untracked tree
    felling (Doc 82, pp. 2638–2639). WWF found that over 70% of Germany's barbecue charcoal is
    imported from high-risk countries such as Ukraine, Nigeria and Paraguay (Doc 91, p. 2662).
    → [Deforestation and wood charcoal](topics/02_deforestation_and_wood_charcoal.md)
 2. **Smoke from wood and charcoal harms health.** Household solid-fuel smoke killed an estimated
-   3.5 million people in 2010 (Doc 139, p. 2938); WHO's *Fuel for Life* report is included in full
+   3.5 million people in 2010 (Doc 139, p. 2938); WHO's latest estimate is 2.9 million deaths in 2021
+   (see topic 03). WHO's *Fuel for Life* report is included in full
    (Doc 138). → [Health, air quality and emissions](topics/03_health_air_quality_and_emissions.md)
 3. **Coconut shells are an abundant waste stream.** About 60 million tonnes of coconuts are produced
    worldwide each year (Doc 144, p. 2966), and the shells carbonise into a dense, high-energy

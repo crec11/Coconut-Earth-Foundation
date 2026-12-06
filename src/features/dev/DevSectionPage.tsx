@@ -9,9 +9,13 @@ import { OverviewTab } from '../home/tabs/OverviewTab';
 import { ProgressTab } from '../home/tabs/ProgressTab';
 import { SupportTab } from '../home/tabs/SupportTab';
 import { devPagePath, devPages } from './devPages';
+import type { DevPageId } from './devPages';
+import { EvidenceSection } from './sections/EvidenceSection';
+import { VideosSection } from './sections/VideosSection';
+import { WhyItMattersSection } from './sections/WhyItMattersSection';
 
 interface DevSectionPageProps {
-  pageId: HomeTabId;
+  pageId: DevPageId;
 }
 
 export function DevSectionPage({ pageId }: DevSectionPageProps) {
@@ -22,7 +26,10 @@ export function DevSectionPage({ pageId }: DevSectionPageProps) {
     navigate(devPagePath(id));
   }
 
-  const content: Record<HomeTabId, ReactNode> = {
+  const content: Record<DevPageId, ReactNode> = {
+    'why-it-matters': <WhyItMattersSection />,
+    evidence: <EvidenceSection />,
+    videos: <VideosSection />,
     overview: <OverviewTab onSelectTab={openPage} />,
     approach: <ApproachTab onSelectTab={openPage} />,
     progress: <ProgressTab onSelectTab={openPage} />,
