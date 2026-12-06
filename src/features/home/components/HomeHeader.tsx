@@ -1,7 +1,9 @@
+import { Link } from 'react-router';
+
 export function HomeHeader() {
   return (
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="Coconut Earth Foundation home">
+      <Link className="brand" to="/" aria-label="Coconut Earth Foundation home">
         <span className="brand-mark" aria-hidden="true">
           CE
         </span>
@@ -10,7 +12,7 @@ export function HomeHeader() {
           <br />
           Foundation
         </span>
-      </a>
+      </Link>
       <p className="header-note">Practical action. Verifiable outcomes.</p>
     </header>
   );

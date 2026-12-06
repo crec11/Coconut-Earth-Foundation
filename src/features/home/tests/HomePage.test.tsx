@@ -1,12 +1,17 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HomePage } from '../HomePage';
 
 afterEach(cleanup);
 
+function renderHomePage() {
+  return render(<HomePage />, { wrapper: MemoryRouter });
+}
+
 describe('HomePage', () => {
   it('renders the mission and starts on the overview tab', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const heroHeading = screen.getByRole('heading', {
       level: 1,
@@ -21,14 +26,14 @@ describe('HomePage', () => {
   });
 
   it('places the creator credit at the bottom of the footer', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const footer = screen.getByRole('contentinfo');
     expect(footer.lastElementChild?.textContent).toBe('Website created by Chris Crellin.');
   });
 
   it('switches sections using click and arrow-key navigation', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const overviewTab = screen.getByRole('tab', { name: 'Overview' });
     expect(overviewTab.getAttribute('aria-controls')).toBe(
@@ -67,7 +72,7 @@ describe('HomePage', () => {
   });
 
   it('supports Home and End keyboard shortcuts in the tab list', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const overviewTab = screen.getByRole('tab', { name: 'Overview' });
     fireEvent.keyDown(overviewTab, { key: 'End' });
@@ -82,7 +87,7 @@ describe('HomePage', () => {
   });
 
   it('states that California property terms need confirmation before funding claims', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Progress' }));
     expect(
@@ -97,7 +102,7 @@ describe('HomePage', () => {
   });
 
   it('shows a next-tab callout on each content tab and navigates to the next section', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const tabFlow = [
       ['Overview', 'Our approach'],
@@ -125,7 +130,7 @@ describe('HomePage', () => {
   });
 
   it('scrolls the mission heading into view when a next card is clicked', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const headingContainer = screen.getByRole('heading', {
       name: 'One mission, clearly told.',
@@ -149,7 +154,7 @@ describe('HomePage', () => {
   });
 
   it('provides downloads for the one-pager and full slide deck', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Downloads' }));
 
@@ -171,7 +176,7 @@ describe('HomePage', () => {
   });
 
   it('shows operational details expanded by default', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Our approach' }));
     expect(screen.getByText('Community collection pilot').closest('details')?.open).toBe(true);
@@ -183,7 +188,7 @@ describe('HomePage', () => {
   });
 
   it('shows the factory concept image with its illustrative status', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Our approach' }));
 
@@ -194,7 +199,7 @@ describe('HomePage', () => {
   });
 
   it('shows each founder in a separate photo profile', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     const captainPhoto = screen.getByRole('img', { name: /Captain Britt Reynolds/ });
     const skipperPhoto = screen.getByRole('img', { name: /Skipper Eric James Leitzke/ });
@@ -208,7 +213,7 @@ describe('HomePage', () => {
   });
 
   it('shows health and donation caveats with source links', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Due diligence' }));
 
@@ -226,7 +231,7 @@ describe('HomePage', () => {
   });
 
   it('opens expandable sections by default on every content tab', () => {
-    render(<HomePage />);
+    renderHomePage();
 
     for (const tabName of [
       'Overview',
