@@ -17,7 +17,7 @@ describe('SiteHomePage', () => {
 
     const heroHeading = screen.getByRole('heading', {
       level: 1,
-      name: /Most charcoal starts as a tree\. ?It should start with a coconut shell\./,
+      name: /Most charcoal starts as a tree\. ?The future is coconut shells\./,
     });
     expect(heroHeading.querySelector('br')).not.toBeNull();
     expect(screen.getByText(/testing the results in the open/)).toBeDefined();

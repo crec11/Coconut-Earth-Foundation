@@ -148,6 +148,19 @@ describe('Videos page', () => {
   });
 });
 
+describe('Coconut focus', () => {
+  it.each(['/', '/why-it-matters', '/evidence', '/approach', '/impact', '/support'])(
+    'does not promote other biomass fuels on %s',
+    (path) => {
+      renderRoute(path);
+
+      expect(
+        screen.queryByText(/coffee|rice straw|bamboo|sawdust|bagasse|corn stalks/i),
+      ).toBeNull();
+    },
+  );
+});
+
 describe('Content wording', () => {
   it.each(['/why-it-matters', '/evidence'])(
     'refers to charcoal rather than barbecue charcoal on %s',

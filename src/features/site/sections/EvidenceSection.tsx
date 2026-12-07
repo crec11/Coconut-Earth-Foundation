@@ -54,11 +54,7 @@ const researchFindings = [
   },
   {
     id: 'co-korea',
-    text: 'A 2020 Korean study measured 433 ppm of carbon monoxide from one coconut-shell charcoal sample against 615 ppm from a mixed-hardwood sample, although a bamboo charcoal sample performed better than both.',
-  },
-  {
-    id: 'briquettes',
-    text: 'Rice straw and coconut shell briquettes tested in Indonesia emitted far less nitrogen oxides and carbon monoxide than national limits allow.',
+    text: 'A 2020 Korean study measured 433 ppm of carbon monoxide from one coconut-shell charcoal sample against 615 ppm from a mixed-hardwood sample.',
   },
   {
     id: 'particles',
@@ -73,7 +69,7 @@ const unproven = [
   },
   {
     id: 'emissions',
-    text: 'That it gives off less smoke and carbon monoxide than wood charcoal. One study found less carbon monoxide than from mixed hardwood, but bamboo charcoal did better than both, and the Ghana study measured fine particles above WHO guidelines.',
+    text: 'That it gives off less smoke and carbon monoxide than wood charcoal. One study found less carbon monoxide than from mixed hardwood, but it compared a single sample of each, and the Ghana study measured fine particles above WHO guidelines.',
   },
   {
     id: 'factory',
@@ -98,10 +94,6 @@ const sources: readonly Source[] = [
   {
     id: 'korea',
     text: 'Journal of the Korean Wood Science and Technology (2020), fuel properties and air pollutants of charcoal',
-  },
-  {
-    id: 'yerizam',
-    text: 'Yerizam et al. (2014), NOx and CO emissions of rice straw, coconut shell and bio-briquette combustion',
   },
   {
     id: 'ghana',
