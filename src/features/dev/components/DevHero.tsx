@@ -10,7 +10,7 @@ export function DevHero() {
         <h1 className="hero-title-long" id="hero-title">
           Most charcoal starts as a tree.
           <br />
-          <span>It could start with a coconut shell.</span>
+          <span>It should start with a coconut shell.</span>
         </h1>
         <p className="hero-description">
           Coconut shells are routinely thrown away while forests are cut down for fuel. We are
