@@ -138,14 +138,6 @@
   outline-offset: 3px;
 }
 
-.hero-founders {
-  max-width: 29rem;
-  margin: 1.5rem 0 0;
-  color: #c9d8cd;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
 .mission-stats,
 .model-comparison {
   padding-top: clamp(2.5rem, 6vw, 4.5rem);

@@ -260,8 +260,8 @@ export function EvidenceSection() {
       <SourceList sources={sources} />
 
       <NextPageCard
-        description="Meet the founding team and read the Foundation's mission and initial objective."
-        pageId="overview"
+        description="Meet the founders, Captain Britt Reynolds and Skipper Eric James Leitzke, and read the Foundation's initial objective."
+        pageId="meet-the-team"
       />
     </>
   );

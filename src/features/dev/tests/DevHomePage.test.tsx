@@ -92,7 +92,7 @@ describe('DevHomePage', () => {
     expect(hrefs).toEqual([
       '/dev/why-it-matters',
       '/dev/evidence',
-      '/dev/overview',
+      '/dev/meet-the-team',
       '/dev/approach',
       '/dev/progress',
       '/dev/impact',

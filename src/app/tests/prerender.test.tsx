@@ -9,6 +9,9 @@ describe('pre-rendering', () => {
     expect(html).toContain('Protect forests.');
     expect(html).toContain('Skipper Eric James Leitzke');
     expect(html).toContain('Captain Britt Reynolds');
+    expect(html).toContain('Founded by Captain Britt Reynolds and Skipper Eric James Leitzke.');
+    expect(html).toContain('id="eric-james-leitzke"');
+    expect(html).toContain('eric-james-leitzke-coconut-earth-foundation');
     // Tabs other than the first are hidden but present.
     expect(html).toContain('Funding decisions should account for evidence');
     expect(html).toContain('href="/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf"');
@@ -30,7 +33,7 @@ describe('pre-rendering', () => {
   it('uses real links rather than hash routes', async () => {
     const html = await render('/dev');
 
-    expect(html).toContain('href="/dev/overview"');
+    expect(html).toContain('href="/dev/meet-the-team"');
     expect(html).not.toContain('href="#/');
   });
 

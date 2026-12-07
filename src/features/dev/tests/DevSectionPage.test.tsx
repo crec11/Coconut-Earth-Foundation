@@ -18,7 +18,7 @@ const pages = [
     'Charcoal demand is growing, and forests are paying for it.',
   ],
   ['/dev/evidence', 'The evidence', 'What the research shows, and what still needs proving.'],
-  ['/dev/overview', 'Overview', 'A model designed for careful evaluation and local adaptation.'],
+  ['/dev/meet-the-team', 'Meet the team', 'The founders behind Coconut Earth Foundation.'],
   [
     '/dev/approach',
     'Our approach',
@@ -76,7 +76,7 @@ describe('DevSectionPage', () => {
   });
 
   it('keeps the existing page content, such as the founder profiles', () => {
-    renderDevRoute('/dev/overview');
+    renderDevRoute('/dev/meet-the-team');
 
     expect(screen.getByRole('heading', { name: 'Captain Britt Reynolds' })).toBeDefined();
     expect(screen.getByRole('heading', { name: 'Skipper Eric James Leitzke' })).toBeDefined();

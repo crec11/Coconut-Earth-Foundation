@@ -5,7 +5,7 @@ import { ApproachTab } from '../home/tabs/ApproachTab';
 import { DueDiligenceTab } from '../home/tabs/DueDiligenceTab';
 import { DownloadsTab } from '../home/tabs/DownloadsTab';
 import { ImpactTab } from '../home/tabs/ImpactTab';
-import { OverviewTab } from '../home/tabs/OverviewTab';
+import { MeetTheTeamTab } from '../home/tabs/MeetTheTeamTab';
 import { ProgressTab } from '../home/tabs/ProgressTab';
 import { SupportTab } from '../home/tabs/SupportTab';
 import { devPagePath, devPages } from './devPages';
@@ -30,7 +30,7 @@ export function DevSectionPage({ pageId }: DevSectionPageProps) {
     'why-it-matters': <WhyItMattersSection />,
     evidence: <EvidenceSection />,
     videos: <VideosSection />,
-    overview: <OverviewTab onSelectTab={openPage} />,
+    'meet-the-team': <MeetTheTeamTab onSelectTab={openPage} />,
     approach: <ApproachTab onSelectTab={openPage} />,
     progress: <ProgressTab onSelectTab={openPage} />,
     impact: <ImpactTab onSelectTab={openPage} />,

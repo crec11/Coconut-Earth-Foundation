@@ -22,9 +22,10 @@ export const devPages: readonly DevPageInfo[] = [
     summary: 'What laboratory tests and published research show, and what still needs proving.',
   },
   {
-    id: 'overview',
-    label: 'Overview',
-    summary: 'Who is behind the Foundation and what it aims to achieve.',
+    id: 'meet-the-team',
+    label: 'Meet the team',
+    summary:
+      'Captain Britt Reynolds and Skipper Eric James Leitzke, the founders behind the mission.',
   },
   {
     id: 'approach',

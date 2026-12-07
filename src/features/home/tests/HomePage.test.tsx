@@ -10,7 +10,7 @@ function renderHomePage() {
 }
 
 describe('HomePage', () => {
-  it('renders the mission and starts on the overview tab', () => {
+  it('renders the mission and starts on the meet the team tab', () => {
     renderHomePage();
 
     const heroHeading = screen.getByRole('heading', {
@@ -19,7 +19,7 @@ describe('HomePage', () => {
     });
     expect(heroHeading.querySelector('br')).not.toBeNull();
     expect(screen.queryByRole('button', { name: /Where donor support can help/ })).toBeNull();
-    expect(screen.getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected')).toBe(
+    expect(screen.getByRole('tab', { name: 'Meet the team' }).getAttribute('aria-selected')).toBe(
       'true',
     );
     expect(screen.getByText(/reduce pressure on forests/i)).toBeDefined();
@@ -48,8 +48,8 @@ describe('HomePage', () => {
   it('switches sections using click and arrow-key navigation', () => {
     renderHomePage();
 
-    const overviewTab = screen.getByRole('tab', { name: 'Overview' });
-    expect(overviewTab.getAttribute('aria-controls')).toBe(
+    const teamTab = screen.getByRole('tab', { name: 'Meet the team' });
+    expect(teamTab.getAttribute('aria-controls')).toBe(
       screen.getByRole('tabpanel').getAttribute('id'),
     );
 
@@ -87,16 +87,16 @@ describe('HomePage', () => {
   it('supports Home and End keyboard shortcuts in the tab list', () => {
     renderHomePage();
 
-    const overviewTab = screen.getByRole('tab', { name: 'Overview' });
-    fireEvent.keyDown(overviewTab, { key: 'End' });
+    const teamTab = screen.getByRole('tab', { name: 'Meet the team' });
+    fireEvent.keyDown(teamTab, { key: 'End' });
 
     const downloadsTab = screen.getByRole('tab', { name: 'Downloads' });
     expect(downloadsTab.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(downloadsTab);
 
     fireEvent.keyDown(downloadsTab, { key: 'Home' });
-    expect(overviewTab.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(overviewTab);
+    expect(teamTab.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(teamTab);
   });
 
   it('states that California property terms need confirmation before funding claims', () => {
@@ -118,7 +118,7 @@ describe('HomePage', () => {
     renderHomePage();
 
     const tabFlow = [
-      ['Overview', 'Our approach'],
+      ['Meet the team', 'Our approach'],
       ['Our approach', 'Progress'],
       ['Progress', 'Impact'],
       ['Impact', 'Support'],
@@ -132,7 +132,7 @@ describe('HomePage', () => {
       const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
       expect(screen.getByRole('tabpanel').lastElementChild).toBe(callout);
       expect(within(callout).queryByText('CE')).toBeNull();
-      if (currentTab === 'Overview') {
+      if (currentTab === 'Meet the team') {
         expect(within(callout).getByText('Next: Our approach')).toBeDefined();
         expect(within(callout).getByText(/three stages of the proposed model/)).toBeDefined();
       }
@@ -207,6 +207,38 @@ describe('HomePage', () => {
     expect(screen.getByText(/not a photograph of an operating facility/)).toBeDefined();
   });
 
+  it('names both founders in the hero', () => {
+    renderHomePage();
+
+    expect(
+      screen.getByText('Founded by Captain Britt Reynolds and Skipper Eric James Leitzke.'),
+    ).toBeDefined();
+  });
+
+  it('leads the meet the team tab with the founders rather than a collapsed section', () => {
+    renderHomePage();
+
+    const panel = screen.getByRole('tabpanel');
+    expect(
+      within(panel).getByRole('heading', {
+        level: 2,
+        name: 'The founders behind Coconut Earth Foundation.',
+      }),
+    ).toBeDefined();
+    expect(panel.querySelector('details')).toBeNull();
+
+    const ericProfile = within(panel).getByRole('article', { name: 'Skipper Eric James Leitzke' });
+    expect(ericProfile.id).toBe('eric-james-leitzke');
+
+    const ericPhoto = within(ericProfile).getByRole('img');
+    expect(ericPhoto.getAttribute('alt')).toBe(
+      'Skipper Eric James Leitzke, co-founder of Coconut Earth Foundation, surfing a breaking wave',
+    );
+    expect(ericPhoto.getAttribute('src')).toMatch(/eric-james-leitzke-coconut-earth-foundation/);
+    expect(ericPhoto.getAttribute('width')).toBe('760');
+    expect(ericPhoto.getAttribute('height')).toBe('960');
+  });
+
   it('shows each founder in a separate photo profile', () => {
     renderHomePage();
 
@@ -242,14 +274,7 @@ describe('HomePage', () => {
   it('opens expandable sections by default on every content tab', () => {
     renderHomePage();
 
-    for (const tabName of [
-      'Overview',
-      'Our approach',
-      'Progress',
-      'Impact',
-      'Support',
-      'Due diligence',
-    ]) {
+    for (const tabName of ['Our approach', 'Progress', 'Impact', 'Support', 'Due diligence']) {
       fireEvent.click(screen.getByRole('tab', { name: tabName }));
 
       const disclosures = screen.getByRole('tabpanel').querySelectorAll('details');

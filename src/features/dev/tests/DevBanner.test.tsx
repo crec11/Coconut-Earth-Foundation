@@ -24,7 +24,7 @@ describe('DevBanner', () => {
       'Home',
       'Why it matters',
       'The evidence',
-      'Overview',
+      'Meet the team',
       'Our approach',
       'Progress',
       'Impact',
@@ -46,7 +46,7 @@ describe('DevBanner', () => {
   });
 
   it('appears on every dev page and navigates between them', () => {
-    const router = renderDevRoute('/dev/overview');
+    const router = renderDevRoute('/dev/meet-the-team');
 
     const nav = screen.getByRole('navigation', { name: 'Main' });
     fireEvent.click(within(nav).getByRole('link', { name: 'Downloads' }));

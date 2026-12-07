@@ -1,7 +1,7 @@
 import type { TabItem } from '../../components/ui/Tabs';
 
 export const homeTabs = [
-  { id: 'overview', label: 'Overview' },
+  { id: 'meet-the-team', label: 'Meet the team' },
   { id: 'approach', label: 'Our approach' },
   { id: 'progress', label: 'Progress' },
   { id: 'impact', label: 'Impact' },

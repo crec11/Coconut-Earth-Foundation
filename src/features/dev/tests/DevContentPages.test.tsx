@@ -98,11 +98,11 @@ describe('The evidence page', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(9);
   });
 
-  it('links on to the overview page', () => {
+  it('links on to the meet the team page', () => {
     renderDevRoute('/dev/evidence');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/dev/overview');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/dev/meet-the-team');
   });
 });
 

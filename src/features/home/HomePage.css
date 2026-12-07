@@ -226,6 +226,14 @@
   min-width: 0;
 }
 
+.hero-founders {
+  max-width: 29rem;
+  margin: 1.5rem 0 0;
+  color: #c9d8cd;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
 .purpose-copy {
   margin: 1.4rem 0 0;
   color: var(--body);

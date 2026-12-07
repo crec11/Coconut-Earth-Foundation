@@ -4,7 +4,7 @@ import { ApproachTab } from './tabs/ApproachTab';
 import { DueDiligenceTab } from './tabs/DueDiligenceTab';
 import { DownloadsTab } from './tabs/DownloadsTab';
 import { ImpactTab } from './tabs/ImpactTab';
-import { OverviewTab } from './tabs/OverviewTab';
+import { MeetTheTeamTab } from './tabs/MeetTheTeamTab';
 import { ProgressTab } from './tabs/ProgressTab';
 import { SupportTab } from './tabs/SupportTab';
 import { homeTabs } from './homeTabs';
@@ -17,7 +17,7 @@ interface HomeInformationProps {
 
 export function HomeInformation({ activeTab, onSelectTab }: HomeInformationProps) {
   const tabPanels: Record<HomeTabId, ReactNode> = {
-    overview: <OverviewTab onSelectTab={onSelectTab} />,
+    'meet-the-team': <MeetTheTeamTab onSelectTab={onSelectTab} />,
     approach: <ApproachTab onSelectTab={onSelectTab} />,
     progress: <ProgressTab onSelectTab={onSelectTab} />,
     impact: <ImpactTab onSelectTab={onSelectTab} />,

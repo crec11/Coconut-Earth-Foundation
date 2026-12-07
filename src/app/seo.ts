@@ -1,5 +1,6 @@
 import shareImage from '../assets/coconut-canopy.jpg';
 import { devBasePath, devPagePath, devPages } from '../features/dev/devPages';
+import { founders } from '../features/home/founders';
 
 export const siteUrl = 'https://coconutearth.foundation';
 export const siteName = 'Coconut Earth Foundation';
@@ -13,6 +14,8 @@ export interface SitePage {
   description: string;
   /** Whether search engines may index the page and it belongs in the sitemap. */
   indexable: boolean;
+  /** Whether the page carries the organization and founder structured data. */
+  structuredData?: boolean;
 }
 
 /** Every route that is pre-rendered. Add new routes here so they get their own HTML file. */
@@ -22,8 +25,9 @@ export const sitePages: readonly SitePage[] = [
     outputFile: 'index.html',
     title: 'Coconut Earth Foundation | Protecting forests, starting in Thailand',
     description:
-      "Review the Coconut Earth Foundation's mission, proposed activities, reported progress, impact measures, funding priorities, and due diligence.",
+      'Founded by Captain Britt Reynolds and Skipper Eric James Leitzke, Coconut Earth Foundation works to protect forests by recovering discarded coconut shells. Meet the team and review the mission, progress, and due diligence.',
     indexable: true,
+    structuredData: true,
   },
   // The /dev pages preview the redesign and stay out of search results until it replaces the home page.
   {
@@ -97,7 +101,78 @@ export function buildHeadTags(page: SitePage): string {
     tags.push('<meta name="robots" content="noindex, follow" />');
   }
 
+  if (page.structuredData) {
+    // Escaping "<" keeps the JSON from closing the script element early.
+    const json = JSON.stringify(buildStructuredData()).replaceAll('<', '\\u003c');
+    tags.push(`<script type="application/ld+json">${json}</script>`);
+  }
+
   return tags.join('\n    ');
+}
+
+const organizationId = `${siteUrl}/#organization`;
+
+function founderId(id: string) {
+  return `${siteUrl}/#${id}`;
+}
+
+interface NodeReference {
+  '@id': string;
+}
+
+export interface OrganizationNode extends NodeReference {
+  '@type': 'Organization';
+  name: string;
+  url: string;
+  description: string;
+  founder: NodeReference[];
+}
+
+export interface PersonNode extends NodeReference {
+  '@type': 'Person';
+  name: string;
+  alternateName: readonly string[];
+  jobTitle: string;
+  description: string;
+  image: string;
+  url: string;
+  worksFor: NodeReference;
+}
+
+export interface StructuredData {
+  '@context': 'https://schema.org';
+  '@graph': [OrganizationNode, ...PersonNode[]];
+}
+
+/** Schema.org data linking the Foundation to its founders, for search engines. */
+export function buildStructuredData(): StructuredData {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        name: siteName,
+        url: `${siteUrl}/`,
+        description:
+          'Coconut Earth Foundation works to protect forests by recovering discarded coconut shells, testing soil and tree-restoration approaches, and sharing evidence, starting in Thailand.',
+        founder: founders.map((founder) => ({ '@id': founderId(founder.id) })),
+      },
+      ...founders.map(
+        (founder): PersonNode => ({
+          '@type': 'Person',
+          '@id': founderId(founder.id),
+          name: founder.name,
+          alternateName: founder.alternateNames,
+          jobTitle: founder.role,
+          description: founder.bio,
+          image: new URL(founder.photo, siteUrl).href,
+          url: founderId(founder.id),
+          worksFor: { '@id': organizationId },
+        }),
+      ),
+    ],
+  };
 }
 
 export function buildSitemap(pages: readonly SitePage[], lastModified: string): string {

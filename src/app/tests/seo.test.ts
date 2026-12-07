@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { devPages } from '../../features/dev/devPages';
+import { founders } from '../../features/home/founders';
 import {
   buildHeadTags,
   buildRobotsTxt,
   buildSitemap,
+  buildStructuredData,
   canonicalUrl,
   findSitePage,
   notFoundPage,
@@ -18,8 +20,8 @@ describe('sitePages', () => {
 
     expect(paths).toEqual(['/', '/dev', ...devPages.map((page) => `/dev/${page.id}`)]);
     expect(new Set(sitePages.map((page) => page.outputFile)).size).toBe(sitePages.length);
-    expect(sitePages.find((page) => page.path === '/dev/overview')?.outputFile).toBe(
-      'dev/overview/index.html',
+    expect(sitePages.find((page) => page.path === '/dev/meet-the-team')?.outputFile).toBe(
+      'dev/meet-the-team/index.html',
     );
   });
 
@@ -50,7 +52,9 @@ describe('buildHeadTags', () => {
     const head = buildHeadTags(homePage);
 
     expect(head).toContain(`<title>${homePage.title}</title>`);
-    expect(head).toContain('<meta name="description" content="Review the Coconut Earth');
+    expect(head).toContain(
+      '<meta name="description" content="Founded by Captain Britt Reynolds and Skipper Eric James Leitzke,',
+    );
     expect(head).toContain('<link rel="canonical" href="https://coconutearth.foundation/" />');
     expect(head).toContain('<meta property="og:url" content="https://coconutearth.foundation/" />');
     expect(head).toMatch(
@@ -67,12 +71,12 @@ describe('buildHeadTags', () => {
   });
 
   it('keeps preview pages out of search results', () => {
-    const devOverview = findSitePage('/dev/overview');
-    const head = buildHeadTags(devOverview);
+    const devTeamPage = findSitePage('/dev/meet-the-team');
+    const head = buildHeadTags(devTeamPage);
 
     expect(head).toContain('<meta name="robots" content="noindex, follow" />');
     expect(head).toContain(
-      '<link rel="canonical" href="https://coconutearth.foundation/dev/overview/" />',
+      '<link rel="canonical" href="https://coconutearth.foundation/dev/meet-the-team/" />',
     );
   });
 
@@ -87,6 +91,55 @@ describe('buildHeadTags', () => {
 function head(description: string) {
   return buildHeadTags({ ...homePage, description });
 }
+
+describe('buildStructuredData', () => {
+  it('describes the Foundation and links it to both founders', () => {
+    const data = buildStructuredData();
+    const [organization, ...people] = data['@graph'];
+
+    expect(organization).toMatchObject({
+      '@type': 'Organization',
+      name: 'Coconut Earth Foundation',
+      url: 'https://coconutearth.foundation/',
+    });
+    expect(people.map((person) => person.name)).toEqual(['Britt Reynolds', 'Eric James Leitzke']);
+    expect(organization.founder).toEqual(people.map((person) => ({ '@id': person['@id'] })));
+  });
+
+  it('identifies Eric James Leitzke under the names people search for', () => {
+    const eric = buildStructuredData()['@graph'].find(
+      (node) => node['@id'] === 'https://coconutearth.foundation/#eric-james-leitzke',
+    );
+
+    expect(eric).toMatchObject({
+      '@type': 'Person',
+      name: 'Eric James Leitzke',
+      alternateName: ['Skipper Eric James Leitzke', 'Eric Leitzke'],
+      jobTitle: 'Co-founder',
+      url: 'https://coconutearth.foundation/#eric-james-leitzke',
+      worksFor: { '@id': 'https://coconutearth.foundation/#organization' },
+    });
+    expect(eric?.['@type'] === 'Person' ? eric.image : '').toMatch(
+      /^https:\/\/coconutearth\.foundation\/.*eric-james-leitzke-coconut-earth-foundation/,
+    );
+  });
+
+  it('is added to the home page only, as a JSON-LD script', () => {
+    const homeHead = buildHeadTags(homePage);
+    const json = homeHead.match(/<script type="application\/ld\+json">(.+)<\/script>/)?.[1];
+
+    expect(json).toBeDefined();
+    expect(JSON.parse(json ?? '{}')).toEqual(buildStructuredData());
+    expect(buildHeadTags(findSitePage('/dev/meet-the-team'))).not.toContain('ld+json');
+  });
+
+  it('matches the founders shown on the site', () => {
+    expect(founders.map((founder) => founder.id)).toEqual([
+      'captain-britt-reynolds',
+      'eric-james-leitzke',
+    ]);
+  });
+});
 
 describe('canonicalUrl', () => {
   it('ends directory pages with a slash, as GitHub Pages serves them', () => {

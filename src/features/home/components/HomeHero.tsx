@@ -13,6 +13,9 @@ export function HomeHero() {
         <p className="hero-description">
           Starting in Thailand and built for responsible global replication.
         </p>
+        <p className="hero-founders">
+          Founded by Captain Britt Reynolds and Skipper Eric James Leitzke.
+        </p>
       </div>
       <div className="hero-image">
         <img
