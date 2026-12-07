@@ -19,45 +19,34 @@ function renderAt(path: string) {
 }
 
 describe('appRoutes', () => {
-  it('renders the current tabbed site at the root path', () => {
+  it('renders the site home page at the root path', () => {
     renderAt('/');
-
-    expect(
-      screen.getByRole('heading', { level: 1, name: /Protect forests\. ?Share what works\./ }),
-    ).toBeDefined();
-    expect(screen.getByRole('tablist')).toBeDefined();
-    expect(
-      screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),
-    ).toBe('/');
-  });
-
-  it('renders the dev home page at /dev', () => {
-    renderAt('/dev');
 
     expect(
       screen.getByRole('heading', { level: 1, name: /Most charcoal starts as a tree\./ }),
     ).toBeDefined();
+    expect(screen.queryByRole('tablist')).toBeNull();
   });
 
   it.each([
-    ['/dev/why-it-matters', 'Why it matters'],
-    ['/dev/evidence', 'The evidence'],
-    ['/dev/meet-the-team', 'Meet the team'],
-    ['/dev/approach', 'Our approach'],
-    ['/dev/progress', 'Progress'],
-    ['/dev/impact', 'Impact'],
-    ['/dev/support', 'Support'],
-    ['/dev/due-diligence', 'Due diligence'],
-    ['/dev/downloads', 'Downloads'],
-    ['/dev/videos', 'Videos'],
-  ])('renders the %s section page', (path, label) => {
+    ['/why-it-matters', 'Why it matters'],
+    ['/evidence', 'The evidence'],
+    ['/meet-the-team', 'Meet the team'],
+    ['/approach', 'Our approach'],
+    ['/progress', 'Progress'],
+    ['/impact', 'Impact'],
+    ['/support', 'Support'],
+    ['/due-diligence', 'Due diligence'],
+    ['/downloads', 'Downloads'],
+    ['/videos', 'Videos'],
+  ])('renders the %s page', (path, label) => {
     renderAt(path);
 
     expect(screen.getByRole('heading', { level: 1, name: label })).toBeDefined();
   });
 
-  it.each(['/does-not-exist', '/dev/not-a-page'])(
-    'shows the not-found page at %s without redirecting',
+  it.each(['/does-not-exist', '/dev/evidence'])(
+    'shows the not-found page at %s inside the site layout',
     (path) => {
       const router = renderAt(path);
 
@@ -65,9 +54,8 @@ describe('appRoutes', () => {
       expect(
         screen.getByRole('heading', { level: 1, name: "We couldn't find that page." }),
       ).toBeDefined();
-      expect(screen.getByRole('link', { name: 'Go to the home page' }).getAttribute('href')).toBe(
-        '/',
-      );
+      expect(screen.getByRole('navigation', { name: 'Main' })).toBeDefined();
+      expect(screen.getByRole('contentinfo')).toBeDefined();
     },
   );
 });

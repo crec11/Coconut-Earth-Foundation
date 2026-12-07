@@ -1,0 +1,291 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { cleanup, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderRoute } from './renderRoute';
+
+beforeEach(() => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe('Why it matters page', () => {
+  it('shows the scale of the problem with four facts', () => {
+    renderRoute('/why-it-matters');
+
+    const facts = within(
+      screen.getByRole('list', { name: 'The scale of the problem' }),
+    ).getAllByRole('listitem');
+    expect(facts).toHaveLength(4);
+    expect(screen.getByText('54M tonnes')).toBeDefined();
+    expect(screen.getByText('2.9M')).toBeDefined();
+  });
+
+  it('explains why production damages forests and where charcoal ends up', () => {
+    renderRoute('/why-it-matters');
+
+    expect(
+      screen.getByRole('heading', { name: 'Why charcoal production damages forests' }),
+    ).toBeDefined();
+    expect(screen.getByText('Little reason to replant')).toBeDefined();
+    expect(screen.getByText(/over 70% of the charcoal sold in Germany is/)).toBeDefined();
+    expect(screen.getByText(/EU Deforestation Regulation applies from 30/)).toBeDefined();
+  });
+
+  it('covers health effects and Thailand air quality', () => {
+    renderRoute('/why-it-matters');
+
+    expect(screen.getByText(/about 2.9 million deaths in 2021/)).toBeDefined();
+    expect(screen.getByText(/repeatedly banned outdoor burning/)).toBeDefined();
+  });
+
+  it('lists its sources, linking to the WHO fact sheet', () => {
+    renderRoute('/why-it-matters');
+
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    const whoLink = within(sources).getByRole('link', { name: /World Health Organization/ });
+    expect(whoLink.getAttribute('href')).toBe(
+      'https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health',
+    );
+    expect(whoLink.getAttribute('rel')).toBe('noreferrer');
+  });
+
+  it('links on to the evidence page', () => {
+    renderRoute('/why-it-matters');
+
+    const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByText('Next: The evidence')).toBeDefined();
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/evidence');
+  });
+});
+
+describe('The evidence page', () => {
+  it('shows the SGS laboratory results with their caveat', () => {
+    renderRoute('/evidence');
+
+    const table = screen.getByRole('table', { name: /SGS results/ });
+    expect(within(table).getByText('33.05 MJ/kg (about 7,900 kcal/kg)')).toBeDefined();
+    expect(within(table).getByText('83.12%')).toBeDefined();
+    expect(screen.getByText(/not a test of the Foundation's own fuel/)).toBeDefined();
+  });
+
+  it('compares coconut-shell charcoal with wood charcoal', () => {
+    renderRoute('/evidence');
+
+    const table = screen.getByRole('table', { name: /Typical charcoal analyses/ });
+    expect(within(table).getByRole('rowheader', { name: 'Coconut shell' })).toBeDefined();
+    expect(within(table).getByRole('rowheader', { name: 'Oak' })).toBeDefined();
+    expect(screen.getByText(/It is not automatically better/)).toBeDefined();
+  });
+
+  it('states what has not been shown yet', () => {
+    renderRoute('/evidence');
+
+    const heading = screen.getByRole('heading', { name: 'What has not been shown yet' });
+    const block = heading.closest('section') as HTMLElement;
+    expect(within(block).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(block).getByText(/not yet been independently tested/)).toBeDefined();
+  });
+
+  it('lists the planned independent tests', () => {
+    renderRoute('/evidence');
+
+    const table = screen.getByRole('table', { name: 'Proposed test program' });
+    expect(within(table).getAllByRole('row')).toHaveLength(9);
+  });
+
+  it('links on to the meet the team page', () => {
+    renderRoute('/evidence');
+
+    const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/meet-the-team');
+  });
+});
+
+describe('Videos page', () => {
+  const videoBase = 'https://coconutearth.foundation/src/assets';
+
+  it('plays all four videos from the GitHub repository rather than the bundle', () => {
+    renderRoute('/videos');
+
+    const players = document.querySelectorAll('video');
+    expect(Array.from(players).map((player) => player.getAttribute('src'))).toEqual([
+      `${videoBase}/kiln.mp4`,
+      `${videoBase}/burning_log_1.mp4`,
+      `${videoBase}/burning_log_2.mp4`,
+      `${videoBase}/burning_square.mp4`,
+    ]);
+    players.forEach((player) => {
+      expect(player.hasAttribute('controls')).toBe(true);
+      expect(player.getAttribute('preload')).toBe('metadata');
+    });
+  });
+
+  it('gives each video an accessible name and a visible title', () => {
+    renderRoute('/videos');
+
+    for (const title of [
+      'Kiln',
+      'Burning log, clip 1',
+      'Burning log, clip 2',
+      'Burning square briquette',
+    ]) {
+      expect(screen.getByRole('heading', { level: 3, name: title })).toBeDefined();
+      expect(document.querySelector(`video[aria-label="${title}"]`)).not.toBeNull();
+    }
+  });
+
+  it('is the last page, so it has no next-page callout', () => {
+    renderRoute('/videos');
+
+    expect(screen.queryByRole('complementary', { name: 'Continue exploring' })).toBeNull();
+  });
+});
+
+describe('Content wording', () => {
+  it.each(['/why-it-matters', '/evidence'])(
+    'refers to charcoal rather than barbecue charcoal on %s',
+    (path) => {
+      renderRoute(path);
+
+      expect(screen.queryByText(/barbecue|bbq/i)).toBeNull();
+    },
+  );
+});
+
+describe('Content layout', () => {
+  it('does not cap the width of body text on the content pages', () => {
+    const css = readFileSync(resolve(__dirname, '../SiteLayout.css'), 'utf8');
+
+    expect(css).not.toMatch(/max-width:\s*52rem/);
+    expect(css).toMatch(/\.section-page-panel \.panel-lead\s*\{\s*max-width:\s*none;/);
+  });
+});
+
+describe('Meet the team page', () => {
+  it('leads with the founders rather than a collapsed section', () => {
+    renderRoute('/meet-the-team');
+
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'The founders behind Coconut Earth Foundation.',
+      }),
+    ).toBeDefined();
+    expect(screen.getByRole('main').querySelector('details')).toBeNull();
+    expect(screen.getByText(/majority of incoming support/).textContent).toMatch(
+      /^The mission is currently self-funded/,
+    );
+  });
+
+  it("gives Eric's profile an anchor, descriptive alt text and a cropped, named photo", () => {
+    renderRoute('/meet-the-team');
+
+    const ericProfile = screen.getByRole('article', { name: 'Skipper Eric James Leitzke' });
+    expect(ericProfile.id).toBe('eric-james-leitzke');
+
+    const photo = within(ericProfile).getByRole('img');
+    expect(photo.getAttribute('alt')).toBe(
+      'Skipper Eric James Leitzke, co-founder of Coconut Earth Foundation, surfing a breaking wave',
+    );
+    expect(photo.getAttribute('src')).toMatch(/eric-james-leitzke-coconut-earth-foundation/);
+    expect(photo.getAttribute('width')).toBe('620');
+    expect(photo.getAttribute('height')).toBe('775');
+  });
+
+  it('shows Captain Britt Reynolds in a separate profile', () => {
+    renderRoute('/meet-the-team');
+
+    const brittProfile = screen.getByRole('article', { name: 'Captain Britt Reynolds' });
+    expect(brittProfile.id).toBe('captain-britt-reynolds');
+    expect(within(brittProfile).getByRole('img').getAttribute('alt')).toMatch(
+      /^Captain Britt Reynolds, co-founder of Coconut Earth Foundation/,
+    );
+  });
+});
+
+describe('Our approach page', () => {
+  it('shows the factory concept image with its illustrative status', () => {
+    renderRoute('/approach');
+
+    expect(
+      screen.getByRole('img', { name: /Illustrative layout of a small coconut-shell charcoal/ }),
+    ).toBeDefined();
+    expect(screen.getByText(/not a photograph of an operating facility/)).toBeDefined();
+    expect(screen.getByText(/prioritize fallen or discarded coconuts/)).toBeDefined();
+  });
+});
+
+describe('Progress page', () => {
+  it('states that California property terms need confirmation before funding claims', () => {
+    renderRoute('/progress');
+
+    expect(
+      screen.getByText('California site status needs confirmation').closest('details')?.open,
+    ).toBe(true);
+    expect(
+      screen.getByText(
+        /Confirmation of the site's current status and terms is required before any public statement or funding decision relies on the property/,
+      ),
+    ).toBeDefined();
+  });
+});
+
+describe('Due diligence page', () => {
+  it('shows health and donation caveats with source links', () => {
+    renderRoute('/due-diligence');
+
+    expect(screen.getByText(/not evidence of Coconut Earth Foundation outcomes/)).toBeDefined();
+    expect(
+      screen
+        .getByRole('link', { name: /World Health Organization: Household air pollution/ })
+        .getAttribute('href'),
+    ).toBe('https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health');
+    expect(
+      screen.getByText(
+        /Tax-exempt status and the deductibility of contributions have not been confirmed/,
+      ),
+    ).toBeDefined();
+  });
+
+  it('links to the funding priorities', () => {
+    renderRoute('/due-diligence');
+
+    expect(
+      screen.getByRole('link', { name: 'Review funding priorities' }).getAttribute('href'),
+    ).toBe('/support');
+  });
+});
+
+describe('Downloads page', () => {
+  it('serves the one-pager and full slide deck from the site', () => {
+    renderRoute('/downloads');
+
+    const onePagerLink = screen.getByRole('link', { name: 'Download One-pager PDF' });
+    const slideDeckLink = screen.getByRole('link', { name: 'Download Full slide deck PDF' });
+
+    expect(onePagerLink.getAttribute('download')).toBe('coconut-earth-foundation-one-pager.pdf');
+    expect(onePagerLink.getAttribute('href')).toBe('/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf');
+    expect(slideDeckLink.getAttribute('download')).toBe(
+      'coconut-earth-foundation-full-slide-deck.pdf',
+    );
+    expect(slideDeckLink.getAttribute('href')).toBe('/docs/pdf/CEF_Donor_Full_Presentation.pdf');
+  });
+});
+
+describe('Expandable sections', () => {
+  it.each(['/approach', '/progress', '/impact', '/support', '/due-diligence'])(
+    'are open by default on %s',
+    (path) => {
+      renderRoute(path);
+
+      const disclosures = screen.getByRole('main').querySelectorAll('details');
+      expect(disclosures.length).toBeGreaterThan(0);
+      disclosures.forEach((disclosure) => expect(disclosure.open).toBe(true));
+    },
+  );
+});

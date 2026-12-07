@@ -1,23 +1,21 @@
 import type { RouteObject } from 'react-router';
-import { DevHomePage } from '../features/dev/DevHomePage';
-import { DevLayout } from '../features/dev/DevLayout';
-import { devBasePath, devPages } from '../features/dev/devPages';
-import { DevSectionPage } from '../features/dev/DevSectionPage';
-import { HomePage } from '../features/home/HomePage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
+import { SectionPage } from '../features/site/SectionPage';
+import { sections } from '../features/site/sectionList';
+import { SiteHomePage } from '../features/site/SiteHomePage';
+import { SiteLayout } from '../features/site/SiteLayout';
 
 export const appRoutes: RouteObject[] = [
-  { path: '/', element: <HomePage /> },
   {
-    path: devBasePath,
-    element: <DevLayout />,
+    path: '/',
+    element: <SiteLayout />,
     children: [
-      { index: true, element: <DevHomePage /> },
-      ...devPages.map((page) => ({
-        path: page.id,
-        element: <DevSectionPage pageId={page.id} />,
+      { index: true, element: <SiteHomePage /> },
+      ...sections.map((section) => ({
+        path: section.id,
+        element: <SectionPage sectionId={section.id} />,
       })),
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
-  { path: '*', element: <NotFoundPage /> },
 ];

@@ -15,8 +15,5 @@ describe('NotFoundPage', () => {
     expect(screen.getByRole('link', { name: 'Go to the home page' }).getAttribute('href')).toBe(
       '/',
     );
-    expect(
-      screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),
-    ).toBe('/');
   });
 });

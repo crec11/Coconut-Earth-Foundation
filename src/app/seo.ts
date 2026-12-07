@@ -1,6 +1,7 @@
 import shareImage from '../assets/coconut-canopy.jpg';
-import { devBasePath, devPagePath, devPages } from '../features/dev/devPages';
-import { founders } from '../features/home/founders';
+import { founders } from '../features/site/founders';
+import { sectionPath, sections } from '../features/site/sectionList';
+import type { SectionId } from '../features/site/sectionList';
 
 export const siteUrl = 'https://coconutearth.foundation';
 export const siteName = 'Coconut Earth Foundation';
@@ -18,6 +19,17 @@ export interface SitePage {
   structuredData?: boolean;
 }
 
+/** Search titles that differ from "<page label> | Coconut Earth Foundation". */
+const sectionTitles: Partial<Record<SectionId, string>> = {
+  'meet-the-team': `Meet the founders: Eric James Leitzke and Captain Britt Reynolds | ${siteName}`,
+};
+
+/** Search descriptions that differ from the page summary. */
+const sectionDescriptions: Partial<Record<SectionId, string>> = {
+  'meet-the-team':
+    "Meet Coconut Earth Foundation's co-founders, Skipper Eric James Leitzke and Captain Britt Reynolds, and the forest-protection mission they are beginning in Thailand.",
+};
+
 /** Every route that is pre-rendered. Add new routes here so they get their own HTML file. */
 export const sitePages: readonly SitePage[] = [
   {
@@ -29,20 +41,13 @@ export const sitePages: readonly SitePage[] = [
     indexable: true,
     structuredData: true,
   },
-  // The /dev pages preview the redesign and stay out of search results until it replaces the home page.
-  {
-    path: devBasePath,
-    outputFile: 'dev/index.html',
-    title: `Site preview | ${siteName}`,
-    description: 'A preview of the redesigned Coconut Earth Foundation website.',
-    indexable: false,
-  },
-  ...devPages.map((page) => ({
-    path: devPagePath(page.id),
-    outputFile: `${devPagePath(page.id).slice(1)}/index.html`,
-    title: `${page.label} | ${siteName}`,
-    description: page.summary,
-    indexable: false,
+  ...sections.map((section) => ({
+    path: sectionPath(section.id),
+    outputFile: `${section.id}/index.html`,
+    title: sectionTitles[section.id] ?? `${section.label} | ${siteName}`,
+    description: sectionDescriptions[section.id] ?? section.summary,
+    indexable: true,
+    structuredData: section.id === 'meet-the-team',
   })),
 ];
 
@@ -112,8 +117,9 @@ export function buildHeadTags(page: SitePage): string {
 
 const organizationId = `${siteUrl}/#organization`;
 
+/** Each founder's profile on the team page; also identifies them in the structured data. */
 function founderId(id: string) {
-  return `${siteUrl}/#${id}`;
+  return `${siteUrl}${sectionPath('meet-the-team')}/#${id}`;
 }
 
 interface NodeReference {
@@ -158,19 +164,17 @@ export function buildStructuredData(): StructuredData {
           'Coconut Earth Foundation works to protect forests by recovering discarded coconut shells, testing soil and tree-restoration approaches, and sharing evidence, starting in Thailand.',
         founder: founders.map((founder) => ({ '@id': founderId(founder.id) })),
       },
-      ...founders.map(
-        (founder): PersonNode => ({
-          '@type': 'Person',
-          '@id': founderId(founder.id),
-          name: founder.name,
-          alternateName: founder.alternateNames,
-          jobTitle: founder.role,
-          description: founder.bio,
-          image: new URL(founder.photo, siteUrl).href,
-          url: founderId(founder.id),
-          worksFor: { '@id': organizationId },
-        }),
-      ),
+      ...founders.map((founder): PersonNode => ({
+        '@type': 'Person',
+        '@id': founderId(founder.id),
+        name: founder.name,
+        alternateName: founder.alternateNames,
+        jobTitle: founder.role,
+        description: founder.bio,
+        image: new URL(founder.photo, siteUrl).href,
+        url: founderId(founder.id),
+        worksFor: { '@id': organizationId },
+      })),
     ],
   };
 }

@@ -1,0 +1,22 @@
+{
+  "description": "Generated files and folders in the repository root. clean-build.mjs deletes them before each build; a test checks every pre-rendered page is listed.",
+  "paths": [
+    "index.html",
+    "404.html",
+    "robots.txt",
+    "sitemap.xml",
+    "assets",
+    "why-it-matters",
+    "evidence",
+    "meet-the-team",
+    "approach",
+    "progress",
+    "impact",
+    "support",
+    "due-diligence",
+    "downloads",
+    "videos",
+    "dev",
+    ".ssr"
+  ]
+}

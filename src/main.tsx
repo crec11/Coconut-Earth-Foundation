@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { legacyRedirectPath } from './app/legacyRedirect';
 import './styles/global.css';
 
 const rootElement = document.getElementById('root');
@@ -15,11 +16,11 @@ const app = (
   </StrictMode>
 );
 
-// Older links used hash routes such as /#/dev/overview; move them to the real address.
-const legacyHashPath = window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : null;
+// Old hash routes, /dev preview pages and renamed pages move to their current address.
+const redirectPath = legacyRedirectPath(window.location);
 
-if (legacyHashPath) {
-  window.history.replaceState(null, '', legacyHashPath);
+if (redirectPath) {
+  window.history.replaceState(null, '', redirectPath);
   // The pre-rendered markup belongs to a different page, so render from scratch.
   rootElement.replaceChildren();
   createRoot(rootElement).render(app);

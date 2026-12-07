@@ -1,16 +1,16 @@
 # Repository guide
- 
+
 ## Commands
- 
+
 - Use Yarn as the package manager for dependency installation and project scripts; do not substitute npm or pnpm.
 - Use Vite for development and production builds.
 - The production build pre-renders every route to static HTML so search engines can read the content without running JavaScript. `yarn build` clears the previous output, builds the client into the repository root, builds `src/entry-server.tsx` into `.ssr/`, and runs `scripts/prerender.mjs`. That script writes one HTML file per route, plus `404.html`, `robots.txt` and `sitemap.xml`.
-- GitHub Pages serves the `main` branch from the repository root, so commit the build output (`index.html`, `404.html`, `assets/`, `dev/`, `robots.txt`, `sitemap.xml`) along with source changes.
-- Use real paths for routes (browser routing), never hash routes. Register every new route in `sitePages` in `src/app/seo.ts` with its title, description and whether it may be indexed; routes left out are not pre-rendered.
+- GitHub Pages serves the `main` branch from the repository root, so commit the build output (`index.html`, `404.html`, `assets/`, one folder per page such as `meet-the-team/`, `robots.txt`, `sitemap.xml`) along with source changes. Every generated path must be listed in `scripts/build-outputs.json` so the next build clears it.
+- Use real paths for routes (browser routing), never hash routes. Pages are listed in `src/features/site/sectionList.ts`; `src/app/seo.ts` turns them into pre-rendered pages with titles and descriptions. Link between pages with `Link`/`NavLink` rather than buttons so search engines can follow them.
 - Use the project's ESLint configuration to lint changes. Fix lint errors rather than suppressing or bypassing rules.
 - Follow the repository's formatting configuration strictly. Format changed files and do not bypass formatting rules.
 - Before running a command, check the project scripts and configuration for the correct command rather than guessing script names.
- 
+
 ## Project layout
 
 Use a feature-oriented structure for the React application. Keep shared application setup and reusable code separate from feature-specific code, and avoid creating empty or unnecessary directories.
@@ -32,7 +32,7 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 │   └── main.tsx            # Browser entry point (hydrates the pre-rendered HTML)
 ├── scripts/                # Build scripts (clean-build.mjs, prerender.mjs)
 ├── index.html, 404.html    # Generated pre-rendered pages (committed for GitHub Pages)
-├── assets/, dev/           # Generated scripts, styles, images and pages (committed)
+├── assets/, <page>/        # Generated scripts, styles, images and one folder per page (committed)
 ├── robots.txt, sitemap.xml # Generated (committed)
 ├── vite.config.ts
 ├── eslint.config.js
@@ -49,11 +49,13 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 ## Website Design Guidelines
 
 ### Design Philosophy
+
 Build polished, modern, production-quality interfaces. Prioritize clarity, consistency, usability, and visual hierarchy over decoration.
 
 The interface should feel like a carefully designed commercial SaaS product, not a generic AI-generated dashboard.
 
 ### Visual Design
+
 - Use a consistent 4px or 8px spacing system.
 - Establish a clear typography hierarchy with defined sizes, weights, and line heights.
 - Use a restrained color palette with semantic colors for success, warning, error, and information.
@@ -62,6 +64,7 @@ The interface should feel like a carefully designed commercial SaaS product, not
 - Avoid excessive gradients, glassmorphism, oversized cards, and unnecessary decorative elements.
 
 ### Layout
+
 - Use responsive grid and flex layouts.
 - Align components consistently.
 - Prefer information-dense but readable layouts for desktop applications.
@@ -69,6 +72,7 @@ The interface should feel like a carefully designed commercial SaaS product, not
 - Avoid horizontal scrolling except where appropriate for data tables.
 
 ### Components
+
 - Build reusable components with consistent variants and interaction states.
 - Every interactive element must support hover, focus, disabled, and loading states where applicable.
 - Forms must have clear labels, validation, and error feedback.
@@ -76,6 +80,7 @@ The interface should feel like a carefully designed commercial SaaS product, not
 - Use established interaction patterns instead of inventing unconventional controls.
 
 ### Accessibility
+
 - Target WCAG 2.2 AA.
 - Support keyboard navigation and visible focus indicators.
 - Use semantic HTML.
@@ -83,6 +88,7 @@ The interface should feel like a carefully designed commercial SaaS product, not
 - Respect reduced-motion preferences.
 
 ### Interaction Design
+
 - Provide immediate feedback for user actions.
 - Use subtle animations only when they communicate state or improve comprehension.
 - Avoid unnecessary modals and interruptions.
@@ -90,6 +96,7 @@ The interface should feel like a carefully designed commercial SaaS product, not
 - Make destructive actions clear and appropriately confirmable.
 
 ### Agent Workflow
+
 1. Review these guidelines before designing a page.
 2. Identify the page's primary user goal.
 3. Establish the information hierarchy and layout.
@@ -99,16 +106,16 @@ The interface should feel like a carefully designed commercial SaaS product, not
 7. Check accessibility and consistency before declaring completion.
 
 ### Reference Systems
+
 - IBM Carbon: https://carbondesignsystem.com/
 - Atlassian Design: https://atlassian.design/
 - Nielsen Norman Group: https://www.nngroup.com/
 - shadcn/ui: https://ui.shadcn.com/
 
 Do not blindly copy reference websites. Extract their underlying principles and apply them consistently to the application's requirements.
- 
 
 ## Coding conventions
- 
+
 - Use TypeScript and `.tsx` for React components; avoid `any` and model component props, state, and API data with explicit types.
 - Write function components and use React hooks for stateful behavior. Call hooks only at the top level of components or custom hooks.
 - Use PascalCase for component names and component files, and `use`-prefixed camelCase names for custom hooks. Keep a component's filename aligned with its exported component.
@@ -121,11 +128,10 @@ Do not blindly copy reference websites. Extract their underlying principles and 
 - Use semantic HTML and accessible names for controls; prefer native elements over custom interactive elements when possible.
 - Follow the existing styling approach and design tokens. Do not introduce a new styling library or convention without a clear need.
 - Add comments only when they clarify non-obvious intent; keep code and names self-explanatory where possible.
- 
+
 ## Verification
- 
+
 - Create or update tests for every task; tests are required, not optional.
 - Run the relevant tests and wait for them to finish. A task is not complete until the tests pass.
 - Also run the applicable ESLint, formatting, and Vite production-build checks for the changes. Verify that the production build writes an HTML file for every route in `sitePages`, with the page content in the markup.
 - If a required check cannot be run or fails, report that clearly; do not mark the task complete.
-
