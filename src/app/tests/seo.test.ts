@@ -111,6 +111,7 @@ describe('buildStructuredData', () => {
     });
     expect(people.map((person) => person.name)).toEqual(['Britt Reynolds', 'Eric James Leitzke']);
     expect(organization.founder).toEqual(people.map((person) => ({ '@id': person['@id'] })));
+    expect(organization.sameAs).toEqual(['https://www.instagram.com/coconutearthfoundation/']);
   });
 
   it('identifies Eric James Leitzke by his names and points to his team page profile', () => {

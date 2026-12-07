@@ -4,22 +4,21 @@ import { SectionIntro } from '../components/SectionIntro';
 
 const progressItems = [
   {
-    status: 'In development',
+    status: 'Under construction',
     title: 'Thailand eco-factory',
-    description:
-      "The factory forms part of the Foundation's self-funded mission. Its current operating arrangements and readiness for production require confirmation.",
+    description: 'The eco-factory in Thailand is being built and is not yet producing charcoal.',
   },
   {
-    status: 'In progress',
+    status: 'Not yet tested',
     title: 'Gas handling and recovery',
     description:
-      'Construction and testing are reported to be underway. The current commissioning status and independent emissions results require confirmation.',
+      "Equipment to capture the factory's gases and reuse them for heat is being built with the factory. It will be tested independently, including for emissions, once the factory is running.",
   },
   {
-    status: 'Proposed',
+    status: 'Site purchased',
     title: 'California research and restoration',
     description:
-      'Plans for a greenhouse, nursery, soil studies, and restoration remain proposals that depend on site feasibility, approvals, and program budgets.',
+      'The headquarters site in El Cajon has been purchased. The greenhouse, nursery, soil studies, and restoration work planned there have not started and still need permits and budgets.',
   },
 ];
 
@@ -28,8 +27,8 @@ export function ProgressSection() {
     <>
       <SectionIntro
         eyebrow="Current activity and plans"
-        lead="Construction and testing are reported to be underway in Thailand, while California greenhouse, nursery, and restoration work remains proposed. The status labels distinguish reported activity from future plans."
-        title="The program includes reported activity and proposals that have not yet begun."
+        lead="The eco-factory in Thailand is under construction, and the California headquarters site has been purchased. The research and restoration programs planned for California have not started yet."
+        title="Building in Thailand, preparing in California."
       />
       <div className="progress-grid">
         {progressItems.map((item) => (
@@ -40,17 +39,15 @@ export function ProgressSection() {
           </article>
         ))}
       </div>
-      <Disclosure summary="California site status needs confirmation">
+      <Disclosure summary="California headquarters">
         <p>
-          Descriptions of the California site's ownership and lease status differ. Confirmation of
-          the site's current status and terms is required before any public statement or funding
-          decision relies on the property.
+          The headquarters is a site of about seven acres in El Cajon, California, which has been
+          purchased.
         </p>
         <p>
-          The proposed site could accommodate a greenhouse of about 2,000 square feet, nursery and
-          soil studies, restoration trials, meetings, and research coordination. Its feasibility,
-          water supply, access, permitted uses, operating costs, and required approvals still need
-          to be established.
+          Plans for the site include a greenhouse of about 2,000 square feet, nursery and soil
+          studies, restoration trials, meetings, and research coordination. Each of these still
+          needs county permits, a water supply, and an approved operating budget before it begins.
         </p>
       </Disclosure>
       <NextPageCard

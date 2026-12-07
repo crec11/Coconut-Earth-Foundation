@@ -42,7 +42,8 @@ export const sections: readonly SectionInfo[] = [
   {
     id: 'progress',
     label: 'Progress',
-    summary: 'What is reported to be underway in Thailand, and what is still proposed.',
+    summary:
+      'The Thailand eco-factory under construction and the newly purchased California headquarters.',
   },
   {
     id: 'impact',

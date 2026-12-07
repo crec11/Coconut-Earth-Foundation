@@ -62,22 +62,22 @@ const researchFindings = [
   },
   {
     id: 'particles',
-    text: 'A 2020 study in Ghana found elevated fine particles when burning coconut waste, a reminder that no biomass fuel is pollution-free.',
+    text: 'A 2020 study in Ghana burned raw and charred coconut husks and shells and measured fine particles (PM2.5) and carbon monoxide above the WHO 24-hour air quality guideline. Coconut-based fuel still produces smoke and needs ventilation.',
   },
 ];
 
 const unproven = [
   {
     id: 'hotter',
-    text: 'That coconut-shell charcoal burns hotter than every wood charcoal. Good hardwood charcoal can match or exceed it.',
+    text: 'That coconut-shell charcoal burns hotter than hardwood charcoal. Published heating values for coconut-shell charcoal, about 24 to 37 MJ/kg, overlap with those of good hardwood charcoal, so it depends on the product.',
   },
   {
     id: 'emissions',
-    text: 'That it always produces lower emissions when burned. The evidence so far comes from a small number of comparisons.',
+    text: 'That it gives off less smoke and carbon monoxide than wood charcoal. One study found less carbon monoxide than from mixed hardwood, but bamboo charcoal did better than both, and the Ghana study measured fine particles above WHO guidelines.',
   },
   {
     id: 'factory',
-    text: 'That the Thailand factory runs cleanly. Its gas recovery and emissions have not yet been independently tested.',
+    text: 'That the Thailand factory runs cleanly. It is still under construction, and its gas recovery and emissions will be tested independently once it is running.',
   },
 ];
 

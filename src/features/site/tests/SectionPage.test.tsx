@@ -24,11 +24,7 @@ const pages = [
     'Our approach',
     'The proposed model has three stages, with expansion based on results.',
   ],
-  [
-    '/progress',
-    'Progress',
-    'The program includes reported activity and proposals that have not yet begun.',
-  ],
+  ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
   ['/impact', 'Impact', 'Results should be measurable and verifiable.'],
   ['/support', 'Support', 'Funding priorities are tied to evidence.'],
   [
@@ -87,6 +83,19 @@ describe('SectionPage', () => {
     fireEvent.click(screen.getByRole('link', { name: /Read the safety and due diligence notes/ }));
 
     expect(router.state.location.pathname).toBe('/due-diligence');
+  });
+
+  it("links to the Foundation's Instagram profile from the footer", () => {
+    renderRoute('/support');
+
+    const instagram = within(screen.getByRole('contentinfo')).getByRole('link', {
+      name: /Follow us on Instagram/,
+    });
+    expect(instagram.getAttribute('href')).toBe(
+      'https://www.instagram.com/coconutearthfoundation/',
+    );
+    expect(instagram.getAttribute('target')).toBe('_blank');
+    expect(instagram.getAttribute('rel')).toBe('me noreferrer');
   });
 
   it('ends the footer with the copyright and website credit', () => {

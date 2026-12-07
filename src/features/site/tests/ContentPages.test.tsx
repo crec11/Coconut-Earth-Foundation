@@ -88,7 +88,9 @@ describe('The evidence page', () => {
     const heading = screen.getByRole('heading', { name: 'What has not been shown yet' });
     const block = heading.closest('section') as HTMLElement;
     expect(within(block).getAllByRole('listitem')).toHaveLength(3);
-    expect(within(block).getByText(/not yet been independently tested/)).toBeDefined();
+    expect(
+      within(block).getByText(/will be tested independently once it is running/),
+    ).toBeDefined();
   });
 
   it('lists the planned independent tests', () => {
@@ -221,17 +223,22 @@ describe('Our approach page', () => {
 });
 
 describe('Progress page', () => {
-  it('states that California property terms need confirmation before funding claims', () => {
+  it('reports the factory as under construction and the California site as purchased', () => {
     renderRoute('/progress');
 
+    const factory = screen
+      .getByRole('heading', { name: 'Thailand eco-factory' })
+      .closest('article');
+    expect(within(factory as HTMLElement).getByText('Under construction')).toBeDefined();
+    const gas = screen
+      .getByRole('heading', { name: 'Gas handling and recovery' })
+      .closest('article');
+    expect(within(gas as HTMLElement).getByText('Not yet tested')).toBeDefined();
+    expect(screen.getByText('California headquarters').closest('details')?.open).toBe(true);
     expect(
-      screen.getByText('California site status needs confirmation').closest('details')?.open,
-    ).toBe(true);
-    expect(
-      screen.getByText(
-        /Confirmation of the site's current status and terms is required before any public statement or funding decision relies on the property/,
-      ),
+      screen.getByText(/seven acres in El Cajon, California, which has been purchased/),
     ).toBeDefined();
+    expect(screen.queryByText(/require confirmation|reported to be underway|differ/)).toBeNull();
   });
 });
 

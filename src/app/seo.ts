@@ -1,6 +1,7 @@
 import shareImage from '../assets/coconut-canopy.jpg';
 import { founders } from '../features/site/founders';
 import { sectionPath, sections } from '../features/site/sectionList';
+import { instagramUrl } from '../features/site/socialLinks';
 import type { SectionId } from '../features/site/sectionList';
 
 export const siteUrl = 'https://coconutearth.foundation';
@@ -132,6 +133,8 @@ export interface OrganizationNode extends NodeReference {
   url: string;
   description: string;
   founder: NodeReference[];
+  /** The Foundation's official profiles elsewhere on the web. */
+  sameAs: string[];
 }
 
 export interface PersonNode extends NodeReference {
@@ -163,6 +166,7 @@ export function buildStructuredData(): StructuredData {
         description:
           'Coconut Earth Foundation works to protect forests by recovering discarded coconut shells, testing soil and tree-restoration approaches, and sharing evidence, starting in Thailand.',
         founder: founders.map((founder) => ({ '@id': founderId(founder.id) })),
+        sameAs: [instagramUrl],
       },
       ...founders.map((founder): PersonNode => ({
         '@type': 'Person',
