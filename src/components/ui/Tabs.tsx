@@ -9,17 +9,18 @@ export interface TabItem<Id extends string> {
 
 interface TabsProps<Id extends string> {
   ariaLabel: string;
-  children: ReactNode;
   items: readonly TabItem<Id>[];
   onSelect: (id: Id) => void;
+  /** Content for every tab. All panels are rendered so search engines can read each one. */
+  panels: Record<Id, ReactNode>;
   selectedId: Id;
 }
 
 export function Tabs<Id extends string>({
   ariaLabel,
-  children,
   items,
   onSelect,
+  panels,
   selectedId,
 }: TabsProps<Id>) {
   const idPrefix = useId();
@@ -90,7 +91,7 @@ export function Tabs<Id extends string>({
             role="tabpanel"
             tabIndex={0}
           >
-            {isSelected ? children : null}
+            {panels[item.id]}
           </div>
         );
       })}

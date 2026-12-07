@@ -3,7 +3,9 @@ node_modules/
 .pnp.*
 
 # Build and test output
-/index.html
+# The pre-rendered site (index.html, 404.html, assets/, dev/, robots.txt, sitemap.xml)
+# is committed because GitHub Pages serves it from the repository root.
+/.ssr/
 coverage/
 .vite/
 *.tsbuildinfo

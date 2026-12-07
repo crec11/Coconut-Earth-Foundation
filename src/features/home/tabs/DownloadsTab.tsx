@@ -6,14 +6,14 @@ const downloads = [
     description:
       'This one-page document summarizes the Coconut Earth Foundation mission and its proposed work.',
     fileName: 'coconut-earth-foundation-one-pager.pdf',
-    href: 'https://github.com/crec11/Coconut-Earth-Foundation/raw/refs/heads/feature/break-out-into-features/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf',
+    href: '/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf',
   },
   {
     title: 'Full slide deck',
     description:
       'The full presentation provides additional detail on the mission and proposed activities.',
     fileName: 'coconut-earth-foundation-full-slide-deck.pdf',
-    href: 'https://github.com/crec11/Coconut-Earth-Foundation/raw/refs/heads/feature/break-out-into-features/docs/pdf/CEF_Donor_Full_Presentation.pdf',
+    href: '/docs/pdf/CEF_Donor_Full_Presentation.pdf',
   },
 ];
 

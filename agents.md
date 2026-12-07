@@ -4,7 +4,9 @@
  
 - Use Yarn as the package manager for dependency installation and project scripts; do not substitute npm or pnpm.
 - Use Vite for development and production builds.
-- The production build must bundle the application into a single, self-contained HTML file. Configure and verify the Vite build accordingly; do not assume the default Vite output meets this requirement.
+- The production build pre-renders every route to static HTML so search engines can read the content without running JavaScript. `yarn build` clears the previous output, builds the client into the repository root, builds `src/entry-server.tsx` into `.ssr/`, and runs `scripts/prerender.mjs`. That script writes one HTML file per route, plus `404.html`, `robots.txt` and `sitemap.xml`.
+- GitHub Pages serves the `main` branch from the repository root, so commit the build output (`index.html`, `404.html`, `assets/`, `dev/`, `robots.txt`, `sitemap.xml`) along with source changes.
+- Use real paths for routes (browser routing), never hash routes. Register every new route in `sitePages` in `src/app/seo.ts` with its title, description and whether it may be indexed; routes left out are not pre-rendered.
 - Use the project's ESLint configuration to lint changes. Fix lint errors rather than suppressing or bypassing rules.
 - Follow the repository's formatting configuration strictly. Format changed files and do not bypass formatting rules.
 - Before running a command, check the project scripts and configuration for the correct command rather than guessing script names.
@@ -26,9 +28,12 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 │   ├── hooks/              # Shared React hooks
 │   ├── lib/                # Shared utilities and integrations
 │   ├── styles/             # Global styles, theme, and design tokens
-│   ├── App.tsx             # Root React component
-│   └── main.tsx            # Browser entry point
-├── index.html              # Generated single-file production build (ignored)
+│   ├── entry-server.tsx    # Server entry used only for pre-rendering
+│   └── main.tsx            # Browser entry point (hydrates the pre-rendered HTML)
+├── scripts/                # Build scripts (clean-build.mjs, prerender.mjs)
+├── index.html, 404.html    # Generated pre-rendered pages (committed for GitHub Pages)
+├── assets/, dev/           # Generated scripts, styles, images and pages (committed)
+├── robots.txt, sitemap.xml # Generated (committed)
 ├── vite.config.ts
 ├── eslint.config.js
 ├── package.json
@@ -38,7 +43,7 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 
 - Keep feature-specific components and logic inside that feature's directory; promote code to shared folders only when it is genuinely reused.
 - Keep tests in a dedicated `tests/` subdirectory within the feature or code area they cover (for example, `src/features/profile/tests/ProfileCard.test.tsx`). Do not put tests beside the application source files or in one repository-wide test directory.
-- Import static assets from `src/assets/` so Vite can inline them into the single-file production build; do not add files to a Vite `public/` directory.
+- Import static assets from `src/assets/` so Vite emits them as fingerprinted files that search engines can index; do not add files to a Vite `public/` directory. Give images descriptive file names and alt text.
 - Keep Vite, TypeScript, ESLint, and package-manager configuration at the repository root.
 
 ## Website Design Guidelines
@@ -121,6 +126,6 @@ Do not blindly copy reference websites. Extract their underlying principles and 
  
 - Create or update tests for every task; tests are required, not optional.
 - Run the relevant tests and wait for them to finish. A task is not complete until the tests pass.
-- Also run the applicable ESLint, formatting, and Vite production-build checks for the changes. Verify that the production build produces a single HTML file.
+- Also run the applicable ESLint, formatting, and Vite production-build checks for the changes. Verify that the production build writes an HTML file for every route in `sitePages`, with the page content in the markup.
 - If a required check cannot be run or fails, report that clearly; do not mark the task complete.
 

@@ -25,6 +25,19 @@ describe('HomePage', () => {
     expect(screen.getByText(/reduce pressure on forests/i)).toBeDefined();
   });
 
+  it('keeps every tab panel in the page, hiding all but the selected one', () => {
+    const { container } = renderHomePage();
+
+    const panels = container.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+    expect(panels).toHaveLength(7);
+    expect(Array.from(panels).filter((panel) => !panel.hidden)).toHaveLength(1);
+    expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+
+    // Content from tabs that are not selected is still in the markup for search engines.
+    expect(container.textContent).toMatch(/Funding decisions should account for evidence/);
+    expect(container.textContent).toMatch(/Download One-pager PDF/);
+  });
+
   it('places the creator credit at the bottom of the footer', () => {
     renderHomePage();
 
@@ -164,15 +177,11 @@ describe('HomePage', () => {
     const slideDeckLink = screen.getByRole('link', { name: 'Download Full slide deck PDF' });
 
     expect(onePagerLink.getAttribute('download')).toBe('coconut-earth-foundation-one-pager.pdf');
-    expect(onePagerLink.getAttribute('href')).toBe(
-      'https://github.com/crec11/Coconut-Earth-Foundation/raw/refs/heads/feature/break-out-into-features/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf',
-    );
+    expect(onePagerLink.getAttribute('href')).toBe('/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf');
     expect(slideDeckLink.getAttribute('download')).toBe(
       'coconut-earth-foundation-full-slide-deck.pdf',
     );
-    expect(slideDeckLink.getAttribute('href')).toBe(
-      'https://github.com/crec11/Coconut-Earth-Foundation/raw/refs/heads/feature/break-out-into-features/docs/pdf/CEF_Donor_Full_Presentation.pdf',
-    );
+    expect(slideDeckLink.getAttribute('href')).toBe('/docs/pdf/CEF_Donor_Full_Presentation.pdf');
   });
 
   it('shows operational details expanded by default', () => {

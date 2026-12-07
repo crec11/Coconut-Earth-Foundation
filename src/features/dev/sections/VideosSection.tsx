@@ -1,6 +1,6 @@
 import { PanelIntro } from '../../home/components/PanelIntro';
 
-// Served by GitHub Pages from the pushed repository, not bundled into the single-file build.
+// Served by GitHub Pages straight from the repository, so the large clips aren't copied into the build.
 const videoBaseUrl = 'https://coconutearth.foundation/src/assets';
 
 const videos = [

@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'coverage/**'],
+    ignores: ['dist/**', 'coverage/**', '.ssr/**', 'assets/**', 'dev/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -26,7 +26,14 @@ export default tseslint.config(
     },
   },
   {
-    files: ['vite.config.ts'],
+    files: ['src/entry-server.tsx'],
+    rules: {
+      // The server entry is never hot-reloaded; it only exports functions for pre-rendering.
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
+    files: ['vite.config.ts', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: globals.node,
     },

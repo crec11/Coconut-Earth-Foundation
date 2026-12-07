@@ -9,11 +9,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "yarn typecheck && vite build",
+    "build": "yarn typecheck && node scripts/clean-build.mjs && vite build && vite build --ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\" \"*.{js,ts,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"*.{js,ts,json}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\" \"scripts/**/*.mjs\" \"*.{js,ts,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"scripts/**/*.mjs\" \"*.{js,ts,json}\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -41,7 +41,6 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",
-    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.0"
   }
 }

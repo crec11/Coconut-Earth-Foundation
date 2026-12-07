@@ -56,10 +56,18 @@ describe('appRoutes', () => {
     expect(screen.getByRole('heading', { level: 1, name: label })).toBeDefined();
   });
 
-  it.each(['/does-not-exist', '/dev/not-a-page'])('redirects %s to the root', (path) => {
-    const router = renderAt(path);
+  it.each(['/does-not-exist', '/dev/not-a-page'])(
+    'shows the not-found page at %s without redirecting',
+    (path) => {
+      const router = renderAt(path);
 
-    expect(router.state.location.pathname).toBe('/');
-    expect(screen.getByRole('heading', { level: 1, name: /Protect forests\./ })).toBeDefined();
-  });
+      expect(router.state.location.pathname).toBe(path);
+      expect(
+        screen.getByRole('heading', { level: 1, name: "We couldn't find that page." }),
+      ).toBeDefined();
+      expect(screen.getByRole('link', { name: 'Go to the home page' }).getAttribute('href')).toBe(
+        '/',
+      );
+    },
+  );
 });

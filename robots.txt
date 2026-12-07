@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /src/
+Disallow: /docs/html/
+Disallow: /docs/knowledge_bank/
+
+Sitemap: https://coconutearth.foundation/sitemap.xml

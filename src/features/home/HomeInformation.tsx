@@ -43,10 +43,9 @@ export function HomeInformation({ activeTab, onSelectTab }: HomeInformationProps
         ariaLabel="Mission and program information"
         items={homeTabs}
         onSelect={onSelectTab}
+        panels={tabPanels}
         selectedId={activeTab}
-      >
-        {tabPanels[activeTab]}
-      </Tabs>
+      />
     </section>
   );
 }
