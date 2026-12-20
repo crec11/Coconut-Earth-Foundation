@@ -120,7 +120,7 @@ describe('Videos page', () => {
     ]);
     players.forEach((player) => {
       expect(player.hasAttribute('controls')).toBe(true);
-      expect(player.getAttribute('preload')).toBe('none');
+      expect(player.getAttribute('preload')).toBe('metadata');
     });
   });
 

@@ -23,8 +23,8 @@ export function VideoGrid({ videos }: VideoGridProps) {
               controls
               playsInline
               poster={video.poster}
-              // The poster and the length below stand in until the visitor presses play.
-              preload="none"
+              // Not "none": Chrome then shows a loading ring over the poster.
+              preload="metadata"
               src={videoUrl}
             >
               {video.captions ? (

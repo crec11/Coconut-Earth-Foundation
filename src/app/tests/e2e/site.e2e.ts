@@ -196,16 +196,11 @@ test('the calculator works by keyboard', async ({ page }) => {
   await expect(sliders.first()).toHaveAttribute('aria-valuetext', '3 plants');
 });
 
-test('videos wait for a press, with posters, captions and transcripts in place', async ({
+test('videos have posters, captions, transcripts and downloads, and never autoplay', async ({
   page,
   request,
 }) => {
-  const videoRequests: string[] = [];
-  page.on('request', (item) => {
-    if (item.url().endsWith('.mp4')) videoRequests.push(item.url());
-  });
-  await page.goto('/videos/', { waitUntil: 'networkidle' });
-  expect(videoRequests).toEqual([]);
+  await page.goto('/videos/');
 
   const players = await page.locator('video').evaluateAll((videos) =>
     videos.map((video) => ({
@@ -235,4 +230,55 @@ test('videos wait for a press, with posters, captions and transcripts in place',
     'href',
     '/media/videos/kiln.mp4',
   );
+});
+
+test('every video plays, pauses, seeks and reaches its end', async ({ page }) => {
+  await page.goto('/videos/');
+  const lengths = [228, 55, 24.8, 37.3, 17.7, 15.4];
+
+  for (const [index, length] of lengths.entries()) {
+    const result = await page
+      .locator('video')
+      .nth(index)
+      .evaluate(async (video: HTMLVideoElement) => {
+        const once = (name: string) =>
+          new Promise<void>((resolve, reject) => {
+            video.addEventListener(name, () => resolve(), { once: true });
+            video.addEventListener('error', () => reject(new Error(video.error?.message)), {
+              once: true,
+            });
+          });
+
+        video.muted = true;
+        await video.play();
+        video.pause();
+        const pausedAfterPause = video.paused;
+        const seeked = once('seeked');
+        video.currentTime = video.duration - 0.5;
+        await seeked;
+        const ended = once('ended');
+        await video.play();
+        await ended;
+        return { duration: video.duration, pausedAfterPause, end: video.currentTime };
+      });
+    expect(result.pausedAfterPause).toBe(true);
+    expect(Math.abs(result.duration - length)).toBeLessThan(0.5);
+    expect(Math.abs(result.end - result.duration)).toBeLessThan(0.5);
+  }
+});
+
+test('caption files load as captions', async ({ page }) => {
+  await page.goto('/videos/');
+  const tracks = page.locator('track');
+  await expect(tracks).toHaveCount(3);
+  await tracks.evaluateAll((items) =>
+    items.forEach((item) => ((item as HTMLTrackElement).track.mode = 'showing')),
+  );
+  await expect
+    .poll(() =>
+      tracks.evaluateAll((items) =>
+        items.map((item) => ((item as HTMLTrackElement).track.cues?.length ?? 0) > 0),
+      ),
+    )
+    .toEqual([true, true, true]);
 });
