@@ -280,7 +280,7 @@ describe('Meet the team page', () => {
     expect(within(thomas).getByText('Photo published by Immorta Bio')).toBeDefined();
   });
 
-  it('lists Chris Crellin as a contributor and IT advisor, without a photo credit', () => {
+  it('lists Chris Crellin as a contributor and technology advisor, without a photo credit', () => {
     renderRoute('/meet-the-team/');
 
     const contributorGroup = screen.getByRole('region', { name: 'Contributors' });
@@ -289,12 +289,15 @@ describe('Meet the team page', () => {
       within(screen.getByRole('region', { name: 'Board members' })).queryByText('Chris Crellin'),
     ).toBeNull();
     expect(chris.id).toBe('chris-crellin');
-    expect(within(chris).getByText('Contributor')).toBeDefined();
-    expect(within(chris).getByText(/IT advisor/)).toBeDefined();
     expect(within(chris).getByRole('img').getAttribute('src')).toMatch(
       /chris-crellin-coconut-earth-foundation/,
     );
     expect(chris.querySelector('figcaption')).toBeNull();
+    expect(within(chris).getByText('Technology & Data Advisor')).toBeDefined();
+    expect(
+      within(chris).getByText(/^Chris Crellin is a Principal Enterprise Architect/),
+    ).toBeDefined();
+    expect(within(chris).getByText(/brings a data-driven approach to technology/)).toBeDefined();
   });
 
   it('keeps board members and contributors out of the founders list', () => {

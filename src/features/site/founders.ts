@@ -118,14 +118,15 @@ export const contributors: readonly TeamMember[] = [
   {
     id: 'chris-crellin',
     name: 'Chris Crellin',
-    role: 'Contributor',
+    role: 'Technology & Data Advisor',
     bio: [
-      "Chris Crellin is Coconut Earth Foundation's IT advisor and software engineer. Based in San Diego, California, Chris has more than 10 years of experience in software, with a focus on data, private equity, and wealth management.",
-      'Originally from the UK, Chris holds a postgraduate degree in Economics and Econometrics from the University of Manchester and worked in Manchester and London before moving to the United States.',
+      'Chris Crellin is a Principal Enterprise Architect and technology advisor based in San Diego, California, with over a decade of experience in software engineering, data architecture and enterprise technology, primarily within the financial services industry.',
+      'Originally from the United Kingdom, Chris holds a postgraduate degree in Economics and Econometrics from the University of Manchester. His career has spanned Manchester, London and the United States.',
+      'At Coconut Earth Foundation, Chris brings a data-driven approach to technology, helping support digital infrastructure, transparent reporting and the communication of scientific research and environmental outcomes. He is passionate about using technology to solve complex problems and support practical, scalable solutions.',
     ],
     photo: chrisPhoto,
     photoAlt:
-      'Chris Crellin, IT advisor to Coconut Earth Foundation, smiling outdoors with palm trees and the ocean behind him',
+      'Chris Crellin, technology and data advisor to Coconut Earth Foundation, smiling outdoors with palm trees and the ocean behind him',
     photoWidth: 480,
     photoHeight: 640,
   },
