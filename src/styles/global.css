@@ -12,10 +12,12 @@
   --forest: #123f31;
   --forest-soft: #315d4d;
   --pink: #efa8bf;
+  /* Focus ring; pink is too faint on light backgrounds. */
+  --focus: var(--forest);
   --paper: #f8f7ef;
   --sage: #e8eee7;
   --body: #30463c;
-  --muted: #64756c;
+  --muted: #586960;
   --line: #dce4dc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -36,4 +38,15 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

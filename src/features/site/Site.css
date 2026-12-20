@@ -47,6 +47,7 @@
 }
 
 .hero {
+  --focus: var(--pink);
   display: grid;
   min-height: 27rem;
   grid-template-columns: 1.05fr 0.95fr;
@@ -131,7 +132,7 @@
 .text-button:focus-visible,
 .footer-link:focus-visible,
 .brand:focus-visible {
-  outline: 3px solid var(--pink);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -678,6 +679,7 @@
 }
 
 .partner-callout {
+  --focus: var(--pink);
   margin-top: 2rem;
   padding: 1.35rem 1.5rem;
   border-radius: 0.4rem;

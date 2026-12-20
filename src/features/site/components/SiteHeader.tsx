@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, NavLink } from 'react-router';
 import { sectionPath, sections } from '../sectionList';
+import { DesktopNavigation } from './DesktopNavigation';
+
+/** Matches the width in SiteLayout.css where the full navigation replaces the menu button. */
+const wideScreenQuery = '(min-width: 64em)';
 
 function menuLinkClassName({ isActive }: { isActive: boolean }) {
   return isActive ? 'menu-link menu-link-active' : 'menu-link';
@@ -11,40 +15,58 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+  const shouldReturnFocus = useRef(false);
 
   function openMenu() {
     setIsOpen(true);
   }
 
   function closeMenu({ returnFocus = false } = {}) {
+    shouldReturnFocus.current = returnFocus;
     setIsOpen(false);
-    if (returnFocus) {
-      menuButtonRef.current?.focus();
-    }
   }
 
   useEffect(() => {
-    if (!isOpen) {
+    const drawer = drawerRef.current;
+    const menuButton = menuButtonRef.current;
+
+    if (!isOpen || !drawer) {
       return;
     }
 
-    drawerRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+    // The page behind the open drawer cannot be reached by keyboard or screen reader.
+    const background = [...(drawer.parentElement?.children ?? [])].filter(
+      (element) => element !== drawer && !element.classList.contains('menu-backdrop'),
+    );
+    background.forEach((element) => element.setAttribute('inert', ''));
+
+    drawer.querySelector<HTMLElement>('a, button')?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        shouldReturnFocus.current = true;
         setIsOpen(false);
-        menuButtonRef.current?.focus();
       }
     }
+
+    const wideScreen = window.matchMedia?.(wideScreenQuery);
+    const closeOnWideScreen = () => setIsOpen(false);
 
     // Keep the page behind the open drawer from scrolling.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKeyDown);
+    wideScreen?.addEventListener('change', closeOnWideScreen);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
+      wideScreen?.removeEventListener('change', closeOnWideScreen);
+      background.forEach((element) => element.removeAttribute('inert'));
+      if (shouldReturnFocus.current) {
+        shouldReturnFocus.current = false;
+        menuButton?.focus();
+      }
     };
   }, [isOpen]);
 
@@ -71,21 +93,17 @@ export function SiteHeader() {
     <>
       <header className="top-bar">
         <div className="top-bar-inner">
-          <Link
-            aria-label="Coconut Earth Foundation home"
-            className="brand"
-            onClick={() => closeMenu()}
-            to="/"
-          >
+          <Link className="brand" onClick={() => closeMenu()} to="/">
             <span className="brand-mark" aria-hidden="true">
               CE
             </span>
             <span className="brand-name">
-              Coconut Earth
-              <br />
+              Coconut Earth <br />
               Foundation
-            </span>
+            </span>{' '}
+            <span className="visually-hidden">home</span>
           </Link>
+          <DesktopNavigation />
           <button
             aria-controls="site-menu"
             aria-expanded={isOpen}

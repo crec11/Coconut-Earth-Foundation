@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'coverage/**', '.ssr/**', 'assets/**', 'dev/**'],
+    ignores: ['dist/**', 'coverage/**', '.ssr/**', 'assets/**', 'dev/**', 'test-results/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -33,7 +33,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['vite.config.ts', 'scripts/**/*.mjs'],
+    files: ['vite.config.ts', 'playwright.config.ts', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: globals.node,
     },

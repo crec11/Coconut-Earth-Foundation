@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { calculateProduction, defaultProductionInputs, formatNumber } from './productionModel';
 import type { ProductionInputs } from './productionModel';
 
@@ -18,7 +18,7 @@ const sliders: readonly SliderSpec[] = [
     min: 1,
     max: 10,
     step: 1,
-    format: (value) => String(value),
+    format: (value) => (value === 1 ? '1 plant' : `${value} plants`),
   },
   {
     key: 'tonnesPerDay',
@@ -34,7 +34,7 @@ const sliders: readonly SliderSpec[] = [
     min: 200,
     max: 350,
     step: 10,
-    format: (value) => String(value),
+    format: (value) => `${value} days`,
   },
   {
     key: 'moisturePercent',
@@ -62,10 +62,31 @@ const sliders: readonly SliderSpec[] = [
   },
 ];
 
+/** Wait this long after the last change before announcing, so dragging a slider stays quiet. */
+const announcementDelayMs = 700;
+
+function describeResults(inputs: ProductionInputs) {
+  const { charcoalTonnes, grossEnergyMWh } = calculateProduction(inputs);
+  return `${formatNumber(charcoalTonnes)} tonnes of dry charcoal and ${formatNumber(grossEnergyMWh)} MWh of heat energy a year.`;
+}
+
 export function ProductionModel() {
   const [inputs, setInputs] = useState<ProductionInputs>(defaultProductionInputs);
+  const [announcement, setAnnouncement] = useState('');
+  const announcementTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const idPrefix = useId();
   const results = calculateProduction(inputs);
+
+  useEffect(() => () => clearTimeout(announcementTimer.current), []);
+
+  function updateInputs(next: ProductionInputs) {
+    setInputs(next);
+    clearTimeout(announcementTimer.current);
+    announcementTimer.current = setTimeout(
+      () => setAnnouncement(describeResults(next)),
+      announcementDelayMs,
+    );
+  }
 
   const balance = [
     {
@@ -125,17 +146,17 @@ export function ProductionModel() {
             <div className="model-control" key={slider.key}>
               <div className="model-control-label">
                 <label htmlFor={inputId}>{slider.label}</label>
-                <output htmlFor={inputId}>{slider.format(value)}</output>
+                <output aria-live="off" htmlFor={inputId}>
+                  {slider.format(value)}
+                </output>
               </div>
               <input
+                aria-valuetext={slider.format(value)}
                 id={inputId}
                 max={slider.max}
                 min={slider.min}
                 onChange={(event) =>
-                  setInputs((current) => ({
-                    ...current,
-                    [slider.key]: Number(event.target.value),
-                  }))
+                  updateInputs({ ...inputs, [slider.key]: Number(event.target.value) })
                 }
                 step={slider.step}
                 type="range"
@@ -149,14 +170,18 @@ export function ProductionModel() {
           disabled={Object.entries(defaultProductionInputs).every(
             ([key, value]) => inputs[key as keyof ProductionInputs] === value,
           )}
-          onClick={() => setInputs(defaultProductionInputs)}
+          onClick={() => updateInputs(defaultProductionInputs)}
           type="button"
         >
           Reset to example
         </button>
       </div>
 
-      <div className="model-results" aria-live="polite">
+      <p className="visually-hidden" role="status">
+        {announcement}
+      </p>
+
+      <div className="model-results">
         <dl className="model-stats">
           {stats.map((stat) => (
             <div className="model-stat" key={stat.id}>

@@ -46,6 +46,8 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 - Page addresses end in a slash (`/meet-the-team/`): GitHub Pages serves each page from a folder and redirects the address without it. Build links with `sectionPath()` and never strip the slash.
 - Videos live in `media/videos/`, committed and served as they are. The copies in `src/assets/*.mp4` keep old links working because GitHub Pages cannot redirect files; do not delete them.
 - `_config.yml` keeps repository internals out of the published site. Add new internal files and folders there.
+- The wide-screen navigation groups are in `src/features/site/navigation.ts`; add every new page to one.
+- Run `yarn build && yarn test:e2e` for browser tests (layout, keyboard, accessibility) of the built site. `yarn serve:pages` serves the build the way GitHub Pages does.
 - After a release, run `yarn check:live` to check addresses, redirects, videos and downloads on the live site.
 - Import other static assets from `src/assets/` so Vite emits them as fingerprinted files that search engines can index; do not add files to a Vite `public/` directory. Give images descriptive file names and alt text.
 - Keep Vite, TypeScript, ESLint, and package-manager configuration at the repository root.

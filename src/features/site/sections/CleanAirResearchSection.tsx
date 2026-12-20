@@ -26,15 +26,15 @@ const heatingValues: readonly BarDatum[] = [
     id: 'coconut',
     label: 'Coconut shell (reference)',
     value: 33.1,
-    display: '33.1 MJ/kg · 7,899 kcal',
+    display: '33.1 MJ/kg · 7,899 kcal/kg',
     reference: true,
   },
-  { id: 'bagasse', label: 'Sugarcane bagasse', value: 27.9, display: '27.9 MJ/kg · 6,668 kcal' },
-  { id: 'straw', label: 'Sugarcane straw', value: 25.4, display: '25.4 MJ/kg · 6,070 kcal' },
-  { id: 'cassava', label: 'Cassava stalks', value: 24.7, display: '24.7 MJ/kg · 5,903 kcal' },
-  { id: 'tops', label: 'Sugarcane tops', value: 22.8, display: '22.8 MJ/kg · 5,449 kcal' },
-  { id: 'leaves', label: 'Sugarcane leaves', value: 21.9, display: '21.9 MJ/kg · 5,233 kcal' },
-  { id: 'rice', label: 'Rice husks', value: 21.0, display: '21.0 MJ/kg · 5,019 kcal' },
+  { id: 'bagasse', label: 'Sugarcane bagasse', value: 27.9, display: '27.9 MJ/kg · 6,668 kcal/kg' },
+  { id: 'straw', label: 'Sugarcane straw', value: 25.4, display: '25.4 MJ/kg · 6,070 kcal/kg' },
+  { id: 'cassava', label: 'Cassava stalks', value: 24.7, display: '24.7 MJ/kg · 5,903 kcal/kg' },
+  { id: 'tops', label: 'Sugarcane tops', value: 22.8, display: '22.8 MJ/kg · 5,449 kcal/kg' },
+  { id: 'leaves', label: 'Sugarcane leaves', value: 21.9, display: '21.9 MJ/kg · 5,233 kcal/kg' },
+  { id: 'rice', label: 'Rice husks', value: 21.0, display: '21.0 MJ/kg · 5,019 kcal/kg' },
 ];
 
 const studyA = [

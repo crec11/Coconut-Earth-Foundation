@@ -1,3 +1,5 @@
+import { TableScroll } from '../components/TableScroll';
+
 interface SimpleTableProps {
   caption: string;
   /** Column headings; the first column is the row heading. */
@@ -9,7 +11,7 @@ interface SimpleTableProps {
 /** A captioned table in the site's data-table style. */
 export function SimpleTable({ caption, columns, rows }: SimpleTableProps) {
   return (
-    <div className="table-scroll">
+    <TableScroll label={caption}>
       <table className="data-table">
         <caption>{caption}</caption>
         <thead>
@@ -33,7 +35,7 @@ export function SimpleTable({ caption, columns, rows }: SimpleTableProps) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 

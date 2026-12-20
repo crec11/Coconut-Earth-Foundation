@@ -7,9 +7,12 @@ import './SiteLayout.css';
 export function SiteLayout() {
   return (
     <div className="site-frame">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <SiteHeader />
       <div className="site-shell">
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <Outlet />
         </main>
         <SiteFooter />

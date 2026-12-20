@@ -1,5 +1,7 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { navigationGroups } from '../navigation';
+import { sections } from '../sectionList';
 import { renderRoute } from './renderRoute';
 
 beforeEach(() => {
@@ -135,5 +137,80 @@ describe('SiteHeader', () => {
     expect(
       screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),
     ).toBe('/');
+  });
+});
+
+describe('DesktopNavigation', () => {
+  function primaryNav() {
+    return within(screen.getByRole('navigation', { name: 'Primary' }));
+  }
+
+  it('groups every page exactly once', () => {
+    expect(navigationGroups.flatMap((group) => group.pages).sort()).toEqual(
+      sections.map((section) => section.id).sort(),
+    );
+  });
+
+  it('opens one group at a time and closes it again', () => {
+    renderRoute('/');
+    const science = primaryNav().getByRole('button', { name: 'Science' });
+    const projects = primaryNav().getByRole('button', { name: 'Projects' });
+
+    expect(primaryNav().queryByRole('link', { name: 'The evidence' })).toBeNull();
+    fireEvent.click(science);
+    expect(science.getAttribute('aria-expanded')).toBe('true');
+    expect(primaryNav().getByRole('link', { name: 'The evidence' })).toBeDefined();
+
+    fireEvent.click(projects);
+    expect(science.getAttribute('aria-expanded')).toBe('false');
+    expect(projects.getAttribute('aria-expanded')).toBe('true');
+
+    fireEvent.click(projects);
+    expect(projects.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes on Escape with focus back on the group, and when focus or a press lands outside', () => {
+    renderRoute('/');
+    const science = primaryNav().getByRole('button', { name: 'Science' });
+
+    fireEvent.click(science);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(science.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(science);
+
+    fireEvent.click(science);
+    fireEvent.pointerDown(document.body);
+    expect(science.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('marks only the current page and highlights its group', () => {
+    renderRoute('/evidence/');
+    const science = primaryNav().getByRole('button', { name: 'Science' });
+
+    expect(science.className).toContain('desktop-nav-item-current');
+    fireEvent.click(science);
+    const current = primaryNav()
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('aria-current') === 'page');
+    expect(current.map((link) => link.textContent)).toEqual(['The evidence']);
+  });
+});
+
+describe('SiteLayout', () => {
+  it('starts with a skip link to the main content', () => {
+    renderRoute('/evidence/');
+    const first = document.querySelector('a, button');
+
+    expect(first?.textContent).toBe('Skip to main content');
+    expect(first?.getAttribute('href')).toBe('#main-content');
+    expect(screen.getByRole('main').id).toBe('main-content');
+  });
+
+  it('makes the page behind the open drawer inert', () => {
+    renderRoute('/');
+    fireEvent.click(menuButton());
+    expect(document.querySelector('.site-shell')?.hasAttribute('inert')).toBe(true);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.querySelector('.site-shell')?.hasAttribute('inert')).toBe(false);
   });
 });

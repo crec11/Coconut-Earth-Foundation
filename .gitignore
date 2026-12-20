@@ -7,6 +7,8 @@ node_modules/
 # is committed because GitHub Pages serves it from the repository root.
 /.ssr/
 coverage/
+test-results/
+playwright-report/
 .vite/
 *.tsbuildinfo
 

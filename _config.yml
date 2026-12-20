@@ -7,6 +7,7 @@ exclude:
   - eslint.config.js
   - node_modules/
   - package.json
+  - playwright.config.ts
   - scripts/
   - src/app/
   - src/assets/*.jpg
@@ -16,6 +17,7 @@ exclude:
   - src/index.html
   - src/main.tsx
   - src/styles/
+  - test-results/
   - tsconfig.json
   - vite.config.ts
   - yarn.lock

@@ -6,6 +6,8 @@
   --chart-blue: #2f6ccf;
   --chart-blue-tint: #eef3fb;
   --chart-amber: #c27420;
+  /* Amber dark enough for small text. */
+  --chart-amber-text: #8f5212;
   --chart-amber-tint: #fbf3ea;
   --chart-reference: #9aaba1;
   --chart-surface: #ffffff;
@@ -249,7 +251,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  color: var(--chart-amber);
+  color: var(--chart-amber-text);
   font-size: 0.8rem;
   font-weight: 700;
 }

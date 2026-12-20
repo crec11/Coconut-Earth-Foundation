@@ -1,6 +1,7 @@
 import { PanelIntro } from '../components/PanelIntro';
 import { NextPageCard } from '../components/NextPageCard';
 import { SourceList } from '../components/SourceList';
+import { TableScroll } from '../components/TableScroll';
 import type { Source } from '../components/SourceList';
 
 const labResults = [
@@ -110,7 +111,7 @@ export function EvidenceSection() {
           In 2018, SGS tested a sample of coconut-shell charcoal using ASTM methods. The results
           show a dense, high-carbon fuel with very little ash or sulfur.
         </p>
-        <div className="table-scroll">
+        <TableScroll label="SGS results for one coconut-shell charcoal sample (dry basis)">
           <table className="data-table">
             <caption>SGS results for one coconut-shell charcoal sample (dry basis)</caption>
             <thead>
@@ -128,7 +129,7 @@ export function EvidenceSection() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="table-note">
           The sample was supplied by a charcoal-machinery manufacturer, and SGS notes that results
           apply only to the sample tested. It is not a test of the Foundation&apos;s own fuel.
@@ -141,7 +142,7 @@ export function EvidenceSection() {
           FAO data show that well-made coconut-shell charcoal is comparable to good hardwood
           charcoal, which is why like-for-like testing matters.
         </p>
-        <div className="table-scroll">
+        <TableScroll label="Typical charcoal analyses reported by FAO">
           <table className="data-table">
             <caption>Typical charcoal analyses reported by FAO</caption>
             <thead>
@@ -165,7 +166,7 @@ export function EvidenceSection() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </section>
 
       <section className="content-block" aria-labelledby="research-title">
@@ -201,7 +202,7 @@ export function EvidenceSection() {
           charcoal and briquettes, using the same equipment, airflow and cooking loads for every
           sample, and to publish the results.
         </p>
-        <div className="table-scroll">
+        <TableScroll label="Proposed test program">
           <table className="data-table">
             <caption>Proposed test program</caption>
             <thead>
@@ -219,7 +220,7 @@ export function EvidenceSection() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </section>
 
       <SourceList sources={sources} />

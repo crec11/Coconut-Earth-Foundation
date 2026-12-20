@@ -395,7 +395,7 @@ describe('Clean air science page', () => {
     renderRoute('/clean-air-research/');
 
     const chart = screen.getByRole('figure', { name: /Reported heating values/ });
-    expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal')).toBeDefined();
+    expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal/kg')).toBeDefined();
     expect(within(chart).getByText(/not a side-by-side test/)).toBeDefined();
     expect(screen.getByRole('table', { name: 'Indicative charcoal quality' })).toBeDefined();
   });
