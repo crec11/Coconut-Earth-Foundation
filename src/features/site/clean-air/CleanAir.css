@@ -1,0 +1,688 @@
+/* Charts and diagrams on the clean air initiative page. Palette checked for colour-vision
+   separation: charcoal/process green, water/emissions blue, recovered-energy amber. */
+.clean-air-charts {
+  --chart-green: #2a7a50;
+  --chart-green-tint: #eef5f0;
+  --chart-blue: #2f6ccf;
+  --chart-blue-tint: #eef3fb;
+  --chart-amber: #c27420;
+  --chart-amber-tint: #fbf3ea;
+  --chart-reference: #9aaba1;
+  --chart-surface: #ffffff;
+}
+
+.flow-figure,
+.temperature-figure,
+.bar-chart,
+.production-model {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--chart-surface);
+}
+
+.chart-title,
+.model-balance-title {
+  margin: 0 0 1rem;
+  color: var(--forest);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.clean-air-charts .chart-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Diagram boxes */
+.flow-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--chart-green);
+  border-radius: 0.5rem;
+  background: var(--chart-green-tint);
+  text-align: center;
+}
+
+.flow-box-energy {
+  border-color: var(--chart-amber);
+  background: var(--chart-amber-tint);
+}
+
+.flow-box-emissions {
+  border-color: var(--chart-blue);
+  background: var(--chart-blue-tint);
+}
+
+.flow-box-title {
+  overflow-wrap: break-word;
+  color: var(--forest);
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.flow-box-detail {
+  color: var(--body);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Production flow: main line on the left, gas and emissions loop on the right. */
+.process-flow {
+  --flow-row: 4.5rem;
+  --flow-gap: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 15rem);
+}
+
+.process-flow .flow-main,
+.process-flow .flow-side {
+  display: grid;
+  grid-template-rows: repeat(7, var(--flow-row));
+  gap: var(--flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-main {
+  grid-column: 1;
+}
+
+.flow-side {
+  grid-column: 3;
+}
+
+.flow-main .flow-box,
+.flow-side .flow-box {
+  position: relative;
+}
+
+.flow-main .flow-box:not(:last-child)::after,
+.flow-side-gas::after,
+.flow-side-emissions::after,
+.flow-side-gas::before {
+  position: absolute;
+  left: 50%;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.flow-main .flow-box:not(:last-child)::after {
+  bottom: calc(var(--flow-gap) * -1 + 0.2rem);
+  content: '↓';
+}
+
+.flow-side-heat {
+  grid-row: 3;
+}
+
+.flow-side-gas {
+  grid-row: 4;
+}
+
+.flow-side-gas::before {
+  top: calc(var(--flow-gap) * -1 + 0.2rem);
+  color: var(--chart-amber);
+  content: '↑';
+}
+
+.flow-side-gas::after,
+.flow-side-emissions::after {
+  bottom: calc(var(--flow-gap) * -1 + 0.2rem);
+  color: var(--chart-blue);
+  content: '↓';
+}
+
+.flow-side-emissions {
+  grid-row: 5;
+}
+
+.flow-exhaust {
+  display: flex;
+  grid-row: 6;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--body);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.flow-link {
+  position: absolute;
+  grid-column: 2;
+  width: 2.5rem;
+  color: var(--chart-amber);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+/* Centred on the third (drying) and fourth (carbonization) rows. */
+.flow-link-heat {
+  top: calc(2 * (var(--flow-row) + var(--flow-gap)) + var(--flow-row) / 2);
+}
+
+.flow-link-gas {
+  top: calc(3 * (var(--flow-row) + var(--flow-gap)) + var(--flow-row) / 2);
+}
+
+/* Closed energy loop */
+.energy-loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+  grid-template-rows: auto 2rem auto 2rem auto;
+  align-items: stretch;
+}
+
+.loop-dryer {
+  grid-area: 1 / 1;
+}
+
+.loop-link-heat {
+  grid-area: 1 / 2;
+}
+
+.loop-exchanger {
+  grid-area: 1 / 3;
+}
+
+.loop-arrow-dryer {
+  grid-area: 2 / 1;
+}
+
+.loop-arrow-exchanger {
+  grid-area: 2 / 3;
+  color: var(--chart-amber);
+}
+
+.loop-reactor {
+  grid-area: 3 / 1;
+}
+
+.loop-link-gas {
+  grid-area: 3 / 2;
+}
+
+.loop-oxidizer {
+  grid-area: 3 / 3;
+}
+
+.loop-arrow-reactor {
+  grid-area: 4 / 1;
+}
+
+.loop-arrow-oxidizer {
+  grid-area: 4 / 3;
+  color: var(--chart-blue);
+}
+
+.loop-charcoal {
+  grid-area: 5 / 1;
+}
+
+.loop-exhaust {
+  grid-area: 5 / 3;
+}
+
+.loop-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chart-green);
+  font-size: 1.1rem;
+}
+
+.loop-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: var(--chart-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Temperature profile */
+.temperature-chart {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-rows: 14rem auto;
+}
+
+.temperature-axis {
+  position: relative;
+}
+
+.temperature-axis span {
+  position: absolute;
+  right: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.temperature-plot {
+  position: relative;
+}
+
+.temperature-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.temperature-band-drying {
+  fill: #eef3fb;
+  background: #dbe6f7;
+}
+
+.temperature-band-heating {
+  fill: #fbf6ec;
+  background: #f3e2c4;
+}
+
+.temperature-band-pyrolysis {
+  fill: #fbf0e4;
+  background: #e9c39a;
+}
+
+.temperature-band-finishing {
+  fill: #eef5f0;
+  background: #bfdccb;
+}
+
+.temperature-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.temperature-line {
+  fill: none;
+  stroke: var(--chart-amber);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.temperature-peak {
+  position: absolute;
+  right: 0.25rem;
+  color: var(--forest);
+  font-size: 0.8rem;
+  font-weight: 750;
+  transform: translateY(-140%);
+}
+
+.temperature-stages {
+  display: flex;
+  grid-column: 2;
+  padding-top: 0.5rem;
+}
+
+.temperature-stages span {
+  color: var(--body);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.stage-legend {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  list-style: none;
+}
+
+.stage-legend li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.stage-legend strong {
+  color: var(--forest);
+}
+
+.stage-swatch {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+}
+
+/* Horizontal bar chart */
+.bar-rows {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 11.5rem;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.bar-label {
+  color: var(--forest);
+  font-weight: 650;
+}
+
+.bar-track {
+  display: block;
+  height: 0.9rem;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--chart-green);
+}
+
+.bar-fill-reference {
+  background: var(--chart-reference);
+}
+
+.bar-value {
+  color: var(--body);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Production model */
+.production-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+}
+
+.model-controls {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.model-control-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  color: var(--body);
+  font-size: 0.86rem;
+}
+
+.model-control-label output {
+  color: var(--forest);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.model-control input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--chart-green);
+  cursor: pointer;
+}
+
+.model-control input[type='range']:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.model-reset {
+  justify-self: start;
+}
+
+.model-reset:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.model-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.model-stat {
+  padding: 0.9rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--sage);
+}
+
+.model-stat dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.model-stat dd {
+  margin: 0.3rem 0 0;
+}
+
+.model-stat-value {
+  display: block;
+  color: var(--forest);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.model-stat-unit {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.model-balance {
+  margin-top: 1.5rem;
+}
+
+.balance-bar {
+  display: flex;
+  gap: 2px;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.balance-segment {
+  display: block;
+  min-width: 2px;
+  flex-basis: 0;
+}
+
+.balance-charcoal {
+  background: var(--chart-green);
+}
+
+.balance-water {
+  background: var(--chart-blue);
+}
+
+.balance-other {
+  background: var(--chart-amber);
+}
+
+.chart-legend {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-swatch {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.legend-label {
+  color: var(--body);
+}
+
+.legend-value {
+  margin-left: auto;
+  color: var(--forest);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pilot temperature trials */
+.trial-temperatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trial-temperatures li {
+  min-width: 5.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--chart-amber-tint);
+  color: var(--forest);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .production-model {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .flow-figure,
+  .temperature-figure,
+  .bar-chart,
+  .production-model {
+    padding: 1rem;
+  }
+
+  /* Stack the production line, then the loop, each box sized to its text. */
+  .process-flow {
+    display: block;
+  }
+
+  .process-flow .flow-main,
+  .process-flow .flow-side {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .process-flow .flow-side {
+    margin-top: var(--flow-gap);
+    padding-top: var(--flow-gap);
+    border-top: 1px dashed var(--line);
+  }
+
+  .flow-side-heat,
+  .flow-side-gas,
+  .flow-side-emissions,
+  .flow-exhaust {
+    grid-row: auto;
+  }
+
+  .flow-side-gas::before,
+  .flow-side-gas::after,
+  .flow-side-emissions::after,
+  .flow-link {
+    display: none;
+  }
+
+  .flow-exhaust {
+    align-items: center;
+  }
+
+  .energy-loop {
+    grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
+  }
+
+  .flow-box {
+    padding: 0.6rem;
+  }
+
+  .flow-box-title {
+    font-size: 0.82rem;
+  }
+
+  .flow-box-detail {
+    font-size: 0.75rem;
+  }
+
+  .temperature-chart {
+    grid-template-rows: 11rem auto;
+  }
+
+  /* Too narrow to label each band; the legend below names them by colour. */
+  .temperature-stages {
+    display: none;
+  }
+
+  .loop-link {
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.72rem;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .bar-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .model-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.disclosure-content figure + p,
+.disclosure-content p + figure {
+  margin-top: 1rem;
+}
+
+.content-block > .trial-heading {
+  margin-top: 1.25rem;
+}

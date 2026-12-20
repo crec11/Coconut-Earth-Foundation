@@ -262,13 +262,39 @@ describe('Clean air initiative page', () => {
     expect(screen.getByText(/It has not been agreed with the Thai government/)).toBeDefined();
   });
 
-  it('compares crop-residue charcoal with the coconut-shell reference sample', () => {
+  it('charts crop-residue charcoal against the coconut-shell reference sample', () => {
     renderRoute('/clean-air');
 
-    const table = screen.getByRole('table', { name: /Reported heating values/ });
-    expect(within(table).getByRole('rowheader', { name: 'Sugarcane bagasse' })).toBeDefined();
-    expect(within(table).getByText('27.9 MJ/kg (6,668 kcal/kg)')).toBeDefined();
-    expect(screen.getByText(/not a side-by-side test/)).toBeDefined();
+    const chart = screen.getByRole('figure', { name: /Reported heating values/ });
+    expect(within(chart).getByText('Sugarcane bagasse')).toBeDefined();
+    expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal')).toBeDefined();
+    expect(within(chart).getByText(/not a side-by-side test/)).toBeDefined();
+    expect(
+      screen.getByRole('figure', { name: 'Charcoal yield from sugarcane residues' }),
+    ).toBeDefined();
+  });
+
+  it('shows the process flow, temperature profile and energy loop diagrams', () => {
+    renderRoute('/clean-air');
+
+    const flow = screen.getByRole('figure', { name: 'How a plant would work' });
+    expect(within(flow).getByRole('list', { name: 'Production steps' }).children).toHaveLength(7);
+    const profile = screen.getByRole('figure', { name: 'Carbonization temperature profile' });
+    expect(within(profile).getByText(/Main carbonization/)).toBeDefined();
+    expect(
+      screen.getByRole('figure', { name: 'Proposed closed-loop energy system' }),
+    ).toBeDefined();
+  });
+
+  it('lists the pilot samples and trial temperatures', () => {
+    renderRoute('/clean-air');
+
+    expect(
+      within(screen.getByRole('table', { name: 'Samples to test' })).getAllByRole('row'),
+    ).toHaveLength(9);
+    expect(
+      within(screen.getByRole('list', { name: 'Trial temperatures' })).getAllByRole('listitem'),
+    ).toHaveLength(7);
   });
 
   it('describes the process, emissions controls and four phases', () => {
@@ -318,11 +344,8 @@ describe('Due diligence page', () => {
         .getByRole('link', { name: /World Health Organization: Household air pollution/ })
         .getAttribute('href'),
     ).toBe('https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health');
-    expect(
-      screen.getByText(
-        /Tax-exempt status and the deductibility of contributions have not been confirmed/,
-      ),
-    ).toBeDefined();
+    expect(screen.queryByText(/Tax-exempt status/)).toBeNull();
+    expect(screen.queryByText(/Comparative benefits require testing/)).toBeNull();
   });
 
   it('links to the funding priorities', () => {

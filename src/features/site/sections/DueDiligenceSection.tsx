@@ -12,18 +12,6 @@ export function DueDiligenceSection() {
         lead="Responsible funding decisions depend on independent testing and a clear distinction between established facts and questions that remain open."
         title="Funding decisions should account for evidence, risks, and open questions."
       />
-      <div className="caution-card">
-        <span className="caution-icon" aria-hidden="true">
-          !
-        </span>
-        <div>
-          <h3>Comparative benefits require testing.</h3>
-          <p>
-            Charcoal still produces carbon monoxide and other pollutants. Comparative environmental
-            and health benefits require testing.
-          </p>
-        </div>
-      </div>
       <p className="due-diligence-note">
         Before committing funds, verify the receiving entity, contribution terms, and any tax
         treatment directly with the Foundation or an appropriate adviser.
@@ -79,9 +67,6 @@ export function DueDiligenceSection() {
           </li>
         </ul>
       </Disclosure>
-      <p className="tax-status-note">
-        Tax-exempt status and the deductibility of contributions have not been confirmed.
-      </p>
       <Link className="primary-button" to={sectionPath('support')}>
         Review funding priorities
       </Link>

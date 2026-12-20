@@ -1,3 +1,10 @@
+import { BarChart } from '../clean-air/BarChart';
+import type { BarDatum } from '../clean-air/BarChart';
+import '../clean-air/CleanAir.css';
+import { EnergyLoop } from '../clean-air/EnergyLoop';
+import { ProcessFlow } from '../clean-air/ProcessFlow';
+import { ProductionModel } from '../clean-air/ProductionModel';
+import { TemperatureProfile } from '../clean-air/TemperatureProfile';
 import { Disclosure } from '../components/Disclosure';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
@@ -25,19 +32,40 @@ const materials = [
   { id: 'cassava', material: 'Cassava stalks', source: 'Farming communities' },
 ];
 
-const heatingValues = [
+const heatingValues: readonly BarDatum[] = [
   {
     id: 'coconut',
-    material: 'Coconut shell (SGS reference sample)',
-    value: '33.1 MJ/kg (7,899 kcal/kg)',
+    label: 'Coconut shell (reference)',
+    value: 33.1,
+    display: '33.1 MJ/kg · 7,899 kcal',
+    reference: true,
   },
-  { id: 'bagasse', material: 'Sugarcane bagasse', value: '27.9 MJ/kg (6,668 kcal/kg)' },
-  { id: 'straw', material: 'Sugarcane straw', value: '25.4 MJ/kg (6,070 kcal/kg)' },
-  { id: 'cassava', material: 'Cassava stalks', value: '24.7 MJ/kg (5,903 kcal/kg)' },
-  { id: 'tops', material: 'Sugarcane tops', value: '22.8 MJ/kg (5,449 kcal/kg)' },
-  { id: 'leaves', material: 'Sugarcane leaves', value: '21.9 MJ/kg (5,233 kcal/kg)' },
-  { id: 'rice', material: 'Rice husks', value: '21.0 MJ/kg (5,019 kcal/kg)' },
+  { id: 'bagasse', label: 'Sugarcane bagasse', value: 27.9, display: '27.9 MJ/kg · 6,668 kcal' },
+  { id: 'straw', label: 'Sugarcane straw', value: 25.4, display: '25.4 MJ/kg · 6,070 kcal' },
+  { id: 'cassava', label: 'Cassava stalks', value: 24.7, display: '24.7 MJ/kg · 5,903 kcal' },
+  { id: 'tops', label: 'Sugarcane tops', value: 22.8, display: '22.8 MJ/kg · 5,449 kcal' },
+  { id: 'leaves', label: 'Sugarcane leaves', value: 21.9, display: '21.9 MJ/kg · 5,233 kcal' },
+  { id: 'rice', label: 'Rice husks', value: 21.0, display: '21.0 MJ/kg · 5,019 kcal' },
 ];
+
+const charcoalYields: readonly BarDatum[] = [
+  { id: 'bagasse', label: 'Sugarcane bagasse', value: 26, display: '26.0%' },
+  { id: 'mixture', label: 'Treated mixture', value: 31.3, display: '31.3%' },
+  { id: 'straw', label: 'Sugarcane straw', value: 36.8, display: '36.8%' },
+];
+
+const pilotSamples = [
+  { id: 'a', sample: 'A', material: 'Bottom sugarcane stalks left in the field' },
+  { id: 'b', sample: 'B', material: 'Sugarcane leaves and tops' },
+  { id: 'c', sample: 'C', material: 'Sugarcane bagasse' },
+  { id: 'd', sample: 'D', material: 'Mixed sugarcane harvest residue' },
+  { id: 'e', sample: 'E', material: 'Coconut shells (control sample)' },
+  { id: 'f', sample: 'F', material: '25% sugarcane charcoal, 75% coconut charcoal' },
+  { id: 'g', sample: 'G', material: '50% sugarcane charcoal, 50% coconut charcoal' },
+  { id: 'h', sample: 'H', material: '75% sugarcane charcoal, 25% coconut charcoal' },
+];
+
+const trialTemperatures = [400, 450, 500, 550, 600, 650, 700];
 
 const processSteps = [
   {
@@ -229,7 +257,7 @@ const sources: readonly Source[] = [
 
 export function CleanAirSection() {
   return (
-    <>
+    <div className="clean-air-charts">
       <SectionIntro
         eyebrow="A proposed third program"
         lead="After each harvest, Thai farmers burn large quantities of sugarcane leaves, stalks and other crop residues, adding to the country's seasonal PM2.5 pollution. The Foundation proposes to collect these residues and turn them into charcoal in controlled plants, and to offer the program to the Government of Thailand as part of the solution."
@@ -289,29 +317,18 @@ export function CleanAirSection() {
           charcoal with a useful heating value, roughly two-thirds to four-fifths that of the
           coconut-shell reference sample.
         </p>
-        <div className="table-scroll">
-          <table className="data-table">
-            <caption>Reported heating values of charcoal made from crop residues</caption>
-            <thead>
-              <tr>
-                <th scope="col">Charcoal made from</th>
-                <th scope="col">Heating value</th>
-              </tr>
-            </thead>
-            <tbody>
-              {heatingValues.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.material}</th>
-                  <td>{row.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="table-note">
-          Results come from separate studies using different methods, not a side-by-side test. The
-          main drawback reported for sugarcane charcoal is high ash, not low heat.
-        </p>
+        <BarChart
+          data={heatingValues}
+          max={35}
+          note="Heating value of the finished charcoal, dry basis. Results come from separate studies using different methods, not a side-by-side test. The main drawback reported for sugarcane charcoal is high ash, not low heat."
+          title="Reported heating values of charcoal made from crop residues"
+        />
+        <BarChart
+          data={charcoalYields}
+          max={40}
+          note="Slow pyrolysis at 450°C, as a share of dry feed, from one 2022 study."
+          title="Charcoal yield from sugarcane residues"
+        />
       </section>
 
       <Disclosure summary="From field to charcoal">
@@ -319,6 +336,7 @@ export function CleanAirSection() {
           Unlike open burning, controlled carbonization heats the residue with little oxygen. Most
           of it becomes charcoal, and the gases it gives off can be burned to heat the process.
         </p>
+        <ProcessFlow />
         <ol className="plain-list">
           {processSteps.map((step) => (
             <li key={step.id}>{step.text}</li>
@@ -348,6 +366,7 @@ export function CleanAirSection() {
           equipment. Continuous rotary kilns and screw-fed reactors look best suited to fibrous,
           irregular residue like sugarcane.
         </p>
+        <TemperatureProfile />
       </Disclosure>
 
       <Disclosure summary="Keeping the smoke out of the air">
@@ -366,7 +385,60 @@ export function CleanAirSection() {
           electricity and start-up fuel. Plants would also have to meet Thailand&apos;s industrial
           emission limits.
         </p>
+        <EnergyLoop />
       </Disclosure>
+
+      <section className="content-block" aria-labelledby="clean-air-model-title">
+        <h3 id="clean-air-model-title">What a network of plants could produce</h3>
+        <p>
+          Move the sliders to see how much residue a group of plants could take in, and how much
+          charcoal it could make. The starting example is three plants each receiving 100 tonnes a
+          day.
+        </p>
+        <ProductionModel />
+        <p className="table-note">
+          An illustration, not a forecast. It leaves out processing losses, binder and moisture in
+          the finished product, and the heat figure is not the same as electricity that could be
+          generated.
+        </p>
+      </section>
+
+      <section className="content-block" aria-labelledby="clean-air-pilot-title">
+        <h3 id="clean-air-pilot-title">The proposed pilot study</h3>
+        <p>
+          Before building at scale, the Foundation would have an accredited laboratory carbonize
+          real Thai residues side by side, with coconut shell as the control, and compare yield,
+          heating value, fixed carbon, ash, emissions and cost.
+        </p>
+        <div className="table-scroll">
+          <table className="data-table">
+            <caption>Samples to test</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sample</th>
+                <th scope="col">Material</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pilotSamples.map((row) => (
+                <tr key={row.id}>
+                  <th scope="row">{row.sample}</th>
+                  <td>{row.material}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="trial-heading">Each residue would be carbonized at seven temperatures:</p>
+        <ul className="trial-temperatures" aria-label="Trial temperatures">
+          {trialTemperatures.map((temperature) => (
+            <li key={temperature}>{temperature}°C</li>
+          ))}
+        </ul>
+        <p className="table-note">
+          Blends F to H would be mixed after carbonization and tested separately.
+        </p>
+      </section>
 
       <section className="content-block" aria-labelledby="clean-air-phases-title">
         <h3 id="clean-air-phases-title">How the program would grow</h3>
@@ -434,6 +506,6 @@ export function CleanAirSection() {
         description="The impact section outlines proposed measures and the verification needed to support future claims."
         pageId="impact"
       />
-    </>
+    </div>
   );
 }

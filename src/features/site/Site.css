@@ -470,8 +470,7 @@
 
 .step-card h3,
 .support-card h3,
-.progress-card h3,
-.caution-card h3 {
+.progress-card h3 {
   margin: 0.65rem 0 0.5rem;
   color: var(--forest);
   font-size: 1.05rem;
@@ -479,8 +478,7 @@
 
 .step-card > p:last-child,
 .support-card > p,
-.progress-card > p,
-.caution-card p {
+.progress-card > p {
   margin: 0;
   color: var(--body);
   font-size: 0.92rem;
@@ -676,46 +674,10 @@
   line-height: 1.65;
 }
 
-.caution-card {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding: 1.35rem;
-  border: 1px solid #e8d8ba;
-  border-radius: 0.35rem;
-  background: #fffaf0;
-}
-
-.caution-icon {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: #f1e2c6;
-  color: #70491e;
-  font-weight: 800;
-}
-
-.caution-card h3 {
-  margin-top: 0;
-}
-
 .due-diligence-note {
   margin: 1.2rem 0 0;
   color: var(--body);
   line-height: 1.7;
-}
-
-.tax-status-note {
-  margin: 1.1rem 0 0;
-  padding: 0.9rem 1rem;
-  border-left: 3px solid var(--forest-soft);
-  background: var(--sage);
-  color: var(--body);
-  font-size: 0.87rem;
-  line-height: 1.6;
 }
 
 .source-list {
