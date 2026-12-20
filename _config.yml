@@ -12,6 +12,7 @@ exclude:
   - src/app/
   - src/assets/*.jpg
   - src/assets/*.svg
+  - src/assets/*.webp
   - src/entry-server.tsx
   - src/features/
   - src/index.html

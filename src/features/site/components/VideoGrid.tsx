@@ -23,7 +23,7 @@ export function VideoGrid({ videos }: VideoGridProps) {
               controls
               playsInline
               poster={video.poster}
-              // Not "none": Chrome then shows a loading ring over the poster.
+              // Enough to show the length in the player without downloading the video.
               preload="metadata"
               src={videoUrl}
             >

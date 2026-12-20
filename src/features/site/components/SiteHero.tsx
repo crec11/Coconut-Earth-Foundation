@@ -1,5 +1,8 @@
 import { Link } from 'react-router';
 import coconutCanopy from '../../../assets/coconut-canopy.jpg';
+import coconutCanopy640 from '../../../assets/coconut-canopy-640.webp';
+import coconutCanopy800 from '../../../assets/coconut-canopy-800.webp';
+import coconutCanopy1000 from '../../../assets/coconut-canopy-1000.webp';
 import { sectionPath } from '../sectionList';
 
 export function SiteHero() {
@@ -33,6 +36,10 @@ export function SiteHero() {
       <div className="hero-image">
         <img
           src={coconutCanopy}
+          srcSet={`${coconutCanopy640} 640w, ${coconutCanopy800} 800w, ${coconutCanopy1000} 1000w`}
+          sizes="(max-width: 640px) calc(100vw - 1.5rem), 48vw"
+          width={1000}
+          height={750}
           alt="A dense canopy of coconut palms in a tropical forest"
           fetchPriority="high"
         />

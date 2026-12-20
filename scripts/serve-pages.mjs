@@ -18,6 +18,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
   '.vtt': 'text/vtt; charset=utf-8',
+  '.webp': 'image/webp',
   '.xml': 'application/xml',
 };
 const config = await readFile(join(rootDir, '_config.yml'), 'utf8');
