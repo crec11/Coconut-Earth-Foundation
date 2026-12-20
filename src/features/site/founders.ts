@@ -119,9 +119,13 @@ export const contributors: readonly TeamMember[] = [
     id: 'chris-crellin',
     name: 'Chris Crellin',
     role: 'Contributor',
-    bio: ["Chris Crellin is Coconut Earth Foundation's IT advisor."],
+    bio: [
+      "Chris Crellin is Coconut Earth Foundation's IT advisor and software engineer. Based in San Diego, California, Chris has more than 10 years of experience in software, with a focus on data, private equity, and wealth management.",
+      'Originally from the UK, Chris holds a postgraduate degree in Economics and Econometrics from the University of Manchester and worked in Manchester and London before moving to the United States.',
+    ],
     photo: chrisPhoto,
-    photoAlt: 'Chris Crellin, IT advisor to Coconut Earth Foundation, steering a boat',
+    photoAlt:
+      'Chris Crellin, IT advisor to Coconut Earth Foundation, smiling outdoors with palm trees and the ocean behind him',
     photoWidth: 480,
     photoHeight: 640,
   },
