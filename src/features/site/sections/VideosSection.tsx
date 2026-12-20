@@ -6,6 +6,18 @@ const videoBaseUrl = 'https://coconutearth.foundation/src/assets';
 
 const videos = [
   {
+    id: 'before-the-fire',
+    fileName: 'before_the_fire.mp4',
+    title: 'Before the Fire',
+    duration: '3 minutes 48 seconds',
+  },
+  {
+    id: 'before-the-fire-ulingan',
+    fileName: 'before_the_fire_ulingan.mp4',
+    title: 'Before the Fire: Ulingan, Manila',
+    duration: '55 seconds',
+  },
+  {
     id: 'kiln',
     fileName: 'kiln.mp4',
     title: 'Kiln',
@@ -35,8 +47,8 @@ export function VideosSection() {
   return (
     <>
       <PanelIntro eyebrow="Videos" title="See the process and the fuel in action.">
-        Short clips from the project, for illustration only. Planned independent testing is
-        described on the evidence page.
+        Two short films on where charcoal comes from, followed by clips from the project. All are
+        for illustration only. Planned independent testing is described on the evidence page.
       </PanelIntro>
 
       <ul className="video-grid">

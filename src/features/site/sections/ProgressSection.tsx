@@ -51,7 +51,7 @@ export function ProgressSection() {
         </p>
       </ContentBlock>
       <NextPageCard
-        description="Watch short clips of the kiln and the charcoal burning."
+        description="Watch short films on where charcoal comes from, and clips of the kiln and the charcoal burning."
         pageId="videos"
       />
     </>

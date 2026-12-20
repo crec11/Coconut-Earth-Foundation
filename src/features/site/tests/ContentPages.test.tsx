@@ -106,11 +106,13 @@ describe('The evidence page', () => {
 describe('Videos page', () => {
   const videoBase = 'https://coconutearth.foundation/src/assets';
 
-  it('plays all four videos from the GitHub repository rather than the bundle', () => {
+  it('plays all six videos, the two films first, from the GitHub repository rather than the bundle', () => {
     renderRoute('/videos');
 
     const players = document.querySelectorAll('video');
     expect(Array.from(players).map((player) => player.getAttribute('src'))).toEqual([
+      `${videoBase}/before_the_fire.mp4`,
+      `${videoBase}/before_the_fire_ulingan.mp4`,
       `${videoBase}/kiln.mp4`,
       `${videoBase}/burning_log_1.mp4`,
       `${videoBase}/burning_log_2.mp4`,
@@ -126,6 +128,8 @@ describe('Videos page', () => {
     renderRoute('/videos');
 
     for (const title of [
+      'Before the Fire',
+      'Before the Fire: Ulingan, Manila',
       'Kiln',
       'Burning log, clip 1',
       'Burning log, clip 2',

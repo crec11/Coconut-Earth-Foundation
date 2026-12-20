@@ -44,7 +44,8 @@ export const sections: readonly SectionInfo[] = [
   {
     id: 'videos',
     label: 'Videos',
-    summary: 'Short clips of the kiln and the charcoal burning.',
+    summary:
+      'Short films on where charcoal comes from, and clips of the kiln and the charcoal burning.',
   },
   {
     id: 'clean-air',
