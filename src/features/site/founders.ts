@@ -2,6 +2,8 @@ import captainBrittPhoto from '../../assets/captain-britt-reynolds-coconut-earth
 import ericPhoto from '../../assets/eric-james-leitzke-coconut-earth-foundation.jpg';
 import chrisPhoto from '../../assets/chris-crellin-coconut-earth-foundation.jpg';
 import famelaPhoto from '../../assets/famela-ramos-coconut-earth-foundation.jpg';
+import lindseyPhoto from '../../assets/lindsey-kat-leitzke-coconut-earth-foundation.jpg';
+import thomasPhoto from '../../assets/thomas-ichim-coconut-earth-foundation.jpg';
 
 export interface Founder {
   /** Anchor id on the team section, also used to identify the person in structured data. */
@@ -79,6 +81,36 @@ export const boardMembers: readonly TeamMember[] = [
     photoWidth: 250,
     photoHeight: 450,
     photoCredit: 'Photo published by Ballotpedia',
+  },
+  {
+    id: 'lindsey-kat-leitzke',
+    name: 'Lindsey Kat Leitzke',
+    role: 'Board member · Head of Administration',
+    bio: [
+      'Lindsey Kat Leitzke serves as Head of Administration for the Coconut Earth Foundation. She brings a lifelong connection to the Earth to her work, shaped by her relationship with trees and her experience with farming, including urban farming.',
+      'A mother and an empath, Lindsey leads with intuition and compassion. She describes her deep connection with trees as a form of communication. That same attentiveness guides how she cares for people and plants.',
+      'Those who know Lindsey put it simply: everything she touches grows.',
+    ],
+    photo: lindseyPhoto,
+    photoAlt:
+      'Portrait of Lindsey Kat Leitzke, board member and Head of Administration of Coconut Earth Foundation',
+    photoWidth: 480,
+    photoHeight: 660,
+  },
+  {
+    id: 'thomas-ichim',
+    name: 'Thomas E. Ichim, Ph.D.',
+    role: 'Board member',
+    bio: [
+      'Dr. Thomas E. Ichim is a biotechnology executive and immunology researcher. He serves as president and chief scientific officer of Immorta Bio, where he leads research and development in regenerative medicine and immunotherapy for age-related diseases.',
+      'Ichim previously held executive leadership roles at Medistem, where he helped advance a stem cell therapy program through early development and into clinical testing. He founded Immune Advisors and held founding scientific leadership roles at Batu Biologics and Regen BioPharma. He has authored or co-authored peer-reviewed research and co-edited textbooks on RNA interference and immuno-oncology.',
+      'Ichim holds a Ph.D. in immunology, an M.Sc. in microbiology and immunology from the University of Western Ontario, and a B.Sc. in biology from the University of Waterloo.',
+    ],
+    photo: thomasPhoto,
+    photoAlt: 'Portrait of Thomas E. Ichim, Ph.D., board member of Coconut Earth Foundation',
+    photoWidth: 480,
+    photoHeight: 480,
+    photoCredit: 'Photo published by Immorta Bio',
   },
 ];
 

@@ -231,6 +231,36 @@ describe('Meet the team page', () => {
     expect(within(famela).getByText('Photo published by Ballotpedia')).toBeDefined();
   });
 
+  it('lists Lindsey Kat Leitzke under board members as Head of Administration', () => {
+    renderRoute('/meet-the-team');
+
+    const board = screen.getByRole('region', { name: 'Board members' });
+    const lindsey = within(board).getByRole('article', { name: 'Lindsey Kat Leitzke' });
+    expect(lindsey.id).toBe('lindsey-kat-leitzke');
+    expect(within(lindsey).getByText('Board member · Head of Administration')).toBeDefined();
+    expect(within(lindsey).getByText(/everything she touches grows/)).toBeDefined();
+    const photo = within(lindsey).getByRole('img');
+    expect(photo.getAttribute('src')).toMatch(/lindsey-kat-leitzke-coconut-earth-foundation/);
+    expect(photo.getAttribute('width')).toBe('480');
+    expect(photo.getAttribute('height')).toBe('660');
+    expect(lindsey.querySelector('figcaption')).toBeNull();
+  });
+
+  it('lists Thomas E. Ichim under board members, with his photo credited', () => {
+    renderRoute('/meet-the-team');
+
+    const board = screen.getByRole('region', { name: 'Board members' });
+    const thomas = within(board).getByRole('article', { name: 'Thomas E. Ichim, Ph.D.' });
+    expect(thomas.id).toBe('thomas-ichim');
+    expect(within(thomas).getByText('Board member')).toBeDefined();
+    expect(within(thomas).getByText(/chief scientific officer of Immorta Bio/)).toBeDefined();
+    expect(within(thomas).getByText(/University of Waterloo/)).toBeDefined();
+    expect(within(thomas).getByRole('img').getAttribute('src')).toMatch(
+      /thomas-ichim-coconut-earth-foundation/,
+    );
+    expect(within(thomas).getByText('Photo published by Immorta Bio')).toBeDefined();
+  });
+
   it('lists Chris Crellin as a contributor and IT advisor, without a photo credit', () => {
     renderRoute('/meet-the-team');
 
@@ -254,6 +284,8 @@ describe('Meet the team page', () => {
     const founderGrid = screen.getByRole('main').querySelector('.founder-grid') as HTMLElement;
     expect(within(founderGrid).queryByText('Famela Ramos')).toBeNull();
     expect(within(founderGrid).queryByText('Chris Crellin')).toBeNull();
+    expect(within(founderGrid).queryByText('Lindsey Kat Leitzke')).toBeNull();
+    expect(within(founderGrid).queryByText('Thomas E. Ichim, Ph.D.')).toBeNull();
   });
 });
 
