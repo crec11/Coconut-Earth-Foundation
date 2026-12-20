@@ -116,6 +116,7 @@
   font: inherit;
   font-size: 0.88rem;
   font-weight: 750;
+  text-decoration: none;
   transition:
     background-color 160ms ease,
     transform 160ms ease;
@@ -232,12 +233,6 @@
   color: #c9d8cd;
   font-size: 0.85rem;
   line-height: 1.6;
-}
-
-.purpose-copy {
-  margin: 1.4rem 0 0;
-  color: var(--body);
-  line-height: 1.7;
 }
 
 .tab-navigation-card {
@@ -372,11 +367,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  margin-top: 1.8rem;
 }
 
 .founder-card {
   overflow: hidden;
-  border-radius: 0.35rem;
+  border-radius: 0.4rem;
   background: var(--sage);
 }
 
@@ -434,7 +430,7 @@
   grid-template-columns: 10rem minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.25rem;
-  border-radius: 0.35rem;
+  border-radius: 0.4rem;
   background: var(--sage);
 }
 
@@ -474,9 +470,11 @@
 }
 
 .founder-note {
-  margin: 1rem 0 0 !important;
-  padding-top: 1rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--line);
+  color: var(--body);
+  line-height: 1.7;
 }
 
 .text-button,
@@ -529,7 +527,6 @@
 }
 
 .step-card h3,
-.support-card h3,
 .progress-card h3 {
   margin: 0.65rem 0 0.5rem;
   color: var(--forest);
@@ -537,7 +534,6 @@
 }
 
 .step-card > p:last-child,
-.support-card > p,
 .progress-card > p {
   margin: 0;
   color: var(--body);
@@ -548,14 +544,14 @@
 .progress-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-  margin-top: 1.7rem;
+  gap: 1rem;
+  margin-top: 1.8rem;
 }
 
 .progress-card {
   min-height: 12rem;
-  padding: 1.2rem;
-  border-radius: 0.35rem;
+  padding: 1.4rem;
+  border-radius: 0.4rem;
   background: var(--sage);
 }
 
@@ -585,7 +581,7 @@
 .measure-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.8rem;
+  gap: 1rem;
   margin: 1.8rem 0 0;
   padding: 0;
   list-style: none;
@@ -597,8 +593,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.2rem;
-  border-radius: 0.35rem;
+  padding: 1.4rem;
+  border-radius: 0.4rem;
   background: var(--sage);
   color: var(--forest);
   font-size: 0.95rem;
@@ -608,49 +604,15 @@
 
 .impact-detail {
   margin: 1.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.support-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 1rem;
-  margin-top: 1.7rem;
-}
-
-.support-card {
-  position: relative;
-  min-height: 7rem;
-  padding: 1rem 1rem 1rem 3.2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.support-check {
-  position: absolute;
-  top: 1.05rem;
-  left: 0.25rem;
-  display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--sage);
-  color: var(--forest);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.support-card h3 {
-  margin-top: 0;
+  color: var(--body);
+  line-height: 1.7;
 }
 
 .download-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 1.7rem;
+  margin-top: 1.8rem;
 }
 
 .download-card {
@@ -716,9 +678,9 @@
 }
 
 .partner-callout {
-  margin-top: 1.8rem;
+  margin-top: 2rem;
   padding: 1.35rem 1.5rem;
-  border-radius: 0.25rem;
+  border-radius: 0.4rem;
   background: var(--forest);
   color: var(--paper);
 }
@@ -732,16 +694,6 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.65;
-}
-
-.due-diligence-note {
-  margin: 1.2rem 0 0;
-  color: var(--body);
-  line-height: 1.7;
-}
-
-.source-list {
-  margin-top: 0.8rem !important;
 }
 
 .primary-button {
@@ -873,7 +825,6 @@
 
   .step-grid,
   .step-grid-four,
-  .support-grid,
   .download-grid {
     grid-template-columns: 1fr;
   }

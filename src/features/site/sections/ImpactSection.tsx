@@ -1,4 +1,4 @@
-import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
 
@@ -30,8 +30,8 @@ export function ImpactSection() {
         demand displaced, local employment, restored land, tree survival, and household exposure.
         These indicators would require defined baselines and appropriate verification.
       </p>
-      <Disclosure summary="Independent evidence and reporting plan">
-        <ul>
+      <ContentBlock id="reporting-plan-title" title="Independent evidence and reporting plan">
+        <ul className="plain-list">
           <li>
             The supply-chain assessment would document shell origins and seasonality, competing
             uses, collection and transport methods, and processing yields.
@@ -49,8 +49,8 @@ export function ImpactSection() {
             restoration results, limitations, and the rationale for decisions to continue or expand.
           </li>
         </ul>
-      </Disclosure>
-      <Disclosure summary="Restoration and research safeguards">
+      </ContentBlock>
+      <ContentBlock id="safeguards-title" title="Restoration and research safeguards">
         <p>
           Proposed nursery and soil pilots could examine tree growth and survival, coconut genetics,
           and climate adaptation.
@@ -60,7 +60,7 @@ export function ImpactSection() {
           should account for land rights, habitat, water needs, maintenance, and long-term tree
           survival before expansion is considered.
         </p>
-      </Disclosure>
+      </ContentBlock>
       <NextPageCard
         description="The funding section explains how prospective contributions could support evidence and measured progress."
         pageId="support"

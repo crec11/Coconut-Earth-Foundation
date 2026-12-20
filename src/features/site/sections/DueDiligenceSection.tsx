@@ -1,8 +1,28 @@
 import { Link } from 'react-router';
-import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
+import { SourceList } from '../components/SourceList';
+import type { Source } from '../components/SourceList';
 import { sectionPath } from '../sectionList';
+
+const sources: readonly Source[] = [
+  {
+    id: 'who',
+    text: 'World Health Organization: Household air pollution and health',
+    href: 'https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health',
+  },
+  {
+    id: 'world-bank',
+    text: 'World Bank: Clean cooking',
+    href: 'https://www.worldbank.org/en/topic/energy/brief/clean-cooking',
+  },
+  {
+    id: 'owid',
+    text: 'Our World in Data: Indoor air pollution',
+    href: 'https://ourworldindata.org/indoor-air-pollution',
+  },
+];
 
 export function DueDiligenceSection() {
   return (
@@ -11,12 +31,13 @@ export function DueDiligenceSection() {
         eyebrow="Safety, evidence, and responsible funding"
         lead="Review the safety information, evidence, and contribution terms before committing funds."
         title="Funding decisions should account for evidence, risks, and open questions."
-      />
-      <p className="due-diligence-note">
-        Before committing funds, verify the receiving entity, contribution terms, and any tax
-        treatment directly with the Foundation or an appropriate adviser.
-      </p>
-      <Disclosure summary="Charcoal, indoor air, and health claims">
+      >
+        <p className="callout-note">
+          Before committing funds, verify the receiving entity, contribution terms, and any tax
+          treatment directly with the Foundation or an appropriate adviser.
+        </p>
+      </SectionIntro>
+      <ContentBlock id="health-claims-title" title="Charcoal, indoor air, and health claims">
         <p>
           Coconut-shell charcoal remains charcoal: burning it can produce carbon monoxide and
           harmful particulate pollution. Indoor use should not be considered unless equipment is
@@ -28,8 +49,8 @@ export function DueDiligenceSection() {
           pollutants, sourcing, drying, transport, factory energy, and end use. Coconut-shell
           feedstock alone does not substantiate a clean-cooking claim.
         </p>
-      </Disclosure>
-      <Disclosure summary="Public-health context and sources">
+      </ContentBlock>
+      <ContentBlock id="health-context-title" title="Public-health context">
         <p>
           2021 estimates attribute 2.9 million deaths to household air pollution, including more
           than 309,000 deaths among children under five, while 2.1 billion people rely on polluting
@@ -37,36 +58,8 @@ export function DueDiligenceSection() {
           public-health context, not evidence of Coconut Earth Foundation outcomes or proof that its
           product is safer.
         </p>
-        <ul className="source-list">
-          <li>
-            <a
-              href="https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"
-              rel="noreferrer"
-              target="_blank"
-            >
-              World Health Organization: Household air pollution and health
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.worldbank.org/en/topic/energy/brief/clean-cooking"
-              rel="noreferrer"
-              target="_blank"
-            >
-              World Bank: Clean cooking
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://ourworldindata.org/indoor-air-pollution"
-              rel="noreferrer"
-              target="_blank"
-            >
-              Our World in Data: Indoor air pollution
-            </a>
-          </li>
-        </ul>
-      </Disclosure>
+      </ContentBlock>
+      <SourceList sources={sources} />
       <Link className="primary-button" to={sectionPath('support')}>
         Review funding priorities
       </Link>

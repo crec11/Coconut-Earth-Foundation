@@ -1,4 +1,4 @@
-import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
 
@@ -33,25 +33,22 @@ export function SupportSection() {
         lead="Funding could support pilot work, independent testing, and transparent reporting; expansion would depend on the results."
         title="Funding priorities are tied to evidence."
       />
-      <div className="support-grid">
+      <div className="step-grid step-grid-four">
         {supportAreas.map((area) => (
-          <article className="support-card" key={area.title}>
-            <span className="support-check" aria-hidden="true">
-              +
-            </span>
+          <article className="step-card" key={area.title}>
             <h3>{area.title}</h3>
             <p>{area.description}</p>
           </article>
         ))}
       </div>
-      <Disclosure summary="Proposed initial funding stage">
+      <ContentBlock id="initial-funding-title" title="Proposed initial funding stage">
         <p>
           Initial funding could support local consultation, a shell-supply and logistics assessment,
           a costed pilot plan, and an independent research design. Each stage should have a defined
           scope and budget before funds are committed.
         </p>
-      </Disclosure>
-      <Disclosure summary="Later activities and separate campaigns">
+      </ContentBlock>
+      <ContentBlock id="later-activities-title" title="Later activities and separate campaigns">
         <p>
           Collection programs, training, environmental monitoring, and restoration work would
           proceed only after the first pilot has been reviewed and approved. Headquarters projects
@@ -71,8 +68,8 @@ export function SupportSection() {
           an independent survey, a documented mission need, a qualified crew, a safety review,
           insurance, and a separate operating budget. Expedition places are not guaranteed.
         </p>
-      </Disclosure>
-      <Disclosure summary="Governance and supporter reporting">
+      </ContentBlock>
+      <ContentBlock id="governance-title" title="Governance and supporter reporting">
         <p>
           Proposed safeguards include written responsibilities, independent oversight, conflict
           reviews, approved budgets, restricted-contribution records, and expenditure approvals.
@@ -84,7 +81,7 @@ export function SupportSection() {
           roles, processing yields, delivery reliability, research findings, restored area, and tree
           survival, together with limitations and next steps.
         </p>
-      </Disclosure>
+      </ContentBlock>
       <div className="partner-callout">
         <p className="eyebrow">An invitation to partner</p>
         <p>

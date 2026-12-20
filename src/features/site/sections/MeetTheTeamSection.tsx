@@ -11,7 +11,7 @@ export function MeetTheTeamSection() {
         lead="Captain Britt Reynolds and Skipper Eric James Leitzke founded Coconut Earth Foundation to reduce pressure on forests by recovering discarded coconut shells, testing soil and tree-restoration approaches, and sharing evidence that communities and businesses can adapt."
         title="The founders behind Coconut Earth Foundation."
       >
-        <p className="purpose-copy">
+        <p className="callout-note">
           <strong>Initial objective.</strong> The Foundation intends to test a responsible,
           measurable model in Thailand and publish lessons that could inform local adaptation
           elsewhere.

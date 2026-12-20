@@ -1,5 +1,5 @@
 import factoryProductionConcept from '../../../assets/factory-production-concept.jpg';
-import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
 
@@ -41,7 +41,7 @@ export function ApproachSection() {
           </article>
         ))}
       </div>
-      <Disclosure summary="Community collection pilot">
+      <ContentBlock id="collection-pilot-title" title="Community collection pilot">
         <p>
           The proposed pilot would prioritize fallen or discarded coconuts, respect existing local
           uses, and record material origins. Whole coconuts, husks, fiber, and hard shells would be
@@ -54,8 +54,8 @@ export function ApproachSection() {
           proposed barge route would be compared with other freight options, with pickup timing
           based on actual volumes, port access, weather, and cost.
         </p>
-      </Disclosure>
-      <Disclosure summary="Factory production concept">
+      </ContentBlock>
+      <ContentBlock id="factory-concept-title" title="Factory production concept">
         <p>
           The proposed process would include receiving and storing shells, carbonizing them in a
           sealed retort, cooling and crushing, screening, mixing binder, pressing briquettes,
@@ -77,14 +77,14 @@ export function ApproachSection() {
             facility.
           </figcaption>
         </figure>
-      </Disclosure>
-      <Disclosure summary="When to expand">
+      </ContentBlock>
+      <ContentBlock id="expansion-title" title="When to expand">
         <p>
           Expansion should proceed only after a costed pilot establishes workable supply, community
           participation, receiving capacity, and operating results. Each location would need to be
           adapted to local needs, infrastructure, and regulations.
         </p>
-      </Disclosure>
+      </ContentBlock>
       <NextPageCard
         description="See what is under way in Thailand and what is planned in California."
         pageId="progress"

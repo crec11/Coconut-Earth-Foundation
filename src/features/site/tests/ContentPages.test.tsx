@@ -313,7 +313,7 @@ describe('Progress page', () => {
       .getByRole('heading', { name: 'Gas handling and recovery' })
       .closest('article');
     expect(within(gas as HTMLElement).getByText('Being built')).toBeDefined();
-    expect(screen.getByText('California headquarters').closest('details')?.open).toBe(true);
+    expect(screen.getByRole('region', { name: 'California headquarters' })).toBeDefined();
     expect(
       screen.getByText(/seven acres in El Cajon, California, which has been purchased/),
     ).toBeDefined();
@@ -321,7 +321,7 @@ describe('Progress page', () => {
   });
 });
 
-describe('Clean air initiative page', () => {
+describe('Clean air program page', () => {
   it('presents the program as a preliminary proposal for the Thai government', () => {
     renderRoute('/clean-air');
 
@@ -373,7 +373,7 @@ describe('Clean air initiative page', () => {
   });
 });
 
-describe('Clean air research page', () => {
+describe('Clean air science page', () => {
   it('charts crop-residue charcoal against the coconut-shell reference sample', () => {
     renderRoute('/clean-air-research');
 
@@ -487,19 +487,39 @@ describe('Downloads page', () => {
 });
 
 describe('Expandable sections', () => {
-  it.each([
-    '/approach',
-    '/progress',
-    '/clean-air',
-    '/clean-air-research',
-    '/impact',
-    '/support',
-    '/due-diligence',
-  ])('are open by default on %s', (path) => {
+  it.each(['/clean-air', '/clean-air-research'])('are open by default on %s', (path) => {
     renderRoute(path);
 
     const disclosures = screen.getByRole('main').querySelectorAll('details');
     expect(disclosures.length).toBeGreaterThan(0);
     disclosures.forEach((disclosure) => expect(disclosure.open).toBe(true));
+  });
+});
+
+describe('Titled content sections', () => {
+  it.each([
+    ['/approach', ['Community collection pilot', 'Factory production concept', 'When to expand']],
+    ['/progress', ['California headquarters']],
+    ['/impact', ['Independent evidence and reporting plan', 'Restoration and research safeguards']],
+    [
+      '/support',
+      [
+        'Proposed initial funding stage',
+        'Later activities and separate campaigns',
+        'Governance and supporter reporting',
+      ],
+    ],
+    [
+      '/due-diligence',
+      ['Charcoal, indoor air, and health claims', 'Public-health context', 'Sources'],
+    ],
+  ])('are always visible and named by their heading on %s', (path, titles) => {
+    renderRoute(path);
+
+    expect(screen.getByRole('main').querySelector('details')).toBeNull();
+    titles.forEach((title) => {
+      const section = screen.getByRole('region', { name: title });
+      expect(within(section).getByRole('heading', { level: 3, name: title })).toBeDefined();
+    });
   });
 });

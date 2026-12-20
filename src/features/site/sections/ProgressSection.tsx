@@ -1,4 +1,4 @@
-import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
 
@@ -39,7 +39,7 @@ export function ProgressSection() {
           </article>
         ))}
       </div>
-      <Disclosure summary="California headquarters">
+      <ContentBlock id="headquarters-title" title="California headquarters">
         <p>
           The headquarters is a site of about seven acres in El Cajon, California, which has been
           purchased.
@@ -49,7 +49,7 @@ export function ProgressSection() {
           studies, restoration trials, meetings, and research coordination. Each of these still
           needs county permits, a water supply, and an approved operating budget before it begins.
         </p>
-      </Disclosure>
+      </ContentBlock>
       <NextPageCard
         description="Read the proposal to recover crop waste that Thai farmers now burn, and turn it into charcoal instead."
         pageId="clean-air"
