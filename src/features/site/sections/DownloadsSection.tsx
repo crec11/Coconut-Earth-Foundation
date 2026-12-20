@@ -7,6 +7,7 @@ const downloads = [
       'This one-page document summarizes the Coconut Earth Foundation mission and its proposed work.',
     fileName: 'coconut-earth-foundation-one-pager.pdf',
     href: '/docs/pdf/CEF_Donor_One_Page_Key_Points.pdf',
+    size: '2.1 MB',
   },
   {
     title: 'Full slide deck',
@@ -14,6 +15,7 @@ const downloads = [
       'The full presentation provides additional detail on the mission and proposed activities.',
     fileName: 'coconut-earth-foundation-full-slide-deck.pdf',
     href: '/docs/pdf/CEF_Donor_Full_Presentation.pdf',
+    size: '24.3 MB',
   },
 ];
 
@@ -27,7 +29,7 @@ export function DownloadsSection() {
       <div className="download-grid">
         {downloads.map((document) => (
           <article className="download-card" key={document.fileName}>
-            <p className="download-format">PDF document</p>
+            <p className="download-format">PDF document, {document.size}</p>
             <h3>{document.title}</h3>
             <p className="download-description">{document.description}</p>
             <a

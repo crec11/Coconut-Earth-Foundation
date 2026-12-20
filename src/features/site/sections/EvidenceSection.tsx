@@ -76,18 +76,25 @@ const plannedTests = [
 
 const sources: readonly Source[] = [
   { id: 'sgs', text: 'SGS-CSTC Standards Technical Services, test report MNE181387TJ (June 2018)' },
-  { id: 'fao', text: 'FAO, Industrial charcoal making: charcoal quality and typical analyses' },
+  {
+    id: 'fao',
+    text: 'FAO, Industrial charcoal making: charcoal quality and typical analyses',
+    href: 'https://www.fao.org/4/x5328e/x5328e0b.htm',
+  },
   {
     id: 'korea',
     text: 'Journal of the Korean Wood Science and Technology (2020), fuel properties and air pollutants of charcoal',
+    href: 'https://doi.org/10.5658/wood.2020.48.2.253',
   },
   {
     id: 'ghana',
     text: 'Energies (2020), coconut wastes as a bioresource for sustainable energy in Ghana',
+    href: 'https://doi.org/10.3390/en13092178',
   },
   {
     id: 'malaysia',
     text: 'Sains Malaysiana (2021), coconut-shell charcoal production in a downdraft reactor',
+    href: 'https://doi.org/10.17576/jsm-2021-5012-20',
   },
   {
     id: 'kenya',
