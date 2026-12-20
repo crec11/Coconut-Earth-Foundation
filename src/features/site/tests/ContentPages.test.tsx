@@ -54,12 +54,12 @@ describe('Why it matters page', () => {
     expect(whoLink.getAttribute('rel')).toBe('noreferrer');
   });
 
-  it('links on to the evidence page', () => {
+  it('links on to the approach page', () => {
     renderRoute('/why-it-matters');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByText('Next: The evidence')).toBeDefined();
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/evidence');
+    expect(within(callout).getByText('Next: Our approach')).toBeDefined();
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/approach');
   });
 });
 
@@ -95,11 +95,11 @@ describe('The evidence page', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(9);
   });
 
-  it('links on to the meet the team page', () => {
+  it('links on to the progress page', () => {
     renderRoute('/evidence');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/meet-the-team');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/progress');
   });
 });
 
@@ -136,10 +136,11 @@ describe('Videos page', () => {
     }
   });
 
-  it('is the last page, so it has no next-page callout', () => {
+  it('links on to the clean air program page', () => {
     renderRoute('/videos');
 
-    expect(screen.queryByRole('complementary', { name: 'Continue exploring' })).toBeNull();
+    const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
   });
 });
 
@@ -361,8 +362,8 @@ describe('Clean air program page', () => {
     expect(screen.getByText(/Stop cutting trees for charcoal/)).toBeDefined();
   });
 
-  it('sits between the progress page and the research page', () => {
-    renderRoute('/progress');
+  it('sits between the videos page and the science page', () => {
+    renderRoute('/videos');
     let callout = screen.getByRole('complementary', { name: 'Continue exploring' });
     expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
     cleanup();

@@ -47,8 +47,8 @@ export function MeetTheTeamSection() {
         support is intended to advance program work.
       </p>
       <NextPageCard
-        description="The next section explains the three stages of the proposed model, beginning with local shell recovery in Thailand."
-        pageId="approach"
+        description="The funding section explains how prospective contributions could support evidence and measured progress."
+        pageId="support"
       />
     </>
   );

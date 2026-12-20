@@ -30,17 +30,17 @@ describe('SiteHeader', () => {
     ).toEqual([
       'Home',
       'Why it matters',
-      'The evidence',
-      'Meet the team',
       'Our approach',
+      'The evidence',
       'Progress',
+      'Videos',
       'Clean air program',
       'Clean air science',
       'Impact',
+      'Meet the team',
       'Support',
       'Due diligence',
       'Downloads',
-      'Videos',
     ]);
     expect(
       within(mainNav()).getByRole('link', { name: 'Meet the team' }).getAttribute('href'),

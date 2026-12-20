@@ -62,8 +62,8 @@ export function ImpactSection() {
         </p>
       </ContentBlock>
       <NextPageCard
-        description="The funding section explains how prospective contributions could support evidence and measured progress."
-        pageId="support"
+        description="Meet the founders, Captain Britt Reynolds and Skipper Eric James Leitzke, and read the Foundation's initial objective."
+        pageId="meet-the-team"
       />
     </>
   );

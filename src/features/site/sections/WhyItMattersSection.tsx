@@ -164,16 +164,16 @@ export function WhyItMattersSection() {
         <p>
           Around 60 million tonnes of coconuts are grown worldwide each year. Their hard shells are
           dense and carbonize well, yet they are often treated as waste. Turning them into charcoal
-          could meet some of the demand that currently falls on living trees. The next section looks
-          at what the evidence shows.
+          could meet some of the demand that currently falls on living trees. The next section sets
+          out how we plan to do it.
         </p>
       </section>
 
       <SourceList sources={sources} />
 
       <NextPageCard
-        description="See what laboratory tests and published research say about coconut-shell charcoal."
-        pageId="evidence"
+        description="The three stages of the proposed model, beginning with local shell recovery in Thailand."
+        pageId="approach"
       />
     </>
   );

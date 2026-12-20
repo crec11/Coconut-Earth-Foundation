@@ -225,8 +225,8 @@ export function EvidenceSection() {
       <SourceList sources={sources} />
 
       <NextPageCard
-        description="Meet the founders, Captain Britt Reynolds and Skipper Eric James Leitzke, and read the Foundation's initial objective."
-        pageId="meet-the-team"
+        description="See what is under way in Thailand and what is planned in California."
+        pageId="progress"
       />
     </>
   );

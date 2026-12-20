@@ -1,16 +1,16 @@
 export type SectionId =
   | 'why-it-matters'
-  | 'evidence'
-  | 'meet-the-team'
   | 'approach'
+  | 'evidence'
   | 'progress'
+  | 'videos'
   | 'clean-air'
   | 'clean-air-research'
   | 'impact'
+  | 'meet-the-team'
   | 'support'
   | 'due-diligence'
-  | 'downloads'
-  | 'videos';
+  | 'downloads';
 
 export interface SectionInfo {
   id: SectionId;
@@ -26,26 +26,25 @@ export const sections: readonly SectionInfo[] = [
     summary: 'How charcoal demand drives forest loss, harms health, and where coconut shells fit.',
   },
   {
-    id: 'evidence',
-    label: 'The evidence',
-    summary: 'What laboratory tests and published research show about coconut-shell charcoal.',
-  },
-  {
-    id: 'meet-the-team',
-    label: 'Meet the team',
-    summary:
-      'Captain Britt Reynolds and Skipper Eric James Leitzke, the founders behind the mission.',
-  },
-  {
     id: 'approach',
     label: 'Our approach',
     summary: 'The three-stage model, from local shell recovery in Thailand to careful expansion.',
+  },
+  {
+    id: 'evidence',
+    label: 'The evidence',
+    summary: 'What laboratory tests and published research show about coconut-shell charcoal.',
   },
   {
     id: 'progress',
     label: 'Progress',
     summary:
       'The Thailand eco-factory under construction and the newly purchased California headquarters.',
+  },
+  {
+    id: 'videos',
+    label: 'Videos',
+    summary: 'Short clips of the kiln and the charcoal burning.',
   },
   {
     id: 'clean-air',
@@ -65,6 +64,12 @@ export const sections: readonly SectionInfo[] = [
     summary: 'The measures that will show whether the work is succeeding.',
   },
   {
+    id: 'meet-the-team',
+    label: 'Meet the team',
+    summary:
+      'Captain Britt Reynolds and Skipper Eric James Leitzke, the founders behind the mission.',
+  },
+  {
     id: 'support',
     label: 'Support',
     summary: 'How contributions could fund pilot work, independent testing, and reporting.',
@@ -78,11 +83,6 @@ export const sections: readonly SectionInfo[] = [
     id: 'downloads',
     label: 'Downloads',
     summary: 'The one-pager and full presentation for further detail.',
-  },
-  {
-    id: 'videos',
-    label: 'Videos',
-    summary: 'Short clips of the kiln and the charcoal burning.',
   },
 ];
 

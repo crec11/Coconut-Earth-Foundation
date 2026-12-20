@@ -91,17 +91,17 @@ describe('SiteHomePage', () => {
       .map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual([
       '/why-it-matters',
-      '/evidence',
-      '/meet-the-team',
       '/approach',
+      '/evidence',
       '/progress',
+      '/videos',
       '/clean-air',
       '/clean-air-research',
       '/impact',
+      '/meet-the-team',
       '/support',
       '/due-diligence',
       '/downloads',
-      '/videos',
     ]);
   });
 

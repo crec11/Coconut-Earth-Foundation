@@ -86,8 +86,8 @@ export function ApproachSection() {
         </p>
       </ContentBlock>
       <NextPageCard
-        description="See what is under way in Thailand and what is planned in California."
-        pageId="progress"
+        description="See what laboratory tests and published research say about coconut-shell charcoal."
+        pageId="evidence"
       />
     </>
   );

@@ -51,8 +51,8 @@ export function ProgressSection() {
         </p>
       </ContentBlock>
       <NextPageCard
-        description="Read the proposal to recover crop waste that Thai farmers now burn, and turn it into charcoal instead."
-        pageId="clean-air"
+        description="Watch short clips of the kiln and the charcoal burning."
+        pageId="videos"
       />
     </>
   );

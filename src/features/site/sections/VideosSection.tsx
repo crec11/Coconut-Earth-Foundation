@@ -1,3 +1,4 @@
+import { NextPageCard } from '../components/NextPageCard';
 import { PanelIntro } from '../components/PanelIntro';
 
 // Served by GitHub Pages straight from the repository, so the large clips aren't copied into the build.
@@ -58,6 +59,11 @@ export function VideosSection() {
           </li>
         ))}
       </ul>
+
+      <NextPageCard
+        description="Read the proposal to recover crop waste that Thai farmers now burn, and turn it into charcoal instead."
+        pageId="clean-air"
+      />
     </>
   );
 }
