@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { sections } from './sectionList';
 import type { SectionId } from './sectionList';
 import { ApproachSection } from './sections/ApproachSection';
+import { CleanAirResearchSection } from './sections/CleanAirResearchSection';
 import { CleanAirSection } from './sections/CleanAirSection';
 import { DownloadsSection } from './sections/DownloadsSection';
 import { DueDiligenceSection } from './sections/DueDiligenceSection';
@@ -20,6 +21,7 @@ const content: Record<SectionId, ReactNode> = {
   approach: <ApproachSection />,
   progress: <ProgressSection />,
   'clean-air': <CleanAirSection />,
+  'clean-air-research': <CleanAirResearchSection />,
   impact: <ImpactSection />,
   support: <SupportSection />,
   'due-diligence': <DueDiligenceSection />,

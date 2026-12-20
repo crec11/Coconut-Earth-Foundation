@@ -35,6 +35,7 @@ describe('SiteHeader', () => {
       'Our approach',
       'Progress',
       'Clean air initiative',
+      'Clean air research',
       'Impact',
       'Support',
       'Due diligence',

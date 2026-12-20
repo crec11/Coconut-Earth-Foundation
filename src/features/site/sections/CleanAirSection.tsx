@@ -1,132 +1,111 @@
-import { BarChart } from '../clean-air/BarChart';
-import type { BarDatum } from '../clean-air/BarChart';
 import '../clean-air/CleanAir.css';
-import { EnergyLoop } from '../clean-air/EnergyLoop';
-import { ProcessFlow } from '../clean-air/ProcessFlow';
-import { ProductionModel } from '../clean-air/ProductionModel';
-import { TemperatureProfile } from '../clean-air/TemperatureProfile';
+import { BulletList, SimpleTable } from '../clean-air/SimpleTable';
 import { Disclosure } from '../components/Disclosure';
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
-import { SourceList } from '../components/SourceList';
-import type { Source } from '../components/SourceList';
+
+const problemCards = [
+  {
+    title: 'The problem',
+    description: 'Open-field burning of crop residues adds to seasonal air pollution.',
+  },
+  {
+    title: 'The alternative',
+    description: 'Collect surplus residues and recycle them in industrial plants instead.',
+  },
+  {
+    title: 'Controlled recycling',
+    description: 'Engineered plants with emissions control and energy recovery.',
+  },
+  {
+    title: 'Community benefits',
+    description: 'Extra income for farmers, rural jobs and cleaner air.',
+  },
+];
 
 const objectives = [
-  { id: 'burning', text: 'Reduce open-field burning of crop residues after harvest.' },
-  { id: 'air', text: 'Reduce the fine-particle pollution (PM2.5) that burning adds to the air.' },
-  {
-    id: 'income',
-    text: 'Pay farmers for surplus residues, so collection pays better than burning.',
-  },
-  { id: 'trees', text: 'Turn the residues into charcoal products that do not come from trees.' },
-  { id: 'jobs', text: 'Create jobs in rural collection centres and processing plants.' },
+  'Reduce open-field burning of crop residues.',
+  'Reduce PM2.5 and other harmful air pollutants.',
+  'Give Thai farmers another source of income.',
+  'Turn discarded crop residues into useful charcoal that does not come from trees.',
+  'Reduce dependence on charcoal made from trees.',
+  'Build modern recycling plants with controlled emissions.',
+  'Create jobs in rural communities.',
+  "Support Thailand's environmental and sustainable development goals.",
 ];
 
 const materials = [
-  { id: 'cane-stalks', material: 'Sugarcane stalk residue', source: 'Harvested sugarcane fields' },
-  { id: 'cane-leaves', material: 'Sugarcane leaves and tops', source: 'Left after harvest' },
-  { id: 'bagasse', material: 'Sugarcane bagasse', source: 'Sugar mills' },
-  { id: 'coconut', material: 'Coconut shells', source: 'Coconut processors and communities' },
-  { id: 'corn', material: 'Corn stalks and cobs', source: 'Harvested cornfields' },
-  { id: 'rice', material: 'Rice husks and straw', source: 'Rice farms and mills' },
-  { id: 'cassava', material: 'Cassava stalks', source: 'Farming communities' },
+  ['Sugarcane stalk residue', 'Harvested sugarcane fields'],
+  ['Sugarcane leaves and tops', 'Left after harvest'],
+  ['Sugarcane bagasse', 'Sugar mills'],
+  ['Coconut shells', 'Coconut processors and communities'],
+  ['Corn stalks and cobs', 'Harvested cornfields'],
+  ['Rice husks and straw', 'Rice farms and mills'],
+  ['Cassava stalks', 'Farming communities'],
+  ['Other suitable organic waste', 'Approved farm sources'],
 ];
 
-const heatingValues: readonly BarDatum[] = [
+const sugarcaneParts = [
   {
-    id: 'coconut',
-    label: 'Coconut shell (reference)',
-    value: 33.1,
-    display: '33.1 MJ/kg · 7,899 kcal',
-    reference: true,
-  },
-  { id: 'bagasse', label: 'Sugarcane bagasse', value: 27.9, display: '27.9 MJ/kg · 6,668 kcal' },
-  { id: 'straw', label: 'Sugarcane straw', value: 25.4, display: '25.4 MJ/kg · 6,070 kcal' },
-  { id: 'cassava', label: 'Cassava stalks', value: 24.7, display: '24.7 MJ/kg · 5,903 kcal' },
-  { id: 'tops', label: 'Sugarcane tops', value: 22.8, display: '22.8 MJ/kg · 5,449 kcal' },
-  { id: 'leaves', label: 'Sugarcane leaves', value: 21.9, display: '21.9 MJ/kg · 5,233 kcal' },
-  { id: 'rice', label: 'Rice husks', value: 21.0, display: '21.0 MJ/kg · 5,019 kcal' },
-];
-
-const charcoalYields: readonly BarDatum[] = [
-  { id: 'bagasse', label: 'Sugarcane bagasse', value: 26, display: '26.0%' },
-  { id: 'mixture', label: 'Treated mixture', value: 31.3, display: '31.3%' },
-  { id: 'straw', label: 'Sugarcane straw', value: 36.8, display: '36.8%' },
-];
-
-const pilotSamples = [
-  { id: 'a', sample: 'A', material: 'Bottom sugarcane stalks left in the field' },
-  { id: 'b', sample: 'B', material: 'Sugarcane leaves and tops' },
-  { id: 'c', sample: 'C', material: 'Sugarcane bagasse' },
-  { id: 'd', sample: 'D', material: 'Mixed sugarcane harvest residue' },
-  { id: 'e', sample: 'E', material: 'Coconut shells (control sample)' },
-  { id: 'f', sample: 'F', material: '25% sugarcane charcoal, 75% coconut charcoal' },
-  { id: 'g', sample: 'G', material: '50% sugarcane charcoal, 50% coconut charcoal' },
-  { id: 'h', sample: 'H', material: '75% sugarcane charcoal, 25% coconut charcoal' },
-];
-
-const trialTemperatures = [400, 450, 500, 550, 600, 650, 700];
-
-const processSteps = [
-  {
-    id: 'collect',
-    text: 'Collect: bale surplus stalks, leaves and tops, weigh them on arrival and store them under cover. Collection must leave the roots that regrow next season (ratoons) undamaged.',
+    part: 'Stubble',
+    detail:
+      'The bottom of the stalk left after harvest. Suitable if it carries little soil, but some must stay in the field so the cane regrows.',
   },
   {
-    id: 'clean',
-    text: 'Clean and shred: screen out soil and stones, remove metal, and shred the stalks to an even size. Soil left in the feed ends up as ash in the charcoal.',
+    part: 'Roots',
+    detail:
+      'Less suitable: they carry soil, which raises ash, and they keep organic matter in the soil.',
   },
   {
-    id: 'dry',
-    text: 'Dry: bring moisture down to about 10–12%, ideally using heat recovered from the carbonization stage.',
+    part: 'Bagasse',
+    detail:
+      'The fibre left after the juice is pressed out. Available from sugar mills, although many mills already burn it for energy.',
   },
   {
-    id: 'carbonize',
-    text: 'Carbonize: heat the residue in a sealed, low-oxygen reactor (slow pyrolysis), so that it turns to charcoal instead of burning away.',
-  },
-  {
-    id: 'recover',
-    text: 'Recover gases: burn the gases and vapours given off to heat the reactor and dryer, instead of venting them as smoke.',
-  },
-  {
-    id: 'cool',
-    text: 'Cool: cool the hot charcoal in enclosed chambers, as it can catch fire on contact with air.',
-  },
-  {
-    id: 'finish',
-    text: 'Finish: crush, screen and press the charcoal into briquettes or pellets, then test each batch.',
+    part: 'Leaves and tops',
+    detail:
+      'A good feedstock where they would otherwise be burned. Some should stay in the field to protect the soil.',
   },
 ];
 
-const carbonizationConditions = [
-  { id: 'temperature', parameter: 'Final temperature', value: '450–600°C (first trials at 500°C)' },
-  { id: 'heating', parameter: 'Heating rate', value: '5–20°C per minute' },
-  { id: 'residence', parameter: 'Time in the hot zone', value: '30–120 minutes' },
-  { id: 'moisture', parameter: 'Feed moisture', value: '8–15%' },
-  { id: 'yield', parameter: 'Expected charcoal yield', value: '25–35% of dry feed' },
+const collectionSteps = [
+  'Registering participating farmers and cooperatives.',
+  'Mapping the residue available in each region.',
+  'Paying farmers for eligible residue.',
+  'Regional collection and transport.',
+  'Collection and storage centres.',
+  'Delivery to professionally managed recycling plants.',
 ];
 
-const emissionControls = [
-  {
-    id: 'cyclone',
-    text: 'Cyclone separators to remove larger particles and charcoal dust.',
-  },
-  {
-    id: 'oxidizer',
-    text: 'A thermal oxidizer or secondary combustion chamber to burn off carbon monoxide, smoke and organic vapours, with the heat reused.',
-  },
-  {
-    id: 'baghouse',
-    text: 'Fabric (baghouse) filters to capture fine particles, including PM2.5.',
-  },
-  {
-    id: 'scrubber',
-    text: 'Wet scrubbers where needed, with the scrubber water treated before reuse or disposal.',
-  },
-  {
-    id: 'monitoring',
-    text: 'Continuous emissions monitoring, checked by independent stack tests.',
-  },
+const plantObjectives = [
+  'Capturing the gases from carbonization and burning them for heat.',
+  'Advanced emissions control and filtration.',
+  'Independent air-quality monitoring.',
+  'Responsible handling of processing residues.',
+  'Energy recovery wherever it is technically possible.',
+  'Safe workplaces and fair employment.',
+  'Compliance with Thai environmental and industrial regulations.',
+];
+
+const products = [
+  ['Barbecue charcoal briquettes', 'Good'],
+  ['Outdoor campfire logs', 'Promising'],
+  ['Industrial biomass fuel', 'Good'],
+  ['Agricultural biochar', 'Very promising'],
+  ['Premium shisha charcoal', 'Less suitable'],
+];
+
+const researchAreas = [
+  'How much crop residue each province produces.',
+  'When crops are harvested and burned through the year.',
+  'Which residues make good charcoal.',
+  'Charcoal quality and energy value.',
+  'Ash and contaminants in the charcoal.',
+  'Air emissions from the plants.',
+  'Soil health, and how much residue can be removed sustainably.',
+  'The cost of collection and transport.',
+  'Carbon footprint and greenhouse gases.',
+  'The income farmers would earn.',
 ];
 
 const phases = [
@@ -134,7 +113,7 @@ const phases = [
     number: '01',
     title: 'Research',
     description:
-      'Map residue supply by province, test local residues in an accredited laboratory, and consult government agencies.',
+      'Map residue supply by province, test local residues in an accredited laboratory, consult government agencies and assess regional partners.',
   },
   {
     number: '02',
@@ -152,107 +131,66 @@ const phases = [
     number: '04',
     title: 'National',
     description:
-      'Build a coordinated recovery network with government agencies, farming communities and partners.',
+      'Build a coordinated recovery network across Thailand with government agencies, farming communities and partners.',
   },
+];
+
+const regions = [
+  'Lop Buri',
+  'Nakhon Ratchasima',
+  'Khon Kaen',
+  'Kanchanaburi',
+  'Nakhon Sawan',
+  'Udon Thani',
+];
+
+const cooperationAreas = [
+  'Crop residue statistics.',
+  'Identifying the regions where burning is worst.',
+  'Access to farming cooperatives and communities.',
+  'Research and laboratory support.',
+  'Environmental and industrial permits.',
+  'Finding suitable plant locations.',
+  'Environmental grants and development funding.',
+  'Farmer participation and payment programs.',
+  'Public education and awareness campaigns.',
+  'Independent environmental monitoring.',
 ];
 
 const partners = [
-  {
-    id: 'mnre',
-    agency: 'Ministry of Natural Resources and Environment',
-    role: 'Environmental policy',
-  },
-  {
-    id: 'pcd',
-    agency: 'Pollution Control Department',
-    role: 'PM2.5 data and emissions monitoring',
-  },
-  {
-    id: 'moac',
-    agency: 'Ministry of Agriculture and Cooperatives',
-    role: 'Farmer participation',
-  },
-  {
-    id: 'ocsb',
-    agency: 'Office of the Cane and Sugar Board',
-    role: 'Sugarcane statistics and industry partners',
-  },
-  {
-    id: 'doae',
-    agency: 'Department of Agricultural Extension',
-    role: 'Regional collection programs',
-  },
-  {
-    id: 'diw',
-    agency: 'Department of Industrial Works',
-    role: 'Factory licensing and emissions compliance',
-  },
-  {
-    id: 'tgo',
-    agency: 'Thailand Greenhouse Gas Management Organization',
-    role: 'Carbon accounting',
-  },
-  { id: 'boi', agency: 'Board of Investment', role: 'Investment incentives' },
-  { id: 'energy', agency: 'Ministry of Energy', role: 'Energy recovery research' },
+  ['Ministry of Natural Resources and Environment', 'Environmental policy and cooperation'],
+  ['Pollution Control Department (PCD)', 'PM2.5 statistics and emissions monitoring'],
+  ['Ministry of Agriculture and Cooperatives', 'Farmer participation'],
+  ['Office of the Cane and Sugar Board (OCSB)', 'Sugarcane statistics and industry partners'],
+  ['Department of Agricultural Extension', 'Regional collection programs'],
+  ['Department of Industrial Works', 'Factory licensing and emissions compliance'],
+  [
+    'Thailand Greenhouse Gas Management Organization (TGO)',
+    'Carbon accounting and possible carbon credits',
+  ],
+  ['Thailand Board of Investment (BOI)', 'Investment incentives'],
+  ['Ministry of Energy', 'Renewable energy and energy recovery research'],
 ];
 
 const measures = [
-  { id: 'tonnes', text: 'Tonnes of crop residue collected.' },
-  { id: 'burning', text: 'Open-field burning avoided, estimated from the residue collected.' },
-  { id: 'farmers', text: 'Farmers taking part, and the income paid to them.' },
-  { id: 'jobs', text: 'Jobs created.' },
-  { id: 'charcoal', text: 'Charcoal produced, and the wood charcoal it could replace.' },
-  {
-    id: 'emissions',
-    text: 'Air pollutant and greenhouse-gas reductions, counted only once independently verified.',
-  },
+  'Tonnes of crop residue recovered.',
+  'Open-field burning avoided.',
+  'Verified reductions in air pollutants.',
+  'Number of participating farmers.',
+  'Extra income paid to farming communities.',
+  'Jobs created.',
+  'Charcoal produced without cutting trees.',
+  'Wood charcoal replaced.',
+  'Net greenhouse-gas reductions, once independently verified.',
 ];
 
-const unproven = [
-  {
-    id: 'stalks',
-    text: 'How good charcoal from the bottom stalks left in the field would be. The published studies tested bagasse, straw, leaves and tops, not these stalks.',
-  },
-  {
-    id: 'ash',
-    text: 'That ash can be kept low enough. A 2026 study found 19% ash in bagasse charcoal, too high for Thai cooking-charcoal standards.',
-  },
-  {
-    id: 'net-emissions',
-    text: 'That the whole system, including collection, transport and processing, cuts emissions compared with burning in the field.',
-  },
-  {
-    id: 'soil',
-    text: 'How much residue can be removed without harming soil health or the next harvest.',
-  },
-];
-
-const sources: readonly Source[] = [
-  {
-    id: 'cep-2022',
-    text: 'Chemical Engineering and Processing – Process Intensification (2022), biochar production from sugarcane biomass using slow pyrolysis',
-  },
-  {
-    id: 'iea',
-    text: 'IEA Bioenergy Task 34, biomass carbonization research in Thailand',
-  },
-  {
-    id: 'acs-2020',
-    text: 'ACS Omega (2020), properties of sugarcane harvest residue components',
-  },
-  {
-    id: 'bagasse-2026',
-    text: 'Study of sugarcane bagasse charcoal against Thai charcoal standards (2026)',
-  },
-  {
-    id: 'brazil-1999',
-    text: 'Studies of the Brazilian sugarcane bagasse carbonisation process and products properties (1999)',
-  },
-  { id: 'fao', text: 'FAO, Carbonisation processes and modern carbonising retort systems' },
-  {
-    id: 'epa',
-    text: 'US EPA, Compilation of Air Pollutant Emission Factors (AP-42), charcoal manufacturing',
-  },
+const researchPriorities = [
+  "Thailand's sugarcane industry: annual production, area planted and the residue it leaves.",
+  "Thailand's burning problem: PM2.5 data, seasonal burning patterns and health effects.",
+  'Scientific evidence: published research on sugarcane charcoal and biochar quality.',
+  'Plant feasibility: residue supply, transport costs and possible plant locations.',
+  'Farmer payments: what it would cost to buy surplus residue instead of farmers burning it.',
+  'Funding: environmental grants, incentives and public-private partnerships.',
 ];
 
 export function CleanAirSection() {
@@ -264,23 +202,28 @@ export function CleanAirSection() {
         title="Recovering crop waste instead of burning it."
       >
         <p className="callout-note">
-          This is a preliminary proposal. It has not been agreed with the Thai government, and its
-          figures still need independent research, feasibility studies and regulatory approval.
+          This is a preliminary proposal for discussion with the Thai government, subject to
+          research, feasibility studies and regulatory approval.
         </p>
       </SectionIntro>
+
+      <div className="step-grid step-grid-four">
+        {problemCards.map((card) => (
+          <article className="step-card" key={card.title}>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+          </article>
+        ))}
+      </div>
 
       <section className="content-block" aria-labelledby="clean-air-goals-title">
         <h3 id="clean-air-goals-title">What the program aims to do</h3>
         <p>
-          The program would sit alongside the Foundation&apos;s coconut-shell recovery and
-          tree-planting work. Together they would protect existing forests, plant new trees and cut
-          the burning that pollutes Thailand&apos;s air.
+          The program would be the Foundation&apos;s third major initiative, alongside coconut-shell
+          recovery and coconut tree planting. Together they would protect existing forests, plant
+          new trees, recover crop waste and cut air pollution across Thailand.
         </p>
-        <ul className="plain-list">
-          {objectives.map((item) => (
-            <li key={item.id}>{item.text}</li>
-          ))}
-        </ul>
+        <BulletList items={objectives} />
       </section>
 
       <section className="content-block" aria-labelledby="clean-air-materials-title">
@@ -289,160 +232,80 @@ export function CleanAirSection() {
           Only surplus residue would be collected: material that can be removed without harming soil
           fertility, erosion protection or the next crop.
         </p>
-        <div className="table-scroll">
-          <table className="data-table">
-            <caption>Candidate crop residues</caption>
-            <thead>
-              <tr>
-                <th scope="col">Residue</th>
-                <th scope="col">Where it comes from</th>
-              </tr>
-            </thead>
-            <tbody>
-              {materials.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.material}</th>
-                  <td>{row.source}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="content-block" aria-labelledby="clean-air-research-title">
-        <h3 id="clean-air-research-title">What published research shows</h3>
-        <p>
-          Studies, some carried out in Thailand, have turned sugarcane and other crop residues into
-          charcoal with a useful heating value, roughly two-thirds to four-fifths that of the
-          coconut-shell reference sample.
-        </p>
-        <BarChart
-          data={heatingValues}
-          max={35}
-          note="Heating value of the finished charcoal, dry basis. Results come from separate studies using different methods, not a side-by-side test. The main drawback reported for sugarcane charcoal is high ash, not low heat."
-          title="Reported heating values of charcoal made from crop residues"
-        />
-        <BarChart
-          data={charcoalYields}
-          max={40}
-          note="Slow pyrolysis at 450°C, as a share of dry feed, from one 2022 study."
-          title="Charcoal yield from sugarcane residues"
+        <SimpleTable
+          caption="Candidate crop residues"
+          columns={['Residue', 'Where it comes from']}
+          rows={materials}
         />
       </section>
 
-      <Disclosure summary="From field to charcoal">
-        <p>
-          Unlike open burning, controlled carbonization heats the residue with little oxygen. Most
-          of it becomes charcoal, and the gases it gives off can be burned to heat the process.
-        </p>
-        <ProcessFlow />
-        <ol className="plain-list">
-          {processSteps.map((step) => (
-            <li key={step.id}>{step.text}</li>
-          ))}
-        </ol>
-        <div className="table-scroll">
-          <table className="data-table">
-            <caption>Proposed pilot carbonization conditions</caption>
-            <thead>
-              <tr>
-                <th scope="col">Setting</th>
-                <th scope="col">Range to test</th>
-              </tr>
-            </thead>
-            <tbody>
-              {carbonizationConditions.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.parameter}</th>
-                  <td>{row.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          These are ranges for pilot trials, not settings certified for the Foundation&apos;s
-          equipment. Continuous rotary kilns and screw-fed reactors look best suited to fibrous,
-          irregular residue like sugarcane.
-        </p>
-        <TemperatureProfile />
-      </Disclosure>
-
-      <Disclosure summary="Keeping the smoke out of the air">
-        <p>
-          The aim is to cut air pollution, not move it from the fields to a factory chimney. Each
-          plant would include:
-        </p>
-        <ul className="plain-list">
-          {emissionControls.map((item) => (
-            <li key={item.id}>{item.text}</li>
+      <Disclosure summary="Which parts of the sugarcane plant can be used">
+        <ul className="term-list">
+          {sugarcaneParts.map((item) => (
+            <li key={item.part}>
+              <strong>{item.part}.</strong> {item.detail}
+            </li>
           ))}
         </ul>
         <p>
-          A 1999 study of bagasse carbonization found the recovered gases and vapours held more
-          energy than the process needed, so a plant could largely heat itself. It would still need
-          electricity and start-up fuel. Plants would also have to meet Thailand&apos;s industrial
-          emission limits.
+          Sugarcane regrows from its roots after harvest (ratooning), so collection must leave the
+          productive roots and stalk bases in place.
         </p>
-        <EnergyLoop />
       </Disclosure>
 
-      <section className="content-block" aria-labelledby="clean-air-model-title">
-        <h3 id="clean-air-model-title">What a network of plants could produce</h3>
+      <section className="content-block" aria-labelledby="clean-air-collection-title">
+        <h3 id="clean-air-collection-title">Regional collection</h3>
         <p>
-          Move the sliders to see how much residue a group of plants could take in, and how much
-          charcoal it could make. The starting example is three plants each receiving 100 tonnes a
-          day.
+          Regional collection centres would give farmers an alternative to burning. The program
+          would include:
         </p>
-        <ProductionModel />
-        <p className="table-note">
-          An illustration, not a forecast. It leaves out processing losses, binder and moisture in
-          the finished product, and the heat figure is not the same as electricity that could be
-          generated.
+        <BulletList items={collectionSteps} />
+        <p>
+          The Foundation will design payments so that selling residue pays farmers better than
+          burning it.
         </p>
       </section>
 
-      <section className="content-block" aria-labelledby="clean-air-pilot-title">
-        <h3 id="clean-air-pilot-title">The proposed pilot study</h3>
+      <section className="content-block" aria-labelledby="clean-air-plants-title">
+        <h3 id="clean-air-plants-title">The recycling plants</h3>
         <p>
-          Before building at scale, the Foundation would have an accredited laboratory carbonize
-          real Thai residues side by side, with coconut shell as the control, and compare yield,
-          heating value, fixed carbon, ash, emissions and cost.
+          The Foundation intends to support several modern carbonization plants across Thailand,
+          engineered to limit their environmental impact, recover energy and control emissions.
+          Their design would cover:
         </p>
-        <div className="table-scroll">
-          <table className="data-table">
-            <caption>Samples to test</caption>
-            <thead>
-              <tr>
-                <th scope="col">Sample</th>
-                <th scope="col">Material</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pilotSamples.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.sample}</th>
-                  <td>{row.material}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="trial-heading">Each residue would be carbonized at seven temperatures:</p>
-        <ul className="trial-temperatures" aria-label="Trial temperatures">
-          {trialTemperatures.map((temperature) => (
-            <li key={temperature}>{temperature}°C</li>
-          ))}
-        </ul>
+        <BulletList items={plantObjectives} />
+        <p>Emission reductions will be independently measured before they are claimed.</p>
+      </section>
+
+      <section className="content-block" aria-labelledby="clean-air-products-title">
+        <h3 id="clean-air-products-title">What the plants could make</h3>
+        <p>
+          Recovered residue could become non-wood barbecue briquettes, campfire fuel, industrial
+          fuel and agricultural biochar. Suitable products could also go to the Foundation&apos;s
+          donation programs.
+        </p>
+        <SimpleTable
+          caption="Products from sugarcane charcoal"
+          columns={['Product', 'Suitability']}
+          rows={products}
+        />
         <p className="table-note">
-          Blends F to H would be mixed after carbonization and tested separately.
+          Coconut shells remain the preferred material for premium charcoal.
         </p>
+      </section>
+
+      <section className="content-block" aria-labelledby="clean-air-research-areas-title">
+        <h3 id="clean-air-research-areas-title">Research before building</h3>
+        <p>
+          Before large-scale operations, the Foundation would run a research program with Thai
+          universities, independent laboratories and environmental engineers, covering:
+        </p>
+        <BulletList items={researchAreas} />
       </section>
 
       <section className="content-block" aria-labelledby="clean-air-phases-title">
         <h3 id="clean-air-phases-title">How the program would grow</h3>
-        <p>Each phase would begin only once the one before it has shown results.</p>
+        <p>Each phase would begin once the one before it has shown results.</p>
         <div className="step-grid step-grid-four">
           {phases.map((phase) => (
             <article className="step-card" key={phase.number}>
@@ -454,57 +317,63 @@ export function CleanAirSection() {
         </div>
       </section>
 
+      <section className="content-block" aria-labelledby="clean-air-regions-title">
+        <h3 id="clean-air-regions-title">Candidate regions</h3>
+        <p>
+          Six provinces are candidate regions for research. They are not confirmed plant locations.
+          Lop Buri and Nakhon Ratchasima are the likely starting points.
+        </p>
+        <ul aria-label="Candidate regions" className="chip-list">
+          {regions.map((region) => (
+            <li key={region}>{region}</li>
+          ))}
+        </ul>
+      </section>
+
       <section className="content-block" aria-labelledby="clean-air-government-title">
         <h3 id="clean-air-government-title">Working with the Thai government</h3>
         <p>
-          The Foundation would welcome cooperation on residue and burning data, access to farming
-          cooperatives, permits, plant locations, farmer payments, research funding and independent
-          monitoring. Agencies it plans to approach include:
+          The Foundation would welcome the chance to work with the Government of Thailand on
+          practical, long-term solutions to crop burning and air pollution, including:
         </p>
-        <div className="table-scroll">
-          <table className="data-table">
-            <caption>Potential government partners</caption>
-            <thead>
-              <tr>
-                <th scope="col">Agency</th>
-                <th scope="col">Possible role</th>
-              </tr>
-            </thead>
-            <tbody>
-              {partners.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.agency}</th>
-                  <td>{row.role}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <BulletList items={cooperationAreas} />
+        <SimpleTable
+          caption="Potential government partners"
+          columns={['Agency', 'Possible role']}
+          rows={partners}
+        />
       </section>
 
       <section className="content-block" aria-labelledby="clean-air-measures-title">
         <h3 id="clean-air-measures-title">What would be measured</h3>
-        <ul className="plain-list">
-          {measures.map((item) => (
-            <li key={item.id}>{item.text}</li>
-          ))}
-        </ul>
+        <p>The Foundation would keep open records of:</p>
+        <BulletList items={measures} />
       </section>
 
-      <section className="content-block" aria-labelledby="clean-air-unproven-title">
-        <h3 id="clean-air-unproven-title">What still needs proving</h3>
-        <ul className="plain-list">
-          {unproven.map((item) => (
-            <li key={item.id}>{item.text}</li>
-          ))}
-        </ul>
+      <section className="content-block" aria-labelledby="clean-air-priorities-title">
+        <h3 id="clean-air-priorities-title">Next research priorities</h3>
+        <p>Six supporting reports would accompany the proposal to the Thai government:</p>
+        <BulletList items={researchPriorities} ordered />
       </section>
 
-      <SourceList sources={sources} />
+      <section className="content-block" aria-labelledby="clean-air-vision-title">
+        <h3 id="clean-air-vision-title">The long-term vision</h3>
+        <p>
+          Crop waste should be treated as a valuable renewable resource, not something to burn.
+          Working with the Thai government, farmers, scientists and environmental groups, the
+          Foundation hopes to build a system that protects Thailand&apos;s air, supports rural
+          communities and reduces pressure on forests, turning an environmental problem into an
+          environmental and economic opportunity.
+        </p>
+        <p className="vision-quote">
+          Stop cutting trees for charcoal. Stop burning valuable agricultural waste. Protect our
+          air, our forests and our future.
+        </p>
+      </section>
 
       <NextPageCard
-        description="The impact section outlines proposed measures and the verification needed to support future claims."
-        pageId="impact"
+        description="See the published studies, the production process, emissions controls and a model of what a network of plants could produce."
+        pageId="clean-air-research"
       />
     </div>
   );

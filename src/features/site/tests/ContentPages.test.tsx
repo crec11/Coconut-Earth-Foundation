@@ -256,73 +256,46 @@ describe('Progress page', () => {
 });
 
 describe('Clean air initiative page', () => {
-  it('presents the program as a preliminary proposal', () => {
+  it('presents the program as a preliminary proposal for the Thai government', () => {
     renderRoute('/clean-air');
 
-    expect(screen.getByText(/It has not been agreed with the Thai government/)).toBeDefined();
+    expect(screen.getByText(/preliminary proposal for discussion with the Thai/)).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'The problem' })).toBeDefined();
   });
 
-  it('charts crop-residue charcoal against the coconut-shell reference sample', () => {
+  it('explains which parts of the sugarcane plant can be used', () => {
     renderRoute('/clean-air');
 
-    const chart = screen.getByRole('figure', { name: /Reported heating values/ });
-    expect(within(chart).getByText('Sugarcane bagasse')).toBeDefined();
-    expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal')).toBeDefined();
-    expect(within(chart).getByText(/not a side-by-side test/)).toBeDefined();
-    expect(
-      screen.getByRole('figure', { name: 'Charcoal yield from sugarcane residues' }),
-    ).toBeDefined();
+    const parts = screen.getByText('Which parts of the sugarcane plant can be used');
+    expect(parts.closest('details')?.open).toBe(true);
+    expect(screen.getByText(/The fibre left after the juice is pressed out/)).toBeDefined();
   });
 
-  it('shows the process flow, temperature profile and energy loop diagrams', () => {
+  it('shows the phases, candidate regions and government partners', () => {
     renderRoute('/clean-air');
 
-    const flow = screen.getByRole('figure', { name: 'How a plant would work' });
-    expect(within(flow).getByRole('list', { name: 'Production steps' }).children).toHaveLength(7);
-    const profile = screen.getByRole('figure', { name: 'Carbonization temperature profile' });
-    expect(within(profile).getByText(/Main carbonization/)).toBeDefined();
-    expect(
-      screen.getByRole('figure', { name: 'Proposed closed-loop energy system' }),
-    ).toBeDefined();
-  });
-
-  it('lists the pilot samples and trial temperatures', () => {
-    renderRoute('/clean-air');
-
-    expect(
-      within(screen.getByRole('table', { name: 'Samples to test' })).getAllByRole('row'),
-    ).toHaveLength(9);
-    expect(
-      within(screen.getByRole('list', { name: 'Trial temperatures' })).getAllByRole('listitem'),
-    ).toHaveLength(7);
-  });
-
-  it('describes the process, emissions controls and four phases', () => {
-    renderRoute('/clean-air');
-
-    expect(screen.getByText('From field to charcoal').closest('details')?.open).toBe(true);
-    expect(
-      screen.getByRole('table', { name: 'Proposed pilot carbonization conditions' }),
-    ).toBeDefined();
-    expect(screen.getByText(/Fabric \(baghouse\) filters/)).toBeDefined();
     const phases = screen
       .getByRole('heading', { name: 'How the program would grow' })
       .closest('section') as HTMLElement;
     expect(within(phases).getAllByRole('article')).toHaveLength(4);
+    expect(
+      within(screen.getByRole('list', { name: 'Candidate regions' })).getAllByRole('listitem'),
+    ).toHaveLength(6);
+    const partners = screen.getByRole('table', { name: 'Potential government partners' });
+    expect(within(partners).getByText('Pollution Control Department (PCD)')).toBeDefined();
   });
 
-  it('lists potential government partners and what still needs proving', () => {
+  it('closes with the research priorities and long-term vision', () => {
     renderRoute('/clean-air');
 
-    const partners = screen.getByRole('table', { name: 'Potential government partners' });
-    expect(within(partners).getByText('Pollution Control Department')).toBeDefined();
-    const unproven = screen
-      .getByRole('heading', { name: 'What still needs proving' })
+    const priorities = screen
+      .getByRole('heading', { name: 'Next research priorities' })
       .closest('section') as HTMLElement;
-    expect(within(unproven).getAllByRole('listitem')).toHaveLength(4);
+    expect(within(priorities).getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.getByText(/Stop cutting trees for charcoal/)).toBeDefined();
   });
 
-  it('is linked from the progress page and links on to impact', () => {
+  it('sits between the progress page and the research page', () => {
     renderRoute('/progress');
     let callout = screen.getByRole('complementary', { name: 'Continue exploring' });
     expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
@@ -330,6 +303,80 @@ describe('Clean air initiative page', () => {
 
     renderRoute('/clean-air');
     callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air-research');
+  });
+});
+
+describe('Clean air research page', () => {
+  it('charts crop-residue charcoal against the coconut-shell reference sample', () => {
+    renderRoute('/clean-air-research');
+
+    const chart = screen.getByRole('figure', { name: /Reported heating values/ });
+    expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal')).toBeDefined();
+    expect(within(chart).getByText(/not a side-by-side test/)).toBeDefined();
+    expect(screen.getByRole('table', { name: 'Indicative charcoal quality' })).toBeDefined();
+  });
+
+  it('describes the four studies, noting that Study B measured fast-pyrolysis char', () => {
+    renderRoute('/clean-air-research');
+
+    for (const study of [
+      'Study A results',
+      'Study B char heating values',
+      'Study C raw residue',
+      'Study D results',
+    ]) {
+      expect(screen.getByRole('table', { name: study })).toBeDefined();
+    }
+    expect(screen.getByText(/left over from fast pyrolysis/)).toBeDefined();
+  });
+
+  it('shows the process flow, temperature profile and energy loop diagrams', () => {
+    renderRoute('/clean-air-research');
+
+    const flow = screen.getByRole('figure', { name: 'How a plant would work' });
+    expect(within(flow).getByRole('list', { name: 'Production steps' }).children).toHaveLength(7);
+    expect(screen.getByRole('figure', { name: 'Carbonization temperature profile' })).toBeDefined();
+    expect(
+      screen.getByRole('figure', { name: 'Proposed closed-loop energy system' }),
+    ).toBeDefined();
+  });
+
+  it('covers emissions control, performance targets and by-products', () => {
+    renderRoute('/clean-air-research');
+
+    expect(
+      within(screen.getByRole('table', { name: 'Pollutants to monitor' })).getAllByRole('row'),
+    ).toHaveLength(10);
+    expect(screen.getByRole('table', { name: 'Emissions-control design' })).toBeDefined();
+    expect(
+      screen.getByRole('table', { name: 'Preliminary targets for sugarcane charcoal' }),
+    ).toBeDefined();
+    expect(screen.getByRole('table', { name: 'By-products and how they are used' })).toBeDefined();
+  });
+
+  it('lists the pilot samples, trial temperatures and laboratory tests', () => {
+    renderRoute('/clean-air-research');
+
+    expect(
+      within(screen.getByRole('table', { name: 'Samples to test' })).getAllByRole('row'),
+    ).toHaveLength(9);
+    expect(
+      within(screen.getByRole('list', { name: 'Trial temperatures' })).getAllByRole('listitem'),
+    ).toHaveLength(7);
+    expect(
+      within(screen.getByRole('table', { name: 'Laboratory tests' })).getAllByRole('row'),
+    ).toHaveLength(12);
+  });
+
+  it('links every source and continues to the impact page', () => {
+    renderRoute('/clean-air-research');
+
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    const links = within(sources).getAllByRole('link');
+    expect(links).toHaveLength(9);
+    links.forEach((link) => expect(link.getAttribute('href')).toMatch(/^https:\/\//));
+    const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
     expect(within(callout).getByRole('link').getAttribute('href')).toBe('/impact');
   });
 });
@@ -374,14 +421,19 @@ describe('Downloads page', () => {
 });
 
 describe('Expandable sections', () => {
-  it.each(['/approach', '/progress', '/clean-air', '/impact', '/support', '/due-diligence'])(
-    'are open by default on %s',
-    (path) => {
-      renderRoute(path);
+  it.each([
+    '/approach',
+    '/progress',
+    '/clean-air',
+    '/clean-air-research',
+    '/impact',
+    '/support',
+    '/due-diligence',
+  ])('are open by default on %s', (path) => {
+    renderRoute(path);
 
-      const disclosures = screen.getByRole('main').querySelectorAll('details');
-      expect(disclosures.length).toBeGreaterThan(0);
-      disclosures.forEach((disclosure) => expect(disclosure.open).toBe(true));
-    },
-  );
+    const disclosures = screen.getByRole('main').querySelectorAll('details');
+    expect(disclosures.length).toBeGreaterThan(0);
+    disclosures.forEach((disclosure) => expect(disclosure.open).toBe(true));
+  });
 });

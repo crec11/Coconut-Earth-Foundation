@@ -5,6 +5,7 @@ export type SectionId =
   | 'approach'
   | 'progress'
   | 'clean-air'
+  | 'clean-air-research'
   | 'impact'
   | 'support'
   | 'due-diligence'
@@ -51,6 +52,12 @@ export const sections: readonly SectionInfo[] = [
     label: 'Clean air initiative',
     summary:
       'A proposal to collect crop waste that Thai farmers now burn and turn it into charcoal in controlled plants, cutting PM2.5 pollution.',
+  },
+  {
+    id: 'clean-air-research',
+    label: 'Clean air research',
+    summary:
+      'Published studies on charcoal from sugarcane and other crop waste, the production process, emissions controls and a model of plant output.',
   },
   {
     id: 'impact',

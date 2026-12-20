@@ -26,6 +26,7 @@ const pages = [
   ],
   ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
   ['/clean-air', 'Clean air initiative', 'Recovering crop waste instead of burning it.'],
+  ['/clean-air-research', 'Clean air research', 'How crop waste becomes charcoal.'],
   ['/impact', 'Impact', 'Results should be measurable and verifiable.'],
   ['/support', 'Support', 'Funding priorities are tied to evidence.'],
   [

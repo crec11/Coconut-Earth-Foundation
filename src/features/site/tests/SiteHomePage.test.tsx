@@ -96,6 +96,7 @@ describe('SiteHomePage', () => {
       '/approach',
       '/progress',
       '/clean-air',
+      '/clean-air-research',
       '/impact',
       '/support',
       '/due-diligence',
