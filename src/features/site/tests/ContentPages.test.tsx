@@ -221,6 +221,40 @@ describe('Meet the team page', () => {
       /^Captain Britt Reynolds, co-founder of Coconut Earth Foundation/,
     );
   });
+
+  it('lists Famela Ramos as an advisor, with her photo credited', () => {
+    renderRoute('/meet-the-team');
+
+    const advisors = screen.getByRole('region', { name: 'Advisors and contributors' });
+    const famela = within(advisors).getByRole('article', { name: 'Famela Ramos' });
+    expect(famela.id).toBe('famela-ramos');
+    expect(within(famela).getByText('Advisor')).toBeDefined();
+    expect(within(famela).getByText(/founded the Right to Try Foundation in 2019/)).toBeDefined();
+    expect(within(famela).getByRole('img').getAttribute('src')).toMatch(
+      /famela-ramos-coconut-earth-foundation/,
+    );
+    expect(within(famela).getByText('Photo published by Ballotpedia')).toBeDefined();
+  });
+
+  it('lists Chris Crellin as a contributor and IT advisor, without a photo credit', () => {
+    renderRoute('/meet-the-team');
+
+    const chris = screen.getByRole('article', { name: 'Chris Crellin' });
+    expect(chris.id).toBe('chris-crellin');
+    expect(within(chris).getByText('Contributor')).toBeDefined();
+    expect(within(chris).getByText(/IT advisor/)).toBeDefined();
+    expect(within(chris).getByRole('img').getAttribute('src')).toMatch(
+      /chris-crellin-coconut-earth-foundation/,
+    );
+    expect(chris.querySelector('figcaption')).toBeNull();
+  });
+
+  it('keeps the advisor out of the founders list', () => {
+    renderRoute('/meet-the-team');
+
+    const founderGrid = screen.getByRole('main').querySelector('.founder-grid') as HTMLElement;
+    expect(within(founderGrid).queryByText('Famela Ramos')).toBeNull();
+  });
 });
 
 describe('Our approach page', () => {

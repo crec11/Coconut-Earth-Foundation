@@ -1,5 +1,7 @@
 import captainBrittPhoto from '../../assets/captain-britt-reynolds-coconut-earth-foundation.jpg';
 import ericPhoto from '../../assets/eric-james-leitzke-coconut-earth-foundation.jpg';
+import chrisPhoto from '../../assets/chris-crellin-coconut-earth-foundation.jpg';
+import famelaPhoto from '../../assets/famela-ramos-coconut-earth-foundation.jpg';
 
 export interface Founder {
   /** Anchor id on the team section, also used to identify the person in structured data. */
@@ -47,3 +49,45 @@ export const founders = [
     photoHeight: 775,
   },
 ] as const satisfies readonly Founder[];
+
+export interface Advisor {
+  /** Anchor id on the team page. */
+  id: string;
+  name: string;
+  role: string;
+  /** Biography, one string per paragraph. */
+  bio: readonly string[];
+  photo: string;
+  photoAlt: string;
+  photoWidth: number;
+  photoHeight: number;
+  /** Who published the photo, shown beneath it when it is not the Foundation's own. */
+  photoCredit?: string;
+}
+
+export const advisors = [
+  {
+    id: 'famela-ramos',
+    name: 'Famela Ramos',
+    role: 'Advisor',
+    bio: [
+      "Famela Ramos is a nurse, patient advocate, and former political candidate from Chula Vista, California. In 2020, she ran as a Republican for the U.S. House in California's then-53rd Congressional District. She also ran in two nonpartisan Chula Vista Elementary School District board elections, seeking the Area 3 seat in 2018 and the Area 2 seat in 2020.",
+      'Ramos began her career in pediatric and hospice nursing before moving into clinical trial design and management in biotechnology. She founded the Right to Try Foundation in 2019 to support patient access to investigational treatments. In 2020, Therapeutic Solutions International appointed her vice president of business development.',
+    ],
+    photo: famelaPhoto,
+    photoAlt: 'Portrait of Famela Ramos, advisor to Coconut Earth Foundation',
+    photoWidth: 250,
+    photoHeight: 450,
+    photoCredit: 'Photo published by Ballotpedia',
+  },
+  {
+    id: 'chris-crellin',
+    name: 'Chris Crellin',
+    role: 'Contributor',
+    bio: ["Chris Crellin is Coconut Earth Foundation's IT advisor."],
+    photo: chrisPhoto,
+    photoAlt: 'Chris Crellin, IT advisor to Coconut Earth Foundation, steering a boat',
+    photoWidth: 480,
+    photoHeight: 640,
+  },
+] as const satisfies readonly Advisor[];
