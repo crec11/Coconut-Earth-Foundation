@@ -6,7 +6,7 @@ const impactMeasures = [
   'Shell recovery would be reported by weight and processing yield.',
   'Restoration reporting would track trees planted and their survival over time.',
   'Reports would document local participation, paid roles, and payments.',
-  'Independent testing would be required to substantiate emissions and safety results.',
+  'Emissions and safety results would be independently tested.',
 ];
 
 export function ImpactSection() {
@@ -53,8 +53,7 @@ export function ImpactSection() {
       <Disclosure summary="Restoration and research safeguards">
         <p>
           Proposed nursery and soil pilots could examine tree growth and survival, coconut genetics,
-          and climate adaptation. The research findings and any successful adaptations have not yet
-          been established.
+          and climate adaptation.
         </p>
         <p>
           Any planting plan should be developed with willing local partners on suitable land. It

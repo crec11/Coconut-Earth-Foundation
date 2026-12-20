@@ -43,7 +43,7 @@ const modelRows: ModelRow[] = [
       {
         id: 'retort',
         title: 'Carbonized in a sealed retort',
-        detail: 'Process gases captured for reuse, subject to testing.',
+        detail: 'Designed to capture process gases for reuse.',
       },
       {
         id: 'traceable',

@@ -9,7 +9,7 @@ export function DueDiligenceSection() {
     <>
       <SectionIntro
         eyebrow="Safety, evidence, and responsible funding"
-        lead="Responsible funding decisions depend on independent testing and a clear distinction between established facts and questions that remain open."
+        lead="Review the safety information, evidence, and contribution terms before committing funds."
         title="Funding decisions should account for evidence, risks, and open questions."
       />
       <p className="due-diligence-note">

@@ -34,8 +34,8 @@ export function VideosSection() {
   return (
     <>
       <PanelIntro eyebrow="Videos" title="See the process and the fuel in action.">
-        Short clips from the project. They are illustrative and are not a substitute for the
-        independent testing described on the evidence page.
+        Short clips from the project, for illustration only. Planned independent testing is
+        described on the evidence page.
       </PanelIntro>
 
       <ul className="video-grid">

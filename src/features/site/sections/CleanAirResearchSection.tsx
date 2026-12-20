@@ -176,8 +176,8 @@ const applications = [
   ['Industrial biomass boilers', 'Depends on ash and combustion tests'],
   ['Cement production', "Depends on each plant's fuel specification"],
   ['Commercial charcoal briquettes', 'Promising'],
-  ['Metallurgical reducing agent', 'Needs extensive further testing'],
-  ['Activated carbon', 'A further research opportunity'],
+  ['Metallurgical reducing agent', 'Needs further testing'],
+  ['Activated carbon', 'Possible future use, not yet studied'],
   ['Agricultural biochar', 'Needs separate environmental and safety certification'],
 ];
 
@@ -608,7 +608,7 @@ export function CleanAirResearchSection() {
       <SourceList sources={sources} />
 
       <NextPageCard
-        description="The impact section outlines proposed measures and the verification needed to support future claims."
+        description="See how the Foundation plans to measure and report its results."
         pageId="impact"
       />
     </div>

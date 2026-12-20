@@ -9,7 +9,7 @@ const progressItems = [
     description: 'The eco-factory in Thailand is being built and is not yet producing charcoal.',
   },
   {
-    status: 'Not yet tested',
+    status: 'Being built',
     title: 'Gas handling and recovery',
     description:
       "Equipment to capture the factory's gases and reuse them for heat is being built with the factory. It will be tested independently, including for emissions, once the factory is running.",
@@ -27,7 +27,7 @@ export function ProgressSection() {
     <>
       <SectionIntro
         eyebrow="Current activity and plans"
-        lead="The eco-factory in Thailand is under construction, and the California headquarters site has been purchased. The research and restoration programs planned for California have not started yet."
+        lead="The eco-factory in Thailand is under construction, and the California headquarters site has been purchased."
         title="Building in Thailand, preparing in California."
       />
       <div className="progress-grid">

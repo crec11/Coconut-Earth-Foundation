@@ -98,12 +98,10 @@ const sources: readonly Source[] = [
 export function EvidenceSection() {
   return (
     <>
-      <PanelIntro
-        eyebrow="The evidence"
-        title="What the research shows, and what still needs proving."
-      >
+      <PanelIntro eyebrow="The evidence" title="What the research shows so far.">
         The Foundation intends to rely on measured results rather than marketing claims. This page
-        sets out what independent tests and published studies show so far, and where the gaps are.
+        sets out what independent tests and published studies show, and how we plan to test our own
+        fuel.
       </PanelIntro>
 
       <section className="content-block" aria-labelledby="lab-results-title">
@@ -141,7 +139,7 @@ export function EvidenceSection() {
         <h3 id="comparison-title">How coconut compares with wood charcoal</h3>
         <p>
           FAO data show that well-made coconut-shell charcoal is comparable to good hardwood
-          charcoal. It is not automatically better, which is why like-for-like testing matters.
+          charcoal, which is why like-for-like testing matters.
         </p>
         <div className="table-scroll">
           <table className="data-table">

@@ -14,7 +14,7 @@ const approachSteps = [
     number: '02',
     title: 'Demonstrate',
     description:
-      'The Thailand eco-factory is in development, including gas-handling and recovery systems that require further testing.',
+      'The Thailand eco-factory is in development, including gas-handling and recovery systems.',
   },
   {
     number: '03',
@@ -62,9 +62,9 @@ export function ApproachSection() {
           controlled drying, quality checks, and packaging.
         </p>
         <p>
-          Gas capture and reuse for process heat are objectives for testing, not verified outcomes.
-          Final equipment, fire separation, dust protection, permits, and emissions controls require
-          local engineering and testing.
+          The design aims to capture gases and reuse them for process heat. Final equipment, fire
+          separation, dust protection, permits, and emissions controls require local engineering and
+          testing.
         </p>
         <figure className="concept-figure">
           <img
@@ -74,8 +74,7 @@ export function ApproachSection() {
           />
           <figcaption>
             This illustration is a proposed production layout, not a photograph of an operating
-            facility. Final sizing, fire separation, dust protection, and permits require local
-            engineering.
+            facility.
           </figcaption>
         </figure>
       </Disclosure>
@@ -87,7 +86,7 @@ export function ApproachSection() {
         </p>
       </Disclosure>
       <NextPageCard
-        description="Review reported activity in Thailand and distinguish it from proposals that have not yet begun."
+        description="See what is under way in Thailand and what is planned in California."
         pageId="progress"
       />
     </>

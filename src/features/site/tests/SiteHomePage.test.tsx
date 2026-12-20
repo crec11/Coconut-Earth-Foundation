@@ -65,7 +65,7 @@ describe('SiteHomePage', () => {
     });
 
     expect(within(proposed.closest('article') as HTMLElement).getByText('Proposed')).toBeDefined();
-    expect(within(comparison).getByText(/subject to testing/)).toBeDefined();
+    expect(within(comparison).getByText(/Designed to capture process gases/)).toBeDefined();
   });
 
   it('commits to independent testing and lists what will be measured', () => {

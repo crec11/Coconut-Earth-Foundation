@@ -79,7 +79,7 @@ describe('The evidence page', () => {
     const table = screen.getByRole('table', { name: /Typical charcoal analyses/ });
     expect(within(table).getByRole('rowheader', { name: 'Coconut shell' })).toBeDefined();
     expect(within(table).getByRole('rowheader', { name: 'Oak' })).toBeDefined();
-    expect(screen.getByText(/It is not automatically better/)).toBeDefined();
+    expect(screen.getByText(/comparable to good hardwood charcoal, which is why/)).toBeDefined();
   });
 
   it('no longer lists what has not been shown yet', () => {
@@ -312,7 +312,7 @@ describe('Progress page', () => {
     const gas = screen
       .getByRole('heading', { name: 'Gas handling and recovery' })
       .closest('article');
-    expect(within(gas as HTMLElement).getByText('Not yet tested')).toBeDefined();
+    expect(within(gas as HTMLElement).getByText('Being built')).toBeDefined();
     expect(screen.getByText('California headquarters').closest('details')?.open).toBe(true);
     expect(
       screen.getByText(/seven acres in El Cajon, California, which has been purchased/),

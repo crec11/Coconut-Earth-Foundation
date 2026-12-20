@@ -28,7 +28,7 @@ export const sections: readonly SectionInfo[] = [
   {
     id: 'evidence',
     label: 'The evidence',
-    summary: 'What laboratory tests and published research show, and what still needs proving.',
+    summary: 'What laboratory tests and published research show about coconut-shell charcoal.',
   },
   {
     id: 'meet-the-team',

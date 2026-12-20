@@ -17,7 +17,7 @@ const pages = [
     'Why it matters',
     'Charcoal demand is growing, and forests are paying for it.',
   ],
-  ['/evidence', 'The evidence', 'What the research shows, and what still needs proving.'],
+  ['/evidence', 'The evidence', 'What the research shows so far.'],
   ['/meet-the-team', 'Meet the team', 'The founders behind Coconut Earth Foundation.'],
   [
     '/approach',
