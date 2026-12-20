@@ -1,6 +1,7 @@
 import { NextPageCard } from '../components/NextPageCard';
 import { SectionIntro } from '../components/SectionIntro';
-import { advisors, founders } from '../founders';
+import { TeamGroup } from '../components/TeamGroup';
+import { boardMembers, contributors, founders } from '../founders';
 
 export function MeetTheTeamSection() {
   return (
@@ -39,37 +40,8 @@ export function MeetTheTeamSection() {
           </article>
         ))}
       </div>
-      <section aria-labelledby="advisors-title" className="advisors">
-        <h3 className="team-subheading" id="advisors-title">
-          Advisors and contributors
-        </h3>
-        {advisors.map((advisor) => (
-          <article
-            aria-labelledby={`${advisor.id}-name`}
-            className="advisor-card"
-            id={advisor.id}
-            key={advisor.id}
-          >
-            <figure className="advisor-photo">
-              <img
-                alt={advisor.photoAlt}
-                height={advisor.photoHeight}
-                loading="lazy"
-                src={advisor.photo}
-                width={advisor.photoWidth}
-              />
-              {'photoCredit' in advisor ? <figcaption>{advisor.photoCredit}</figcaption> : null}
-            </figure>
-            <div className="advisor-copy">
-              <p className="eyebrow">{advisor.role}</p>
-              <h4 id={`${advisor.id}-name`}>{advisor.name}</h4>
-              {advisor.bio.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </article>
-        ))}
-      </section>
+      <TeamGroup members={boardMembers} title="Board members" titleId="board-members-title" />
+      <TeamGroup members={contributors} title="Contributors" titleId="contributors-title" />
       <p className="founder-note">
         The mission is currently self-funded. Subject to approved budgets, the majority of incoming
         support is intended to advance program work.

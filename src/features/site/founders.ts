@@ -50,7 +50,7 @@ export const founders = [
   },
 ] as const satisfies readonly Founder[];
 
-export interface Advisor {
+export interface TeamMember {
   /** Anchor id on the team page. */
   id: string;
   name: string;
@@ -65,21 +65,24 @@ export interface Advisor {
   photoCredit?: string;
 }
 
-export const advisors = [
+export const boardMembers: readonly TeamMember[] = [
   {
     id: 'famela-ramos',
     name: 'Famela Ramos',
-    role: 'Advisor',
+    role: 'Board member',
     bio: [
       "Famela Ramos is a nurse, patient advocate, and former political candidate from Chula Vista, California. In 2020, she ran as a Republican for the U.S. House in California's then-53rd Congressional District. She also ran in two nonpartisan Chula Vista Elementary School District board elections, seeking the Area 3 seat in 2018 and the Area 2 seat in 2020.",
       'Ramos began her career in pediatric and hospice nursing before moving into clinical trial design and management in biotechnology. She founded the Right to Try Foundation in 2019 to support patient access to investigational treatments. In 2020, Therapeutic Solutions International appointed her vice president of business development.',
     ],
     photo: famelaPhoto,
-    photoAlt: 'Portrait of Famela Ramos, advisor to Coconut Earth Foundation',
+    photoAlt: 'Portrait of Famela Ramos, board member of Coconut Earth Foundation',
     photoWidth: 250,
     photoHeight: 450,
     photoCredit: 'Photo published by Ballotpedia',
   },
+];
+
+export const contributors: readonly TeamMember[] = [
   {
     id: 'chris-crellin',
     name: 'Chris Crellin',
@@ -90,4 +93,4 @@ export const advisors = [
     photoWidth: 480,
     photoHeight: 640,
   },
-] as const satisfies readonly Advisor[];
+];

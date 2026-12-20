@@ -62,21 +62,6 @@ const researchFindings = [
   },
 ];
 
-const unproven = [
-  {
-    id: 'hotter',
-    text: 'That coconut-shell charcoal burns hotter than hardwood charcoal. Published heating values for coconut-shell charcoal, about 24 to 37 MJ/kg, overlap with those of good hardwood charcoal, so it depends on the product.',
-  },
-  {
-    id: 'emissions',
-    text: 'That it gives off less smoke and carbon monoxide than wood charcoal. One study found less carbon monoxide than from mixed hardwood, but it compared a single sample of each, and the Ghana study measured fine particles above WHO guidelines.',
-  },
-  {
-    id: 'factory',
-    text: 'That the Thailand factory runs cleanly. It is still under construction, and its gas recovery and emissions will be tested independently once it is running.',
-  },
-];
-
 const plannedTests = [
   { id: 'calorific', test: 'Calorific value', shows: 'Energy contained per kilogram' },
   { id: 'quality', test: 'Fixed carbon, ash and moisture', shows: 'Fuel quality and consistency' },
@@ -190,16 +175,6 @@ export function EvidenceSection() {
         <ul className="plain-list">
           {researchFindings.map((finding) => (
             <li key={finding.id}>{finding.text}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="content-block" aria-labelledby="unproven-title">
-        <h3 id="unproven-title">What has not been shown yet</h3>
-        <p>The Foundation does not claim the following until independent testing supports it:</p>
-        <ul className="plain-list">
-          {unproven.map((item) => (
-            <li key={item.id}>{item.text}</li>
           ))}
         </ul>
       </section>

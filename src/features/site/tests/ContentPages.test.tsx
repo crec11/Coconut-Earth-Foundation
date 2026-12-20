@@ -82,15 +82,10 @@ describe('The evidence page', () => {
     expect(screen.getByText(/It is not automatically better/)).toBeDefined();
   });
 
-  it('states what has not been shown yet', () => {
+  it('no longer lists what has not been shown yet', () => {
     renderRoute('/evidence');
 
-    const heading = screen.getByRole('heading', { name: 'What has not been shown yet' });
-    const block = heading.closest('section') as HTMLElement;
-    expect(within(block).getAllByRole('listitem')).toHaveLength(3);
-    expect(
-      within(block).getByText(/will be tested independently once it is running/),
-    ).toBeDefined();
+    expect(screen.queryByRole('heading', { name: 'What has not been shown yet' })).toBeNull();
   });
 
   it('lists the planned independent tests', () => {
@@ -222,13 +217,13 @@ describe('Meet the team page', () => {
     );
   });
 
-  it('lists Famela Ramos as an advisor, with her photo credited', () => {
+  it('lists Famela Ramos under board members, with her photo credited', () => {
     renderRoute('/meet-the-team');
 
-    const advisors = screen.getByRole('region', { name: 'Advisors and contributors' });
-    const famela = within(advisors).getByRole('article', { name: 'Famela Ramos' });
+    const board = screen.getByRole('region', { name: 'Board members' });
+    const famela = within(board).getByRole('article', { name: 'Famela Ramos' });
     expect(famela.id).toBe('famela-ramos');
-    expect(within(famela).getByText('Advisor')).toBeDefined();
+    expect(within(famela).getByText('Board member')).toBeDefined();
     expect(within(famela).getByText(/founded the Right to Try Foundation in 2019/)).toBeDefined();
     expect(within(famela).getByRole('img').getAttribute('src')).toMatch(
       /famela-ramos-coconut-earth-foundation/,
@@ -239,7 +234,11 @@ describe('Meet the team page', () => {
   it('lists Chris Crellin as a contributor and IT advisor, without a photo credit', () => {
     renderRoute('/meet-the-team');
 
-    const chris = screen.getByRole('article', { name: 'Chris Crellin' });
+    const contributorGroup = screen.getByRole('region', { name: 'Contributors' });
+    const chris = within(contributorGroup).getByRole('article', { name: 'Chris Crellin' });
+    expect(
+      within(screen.getByRole('region', { name: 'Board members' })).queryByText('Chris Crellin'),
+    ).toBeNull();
     expect(chris.id).toBe('chris-crellin');
     expect(within(chris).getByText('Contributor')).toBeDefined();
     expect(within(chris).getByText(/IT advisor/)).toBeDefined();
@@ -249,11 +248,12 @@ describe('Meet the team page', () => {
     expect(chris.querySelector('figcaption')).toBeNull();
   });
 
-  it('keeps the advisor out of the founders list', () => {
+  it('keeps board members and contributors out of the founders list', () => {
     renderRoute('/meet-the-team');
 
     const founderGrid = screen.getByRole('main').querySelector('.founder-grid') as HTMLElement;
     expect(within(founderGrid).queryByText('Famela Ramos')).toBeNull();
+    expect(within(founderGrid).queryByText('Chris Crellin')).toBeNull();
   });
 });
 
