@@ -38,7 +38,7 @@ describe('sitePages', () => {
 
   it('names both founders, Eric first, in the team page title and description', () => {
     expect(teamPage.title).toBe(
-      'Meet the founders: Eric James Leitzke and Captain Britt Reynolds | Coconut Earth Foundation',
+      'Meet the team: founders Eric James Leitzke and Captain Britt Reynolds, board and contributors | Coconut Earth Foundation',
     );
     expect(teamPage.description).toMatch(/Skipper Eric James Leitzke and Captain Britt Reynolds/);
   });
@@ -82,6 +82,18 @@ describe('buildHeadTags', () => {
   it('gives section pages their own canonical address', () => {
     expect(buildHeadTags(findSitePage('/evidence'))).toContain(
       '<link rel="canonical" href="https://coconutearth.foundation/evidence/" />',
+    );
+  });
+
+  it('gives the team and videos pages their own sharing image, described in words', () => {
+    const imageOf = (path: string) =>
+      buildHeadTags(findSitePage(path)).match(/og:image" content="([^"]+)"/)?.[1];
+
+    expect(imageOf('/meet-the-team/')).toContain('coconut-earth-foundation-founders');
+    expect(imageOf('/videos/')).toContain('kiln-poster');
+    expect(imageOf('/evidence/')).toBe(imageOf('/'));
+    sitePages.forEach((page) =>
+      expect(buildHeadTags(page)).toMatch(/og:image:alt" content="[^"]{20,}"/),
     );
   });
 

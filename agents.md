@@ -45,6 +45,7 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 - Keep tests in a dedicated `tests/` subdirectory within the feature or code area they cover (for example, `src/features/profile/tests/ProfileCard.test.tsx`). Do not put tests beside the application source files or in one repository-wide test directory.
 - Page addresses end in a slash (`/meet-the-team/`): GitHub Pages serves each page from a folder and redirects the address without it. Build links with `sectionPath()` and never strip the slash.
 - Videos live in `media/videos/`, committed and served as they are. The copies in `src/assets/*.mp4` keep old links working because GitHub Pages cannot redirect files; do not delete them.
+- Videos with speech need a reviewed `<name>.en.vtt` beside the .mp4; the page's transcript is read from it. Every video needs a poster frame taken from its own footage in `src/assets/`, set in `src/features/site/videos.ts`.
 - `_config.yml` keeps repository internals out of the published site. Add new internal files and folders there.
 - The wide-screen navigation groups are in `src/features/site/navigation.ts`; add every new page to one.
 - Run `yarn build && yarn test:e2e` for browser tests (layout, keyboard, accessibility) of the built site. `yarn serve:pages` serves the build the way GitHub Pages does.

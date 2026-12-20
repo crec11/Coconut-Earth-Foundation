@@ -195,3 +195,44 @@ test('the calculator works by keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'Reset to example' }).click();
   await expect(sliders.first()).toHaveAttribute('aria-valuetext', '3 plants');
 });
+
+test('videos wait for a press, with posters, captions and transcripts in place', async ({
+  page,
+  request,
+}) => {
+  const videoRequests: string[] = [];
+  page.on('request', (item) => {
+    if (item.url().endsWith('.mp4')) videoRequests.push(item.url());
+  });
+  await page.goto('/videos/', { waitUntil: 'networkidle' });
+  expect(videoRequests).toEqual([]);
+
+  const players = await page.locator('video').evaluateAll((videos) =>
+    videos.map((video) => ({
+      autoplay: video.hasAttribute('autoplay'),
+      files: [
+        video.getAttribute('poster'),
+        video.getAttribute('src'),
+        ...[...video.querySelectorAll('track')].map((track) => track.getAttribute('src')),
+      ],
+      ratio: video.clientWidth / video.clientHeight,
+    })),
+  );
+  expect(players).toHaveLength(6);
+  for (const player of players) {
+    expect(player.autoplay).toBe(false);
+    expect(player.ratio).toBeCloseTo(16 / 9, 1);
+    for (const file of player.files) {
+      const response = await request.get(file ?? '', { headers: { range: 'bytes=0-99' } });
+      expect(response.status(), file ?? 'missing').toBe(206);
+      expect(response.headers()['content-type']).toMatch(/^(image\/jpeg|video\/mp4|text\/vtt)/);
+    }
+  }
+
+  await page.getByText('Transcript of Kiln').click();
+  await expect(page.getByText('all organic')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download Kiln (MP4)' })).toHaveAttribute(
+    'href',
+    '/media/videos/kiln.mp4',
+  );
+});

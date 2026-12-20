@@ -1,4 +1,6 @@
-import shareImage from '../assets/coconut-canopy.jpg';
+import canopyImage from '../assets/coconut-canopy.jpg';
+import foundersImage from '../assets/coconut-earth-foundation-founders.jpg';
+import kilnImage from '../assets/kiln-poster.jpg';
 import { founders } from '../features/site/founders';
 import { sectionPath, sections } from '../features/site/sectionList';
 import { instagramUrl } from '../features/site/socialLinks';
@@ -6,6 +8,25 @@ import type { SectionId } from '../features/site/sectionList';
 
 export const siteUrl = 'https://coconutearth.foundation';
 export const siteName = 'Coconut Earth Foundation';
+
+interface ShareImage {
+  src: string;
+  alt: string;
+}
+
+const defaultShareImage: ShareImage = {
+  src: canopyImage,
+  alt: 'A dense canopy of coconut palms in a tropical forest',
+};
+
+/** Pages with a real photo or video frame of their own subject; the others share the default. */
+const sectionShareImages: Partial<Record<SectionId, ShareImage>> = {
+  'meet-the-team': {
+    src: foundersImage,
+    alt: 'Separate photos of co-founders Skipper Eric James Leitzke, surfing, and Captain Britt Reynolds, beside a charcoal display',
+  },
+  videos: { src: kilnImage, alt: 'Coconut-shell charcoal logs burning inside a kiln' },
+};
 
 export interface SitePage {
   /** Route path rendered for this page. */
@@ -16,19 +37,21 @@ export interface SitePage {
   description: string;
   /** Whether search engines may index the page and it belongs in the sitemap. */
   indexable: boolean;
+  /** Picture shown when the page is shared; the default is used when unset. */
+  shareImage?: ShareImage;
   /** Whether the page carries the organization and founder structured data. */
   structuredData?: boolean;
 }
 
 /** Search titles that differ from "<page label> | Coconut Earth Foundation". */
 const sectionTitles: Partial<Record<SectionId, string>> = {
-  'meet-the-team': `Meet the founders: Eric James Leitzke and Captain Britt Reynolds | ${siteName}`,
+  'meet-the-team': `Meet the team: founders Eric James Leitzke and Captain Britt Reynolds, board and contributors | ${siteName}`,
 };
 
 /** Search descriptions that differ from the page summary. */
 const sectionDescriptions: Partial<Record<SectionId, string>> = {
   'meet-the-team':
-    "Meet Coconut Earth Foundation's co-founders, Skipper Eric James Leitzke and Captain Britt Reynolds, and the forest-protection mission they are beginning in Thailand.",
+    "Meet Coconut Earth Foundation's co-founders, Skipper Eric James Leitzke and Captain Britt Reynolds, its board members and contributors, and the forest-protection mission beginning in Thailand.",
 };
 
 /** Every route that is pre-rendered. Add new routes here so they get their own HTML file. */
@@ -48,6 +71,7 @@ export const sitePages: readonly SitePage[] = [
     title: sectionTitles[section.id] ?? `${section.label} | ${siteName}`,
     description: sectionDescriptions[section.id] ?? section.summary,
     indexable: true,
+    shareImage: sectionShareImages[section.id],
     structuredData: section.id === 'meet-the-team',
   })),
 ];
@@ -86,7 +110,9 @@ function escapeHtml(value: string) {
 export function buildHeadTags(page: SitePage): string {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
-  const imageUrl = escapeHtml(new URL(shareImage, siteUrl).href);
+  const image = page.shareImage ?? defaultShareImage;
+  const imageUrl = escapeHtml(new URL(image.src, siteUrl).href);
+  const imageAlt = escapeHtml(image.alt);
   const tags = [`<title>${title}</title>`, `<meta name="description" content="${description}" />`];
 
   if (page !== notFoundPage) {
@@ -99,6 +125,7 @@ export function buildHeadTags(page: SitePage): string {
       `<meta property="og:description" content="${description}" />`,
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:image" content="${imageUrl}" />`,
+      `<meta property="og:image:alt" content="${imageAlt}" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
     );
   }

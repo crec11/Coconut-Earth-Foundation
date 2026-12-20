@@ -821,6 +821,11 @@
   font-size: 0.85rem;
 }
 
+.video-copy .video-transcript p {
+  color: var(--body);
+  font-size: 0.9rem;
+}
+
 .video-copy .video-description {
   margin-top: 0.6rem;
   color: var(--body);

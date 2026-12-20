@@ -82,6 +82,9 @@ for (const video of videos) {
   await checkFile(`/media/videos/${video}.mp4`, 'video/mp4');
   await checkFile(`/src/assets/${video}.mp4`, 'video/mp4');
 }
+for (const video of videos.slice(0, 3)) {
+  await checkFile(`/media/videos/${video}.en.vtt`, 'text/vtt');
+}
 for (const pdf of pdfs) await checkFile(`/docs/pdf/${pdf}.pdf`, 'application/pdf');
 for (const path of [...internalPaths, '/no-such-page']) await checkStatus(path, 404);
 
