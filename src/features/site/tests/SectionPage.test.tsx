@@ -24,7 +24,7 @@ const pages = [
   ],
   ['/evidence', 'The evidence', 'What the research shows so far.'],
   ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
-  ['/videos', 'Videos', 'See the process and the fuel in action.'],
+  ['/videos', 'Videos', 'Where charcoal comes from, and how it burns.'],
   ['/clean-air', 'Clean air program', 'Recovering crop waste instead of burning it.'],
   ['/clean-air-research', 'Clean air science', 'How crop waste becomes charcoal.'],
   ['/impact', 'Impact', 'Results should be measurable and verifiable.'],
@@ -38,13 +38,8 @@ const pages = [
   ['/downloads', 'Downloads', 'Review the available materials.'],
 ] as const;
 
-const allPages = [
-  ...pages,
-  ['/videos', 'Videos', 'See the process and the fuel in action.'],
-] as const;
-
 describe('SectionPage', () => {
-  it.each(allPages)('renders %s as its own page', (path, label, contentHeading) => {
+  it.each(pages)('renders %s as its own page', (path, label, contentHeading) => {
     renderRoute(path);
 
     expect(screen.getByRole('heading', { level: 1, name: label })).toBeDefined();

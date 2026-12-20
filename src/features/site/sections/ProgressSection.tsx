@@ -40,10 +40,7 @@ export function ProgressSection() {
         ))}
       </div>
       <ContentBlock id="headquarters-title" title="California headquarters">
-        <p>
-          The headquarters is a site of about seven acres in El Cajon, California, which has been
-          purchased.
-        </p>
+        <p>The headquarters is a site of about seven acres in El Cajon, California.</p>
         <p>
           Plans for the site include a greenhouse of about 2,000 square feet, nursery and soil
           studies, restoration trials, meetings, and research coordination. Each of these still

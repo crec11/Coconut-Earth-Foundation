@@ -135,9 +135,19 @@ describe('Videos page', () => {
       'Burning log, clip 2',
       'Burning square briquette',
     ]) {
-      expect(screen.getByRole('heading', { level: 3, name: title })).toBeDefined();
+      expect(screen.getByRole('heading', { level: 4, name: title })).toBeDefined();
       expect(document.querySelector(`video[aria-label="${title}"]`)).not.toBeNull();
     }
+  });
+
+  it('groups the films separately from the project clips', () => {
+    renderRoute('/videos');
+
+    const films = screen.getByRole('region', { name: 'The story behind charcoal' });
+    const clips = screen.getByRole('region', { name: 'The kiln and the fuel' });
+    expect(films.querySelectorAll('video')).toHaveLength(2);
+    expect(clips.querySelectorAll('video')).toHaveLength(4);
+    expect(within(clips).getByText(/for illustration only/)).toBeDefined();
   });
 
   it('links on to the clean air program page', () => {
@@ -319,9 +329,7 @@ describe('Progress page', () => {
       .closest('article');
     expect(within(gas as HTMLElement).getByText('Being built')).toBeDefined();
     expect(screen.getByRole('region', { name: 'California headquarters' })).toBeDefined();
-    expect(
-      screen.getByText(/seven acres in El Cajon, California, which has been purchased/),
-    ).toBeDefined();
+    expect(screen.getByText(/seven acres in El Cajon, California\.$/)).toBeDefined();
     expect(screen.queryByText(/require confirmation|reported to be underway|differ/)).toBeNull();
   });
 });

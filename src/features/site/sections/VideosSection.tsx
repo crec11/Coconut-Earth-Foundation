@@ -1,22 +1,29 @@
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { PanelIntro } from '../components/PanelIntro';
+import { VideoGrid } from '../components/VideoGrid';
+import type { Video } from '../components/VideoGrid';
 
-// Served by GitHub Pages straight from the repository, so the large clips aren't copied into the build.
-const videoBaseUrl = 'https://coconutearth.foundation/src/assets';
-
-const videos = [
+const films: readonly Video[] = [
   {
     id: 'before-the-fire',
     fileName: 'before_the_fire.mp4',
     title: 'Before the Fire',
     duration: '3 minutes 48 seconds',
+    description:
+      'From forests in Africa, Asia and South America to the American cookout: why charcoal is hard to trace, and how discarded coconut shells could help. Uses illustrative images.',
   },
   {
     id: 'before-the-fire-ulingan',
     fileName: 'before_the_fire_ulingan.mp4',
     title: 'Before the Fire: Ulingan, Manila',
     duration: '55 seconds',
+    description:
+      'Daily life in a Manila community where families made charcoal from scrap wood, working in the smoke.',
   },
+];
+
+const clips: readonly Video[] = [
   {
     id: 'kiln',
     fileName: 'kiln.mp4',
@@ -46,31 +53,23 @@ const videos = [
 export function VideosSection() {
   return (
     <>
-      <PanelIntro eyebrow="Videos" title="See the process and the fuel in action.">
-        Two short films on where charcoal comes from, followed by clips from the project. All are
-        for illustration only. Planned independent testing is described on the evidence page.
+      <PanelIntro eyebrow="Videos" title="Where charcoal comes from, and how it burns.">
+        Two short films on the forests and people behind charcoal, followed by clips of a kiln and
+        charcoal burning.
       </PanelIntro>
 
-      <ul className="video-grid">
-        {videos.map((video) => (
-          <li className="video-card" key={video.id}>
-            <video
-              aria-label={video.title}
-              className="video-player"
-              controls
-              playsInline
-              preload="metadata"
-              src={`${videoBaseUrl}/${video.fileName}`}
-            >
-              <a href={`${videoBaseUrl}/${video.fileName}`}>Download {video.title}</a>
-            </video>
-            <div className="video-copy">
-              <h3>{video.title}</h3>
-              <p>{video.duration}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ContentBlock id="films-title" title="The story behind charcoal">
+        <p>Before you light the grill, do you know where the charcoal came from?</p>
+        <VideoGrid videos={films} />
+      </ContentBlock>
+
+      <ContentBlock id="clips-title" title="The kiln and the fuel">
+        <p>
+          Short clips from the project, for illustration only. Planned independent testing is
+          described on the evidence page.
+        </p>
+        <VideoGrid videos={clips} />
+      </ContentBlock>
 
       <NextPageCard
         description="Read the proposal to recover crop waste that Thai farmers now burn, and turn it into charcoal instead."
