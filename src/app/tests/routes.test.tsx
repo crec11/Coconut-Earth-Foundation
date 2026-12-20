@@ -29,18 +29,18 @@ describe('appRoutes', () => {
   });
 
   it.each([
-    ['/why-it-matters', 'Why it matters'],
-    ['/evidence', 'The evidence'],
-    ['/meet-the-team', 'Meet the team'],
-    ['/approach', 'Our approach'],
-    ['/progress', 'Progress'],
-    ['/clean-air', 'Clean air program'],
-    ['/clean-air-research', 'Clean air science'],
-    ['/impact', 'Impact'],
-    ['/support', 'Support'],
-    ['/due-diligence', 'Due diligence'],
-    ['/downloads', 'Downloads'],
-    ['/videos', 'Videos'],
+    ['/why-it-matters/', 'Why it matters'],
+    ['/evidence/', 'The evidence'],
+    ['/meet-the-team/', 'Meet the team'],
+    ['/approach/', 'Our approach'],
+    ['/progress/', 'Progress'],
+    ['/clean-air/', 'Clean air program'],
+    ['/clean-air-research/', 'Clean air science'],
+    ['/impact/', 'Impact'],
+    ['/support/', 'Support'],
+    ['/due-diligence/', 'Due diligence'],
+    ['/downloads/', 'Downloads'],
+    ['/videos/', 'Videos'],
   ])('renders the %s page', (path, label) => {
     renderAt(path);
 

@@ -1,6 +1,6 @@
 /** Old addresses that now live elsewhere. */
 const renamedPaths: Record<string, string> = {
-  '/overview': '/meet-the-team',
+  '/overview': '/meet-the-team/',
 };
 
 /**
@@ -13,7 +13,12 @@ export function legacyRedirectPath(location: { pathname: string; hash: string })
 
   path = path.replace(/^\/dev(?=\/|$)/, '') || '/';
   const withoutSlash = path.length > 1 ? path.replace(/\/+$/, '') : path;
-  path = renamedPaths[withoutSlash] ?? path;
+  const renamed = renamedPaths[withoutSlash];
 
-  return fromHash || path !== location.pathname ? path : null;
+  if (!fromHash && !renamed && path === location.pathname) {
+    return null;
+  }
+
+  // Pages are served from folders, so their addresses end in a slash.
+  return renamed ?? (withoutSlash === '/' ? '/' : `${withoutSlash}/`);
 }

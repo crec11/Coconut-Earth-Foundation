@@ -34,10 +34,10 @@ describe('SiteHomePage', () => {
     renderRoute('/');
 
     expect(screen.getByRole('link', { name: /See the plan/ }).getAttribute('href')).toBe(
-      '/approach',
+      '/approach/',
     );
     expect(screen.getByRole('link', { name: 'Ways to support' }).getAttribute('href')).toBe(
-      '/support',
+      '/support/',
     );
   });
 
@@ -90,18 +90,18 @@ describe('SiteHomePage', () => {
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual([
-      '/why-it-matters',
-      '/approach',
-      '/evidence',
-      '/progress',
-      '/videos',
-      '/clean-air',
-      '/clean-air-research',
-      '/impact',
-      '/meet-the-team',
-      '/support',
-      '/due-diligence',
-      '/downloads',
+      '/why-it-matters/',
+      '/approach/',
+      '/evidence/',
+      '/progress/',
+      '/videos/',
+      '/clean-air/',
+      '/clean-air-research/',
+      '/impact/',
+      '/meet-the-team/',
+      '/support/',
+      '/due-diligence/',
+      '/downloads/',
     ]);
   });
 
@@ -111,7 +111,7 @@ describe('SiteHomePage', () => {
     const index = screen.getByRole('region', { name: 'One mission, clearly told.' });
     fireEvent.click(within(index).getByRole('link', { name: /Progress/ }));
 
-    expect(router.state.location.pathname).toBe('/progress');
+    expect(router.state.location.pathname).toBe('/progress/');
     expect(screen.getByRole('heading', { level: 1, name: 'Progress' })).toBeDefined();
   });
 
@@ -119,11 +119,11 @@ describe('SiteHomePage', () => {
     renderRoute('/');
 
     expect(screen.getByRole('link', { name: /Read why it matters/ }).getAttribute('href')).toBe(
-      '/why-it-matters',
+      '/why-it-matters/',
     );
     expect(
       screen.getByRole('link', { name: /See what the evidence shows/ }).getAttribute('href'),
-    ).toBe('/evidence');
+    ).toBe('/evidence/');
   });
 
   it('no longer shows the tabbed section on the home page', () => {

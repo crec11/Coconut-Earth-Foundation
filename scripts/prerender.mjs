@@ -31,7 +31,6 @@ for (const page of [...sitePages, notFoundPage]) {
   console.log(`pre-rendered ${page.path} -> ${page.outputFile}`);
 }
 
-const today = new Date().toISOString().slice(0, 10);
-await writeFile(join(rootDir, 'sitemap.xml'), buildSitemap(sitePages, today));
+await writeFile(join(rootDir, 'sitemap.xml'), buildSitemap(sitePages));
 await writeFile(join(rootDir, 'robots.txt'), buildRobotsTxt());
 await rm(ssrDir, { recursive: true, force: true });

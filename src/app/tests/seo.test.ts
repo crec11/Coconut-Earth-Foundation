@@ -21,7 +21,7 @@ describe('sitePages', () => {
   it('lists the home page and every section page once, at root paths', () => {
     expect(sitePages.map((page) => page.path)).toEqual([
       '/',
-      ...sections.map((section) => `/${section.id}`),
+      ...sections.map((section) => `/${section.id}/`),
     ]);
     expect(new Set(sitePages.map((page) => page.outputFile)).size).toBe(sitePages.length);
     expect(teamPage.outputFile).toBe('meet-the-team/index.html');
@@ -53,7 +53,7 @@ describe('sitePages', () => {
 describe('findSitePage', () => {
   it('matches paths with or without a trailing slash', () => {
     expect(findSitePage('/')).toBe(homePage);
-    expect(findSitePage('/impact/').path).toBe('/impact');
+    expect(findSitePage('/impact/').path).toBe('/impact/');
   });
 
   it('falls back to the not-found page', () => {
@@ -134,7 +134,7 @@ describe('buildStructuredData', () => {
     const pagesWithData = sitePages.filter((page) =>
       buildHeadTags(page).includes('application/ld+json'),
     );
-    expect(pagesWithData.map((page) => page.path)).toEqual(['/', '/meet-the-team']);
+    expect(pagesWithData.map((page) => page.path)).toEqual(['/', '/meet-the-team/']);
 
     const json = buildHeadTags(teamPage).match(
       /<script type="application\/ld\+json">(.+)<\/script>/,
@@ -158,13 +158,14 @@ describe('canonicalUrl', () => {
 });
 
 describe('buildSitemap', () => {
-  it('lists every page', () => {
-    const sitemap = buildSitemap(sitePages, '2026-12-06');
+  it('lists exactly the canonical address of every page, without build dates', () => {
+    const sitemap = buildSitemap(sitePages);
 
-    expect(sitemap.match(/<url>/g)).toHaveLength(sitePages.length);
-    expect(sitemap).toContain('<loc>https://coconutearth.foundation/</loc>');
-    expect(sitemap).toContain('<loc>https://coconutearth.foundation/meet-the-team/</loc>');
-    expect(sitemap).toContain('<lastmod>2026-12-06</lastmod>');
+    const locations = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map((match) => match[1]);
+
+    expect(locations).toEqual(sitePages.map(canonicalUrl));
+    expect(locations).toHaveLength(13);
+    expect(sitemap).not.toContain('lastmod');
     expect(sitemap).not.toContain('/dev');
   });
 });

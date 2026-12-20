@@ -87,6 +87,7 @@ export const sections: readonly SectionInfo[] = [
   },
 ];
 
+/** Address of a page. It ends in a slash because GitHub Pages serves each page from a folder. */
 export function sectionPath(id: SectionId) {
-  return `/${id}`;
+  return `/${id}/`;
 }

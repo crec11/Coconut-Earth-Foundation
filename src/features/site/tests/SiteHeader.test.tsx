@@ -44,7 +44,7 @@ describe('SiteHeader', () => {
     ]);
     expect(
       within(mainNav()).getByRole('link', { name: 'Meet the team' }).getAttribute('href'),
-    ).toBe('/meet-the-team');
+    ).toBe('/meet-the-team/');
   });
 
   it('keeps the drawer closed and out of reach until the menu button is pressed', () => {
@@ -99,12 +99,12 @@ describe('SiteHeader', () => {
     fireEvent.click(menuButton());
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Downloads' }));
 
-    expect(router.state.location.pathname).toBe('/downloads');
+    expect(router.state.location.pathname).toBe('/downloads/');
     expect(menuButton().getAttribute('aria-expanded')).toBe('false');
   });
 
   it('highlights only the current page', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const active = within(mainNav())
       .getAllByRole('link')
@@ -130,7 +130,7 @@ describe('SiteHeader', () => {
   });
 
   it('links the brand to the home page', () => {
-    renderRoute('/support');
+    renderRoute('/support/');
 
     expect(
       screen.getByRole('link', { name: 'Coconut Earth Foundation home' }).getAttribute('href'),

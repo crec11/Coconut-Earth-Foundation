@@ -12,7 +12,7 @@ describe('pre-rendering', () => {
   });
 
   it("puts both founder profiles, with Eric's anchor and photo, in the team page HTML", async () => {
-    const html = await render('/meet-the-team');
+    const html = await render('/meet-the-team/');
 
     expect(html).toContain('Captain Britt Reynolds');
     expect(html).toContain('id="eric-james-leitzke"');
@@ -20,7 +20,7 @@ describe('pre-rendering', () => {
   });
 
   it('keeps dollar signs in page text intact', async () => {
-    const html = await render('/support');
+    const html = await render('/support/');
 
     expect(html).toContain('$500,000');
   });

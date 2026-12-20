@@ -13,29 +13,29 @@ afterEach(() => {
 
 const pages = [
   [
-    '/why-it-matters',
+    '/why-it-matters/',
     'Why it matters',
     'Charcoal demand is growing, and forests are paying for it.',
   ],
   [
-    '/approach',
+    '/approach/',
     'Our approach',
     'The proposed model has three stages, with expansion based on results.',
   ],
-  ['/evidence', 'The evidence', 'What the research shows so far.'],
-  ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
-  ['/videos', 'Videos', 'Where charcoal comes from, and how ours burns.'],
-  ['/clean-air', 'Clean air program', 'Recovering crop waste instead of burning it.'],
-  ['/clean-air-research', 'Clean air science', 'How crop waste becomes charcoal.'],
-  ['/impact', 'Impact', 'Results should be measurable and verifiable.'],
-  ['/meet-the-team', 'Meet the team', 'The founders behind Coconut Earth Foundation.'],
-  ['/support', 'Support', 'Funding priorities are tied to evidence.'],
+  ['/evidence/', 'The evidence', 'What the research shows so far.'],
+  ['/progress/', 'Progress', 'Building in Thailand, preparing in California.'],
+  ['/videos/', 'Videos', 'Where charcoal comes from, and how ours burns.'],
+  ['/clean-air/', 'Clean air program', 'Recovering crop waste instead of burning it.'],
+  ['/clean-air-research/', 'Clean air science', 'How crop waste becomes charcoal.'],
+  ['/impact/', 'Impact', 'Results should be measurable and verifiable.'],
+  ['/meet-the-team/', 'Meet the team', 'The founders behind Coconut Earth Foundation.'],
+  ['/support/', 'Support', 'Funding priorities are tied to evidence.'],
   [
-    '/due-diligence',
+    '/due-diligence/',
     'Due diligence',
     'Funding decisions should account for evidence, risks, and open questions.',
   ],
-  ['/downloads', 'Downloads', 'Review the available materials.'],
+  ['/downloads/', 'Downloads', 'Review the available materials.'],
 ] as const;
 
 describe('SectionPage', () => {
@@ -48,13 +48,13 @@ describe('SectionPage', () => {
   });
 
   it('does not show a section number above the page heading', () => {
-    renderRoute('/impact');
+    renderRoute('/impact/');
 
     expect(screen.queryByText(/Section \d+ of \d+/)).toBeNull();
   });
 
   it('walks through every page using the next-section callouts', () => {
-    const router = renderRoute('/why-it-matters');
+    const router = renderRoute('/why-it-matters/');
 
     for (const [nextPath, nextLabel] of pages.slice(1).map(([path, label]) => [path, label])) {
       const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
@@ -69,22 +69,22 @@ describe('SectionPage', () => {
   });
 
   it('keeps the existing page content, such as the founder profiles', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     expect(screen.getByRole('heading', { name: 'Captain Britt Reynolds' })).toBeDefined();
     expect(screen.getByRole('heading', { name: 'Skipper Eric James Leitzke' })).toBeDefined();
   });
 
   it('links to the due diligence page from the footer', () => {
-    const router = renderRoute('/support');
+    const router = renderRoute('/support/');
 
     fireEvent.click(screen.getByRole('link', { name: /Read the safety and due diligence notes/ }));
 
-    expect(router.state.location.pathname).toBe('/due-diligence');
+    expect(router.state.location.pathname).toBe('/due-diligence/');
   });
 
   it("links to the Foundation's Instagram profile from the footer", () => {
-    renderRoute('/support');
+    renderRoute('/support/');
 
     const instagram = within(screen.getByRole('contentinfo')).getByRole('link', {
       name: /Follow us on Instagram/,
@@ -97,7 +97,7 @@ describe('SectionPage', () => {
   });
 
   it('ends the footer with the copyright and website credit', () => {
-    renderRoute('/support');
+    renderRoute('/support/');
 
     const credit = screen.getByRole('contentinfo').lastElementChild;
     expect(credit?.className).toBe('site-credit');

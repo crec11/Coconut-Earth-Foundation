@@ -1,5 +1,5 @@
-// Served by GitHub Pages straight from the repository, so the large clips aren't copied into the build.
-const videoBaseUrl = 'https://coconutearth.foundation/src/assets';
+// Served by GitHub Pages straight from media/videos/ in the repository root, outside the build.
+const videoBaseUrl = '/media/videos';
 
 export interface Video {
   id: string;

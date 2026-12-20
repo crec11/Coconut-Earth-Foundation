@@ -15,6 +15,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\" \"scripts/**/*.mjs\" \"*.{js,ts,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"scripts/**/*.mjs\" \"*.{js,ts,json}\"",
     "typecheck": "tsc --noEmit",
+    "check:live": "node scripts/check-live.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

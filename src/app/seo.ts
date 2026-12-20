@@ -67,12 +67,12 @@ function normalizePath(pathname: string) {
 
 export function findSitePage(pathname: string): SitePage {
   const path = normalizePath(pathname);
-  return sitePages.find((page) => page.path === path) ?? notFoundPage;
+  return sitePages.find((page) => normalizePath(page.path) === path) ?? notFoundPage;
 }
 
-/** Canonical address; directory pages end in a slash, as GitHub Pages serves them. */
+/** Canonical address; page paths already end in a slash, as GitHub Pages serves them. */
 export function canonicalUrl(page: SitePage) {
-  return page.path === '/' ? `${siteUrl}/` : `${siteUrl}${page.path}/`;
+  return `${siteUrl}${page.path}`;
 }
 
 function escapeHtml(value: string) {
@@ -120,7 +120,7 @@ const organizationId = `${siteUrl}/#organization`;
 
 /** Each founder's profile on the team page; also identifies them in the structured data. */
 function founderId(id: string) {
-  return `${siteUrl}${sectionPath('meet-the-team')}/#${id}`;
+  return `${siteUrl}${sectionPath('meet-the-team')}#${id}`;
 }
 
 interface NodeReference {
@@ -183,13 +183,11 @@ export function buildStructuredData(): StructuredData {
   };
 }
 
-export function buildSitemap(pages: readonly SitePage[], lastModified: string): string {
+/** Leaves out lastmod: the build date says nothing about when a page's content changed. */
+export function buildSitemap(pages: readonly SitePage[]): string {
   const entries = pages
     .filter((page) => page.indexable)
-    .map(
-      (page) =>
-        `  <url>\n    <loc>${escapeHtml(canonicalUrl(page))}</loc>\n    <lastmod>${lastModified}</lastmod>\n  </url>`,
-    );
+    .map((page) => `  <url>\n    <loc>${escapeHtml(canonicalUrl(page))}</loc>\n  </url>`);
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

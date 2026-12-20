@@ -1,0 +1,21 @@
+# GitHub Pages publishes this repository's root. These paths stay in the repository but are left
+# out of the published site. src/assets/*.mp4 is deliberately not listed: old links use it.
+exclude:
+  - agents.md
+  - README.md
+  - docs/knowledge_bank/
+  - eslint.config.js
+  - node_modules/
+  - package.json
+  - scripts/
+  - src/app/
+  - src/assets/*.jpg
+  - src/assets/*.svg
+  - src/entry-server.tsx
+  - src/features/
+  - src/index.html
+  - src/main.tsx
+  - src/styles/
+  - tsconfig.json
+  - vite.config.ts
+  - yarn.lock

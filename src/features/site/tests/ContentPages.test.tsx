@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe('Why it matters page', () => {
   it('shows the scale of the problem with four facts', () => {
-    renderRoute('/why-it-matters');
+    renderRoute('/why-it-matters/');
 
     const facts = within(
       screen.getByRole('list', { name: 'The scale of the problem' }),
@@ -26,7 +26,7 @@ describe('Why it matters page', () => {
   });
 
   it('explains why production damages forests and where charcoal ends up', () => {
-    renderRoute('/why-it-matters');
+    renderRoute('/why-it-matters/');
 
     expect(
       screen.getByRole('heading', { name: 'Why charcoal production damages forests' }),
@@ -37,14 +37,14 @@ describe('Why it matters page', () => {
   });
 
   it('covers health effects and Thailand air quality', () => {
-    renderRoute('/why-it-matters');
+    renderRoute('/why-it-matters/');
 
     expect(screen.getByText(/about 2.9 million deaths in 2021/)).toBeDefined();
     expect(screen.getByText(/repeatedly banned outdoor burning/)).toBeDefined();
   });
 
   it('lists its sources, linking to the WHO fact sheet', () => {
-    renderRoute('/why-it-matters');
+    renderRoute('/why-it-matters/');
 
     const sources = screen.getByRole('region', { name: 'Sources' });
     const whoLink = within(sources).getByRole('link', { name: /World Health Organization/ });
@@ -55,17 +55,17 @@ describe('Why it matters page', () => {
   });
 
   it('links on to the approach page', () => {
-    renderRoute('/why-it-matters');
+    renderRoute('/why-it-matters/');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
     expect(within(callout).getByText('Next: Our approach')).toBeDefined();
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/approach');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/approach/');
   });
 });
 
 describe('The evidence page', () => {
   it('shows the SGS laboratory results with their caveat', () => {
-    renderRoute('/evidence');
+    renderRoute('/evidence/');
 
     const table = screen.getByRole('table', { name: /SGS results/ });
     expect(within(table).getByText('33.05 MJ/kg (about 7,900 kcal/kg)')).toBeDefined();
@@ -74,7 +74,7 @@ describe('The evidence page', () => {
   });
 
   it('compares coconut-shell charcoal with wood charcoal', () => {
-    renderRoute('/evidence');
+    renderRoute('/evidence/');
 
     const table = screen.getByRole('table', { name: /Typical charcoal analyses/ });
     expect(within(table).getByRole('rowheader', { name: 'Coconut shell' })).toBeDefined();
@@ -83,31 +83,31 @@ describe('The evidence page', () => {
   });
 
   it('no longer lists what has not been shown yet', () => {
-    renderRoute('/evidence');
+    renderRoute('/evidence/');
 
     expect(screen.queryByRole('heading', { name: 'What has not been shown yet' })).toBeNull();
   });
 
   it('lists the planned independent tests', () => {
-    renderRoute('/evidence');
+    renderRoute('/evidence/');
 
     const table = screen.getByRole('table', { name: 'Proposed test program' });
     expect(within(table).getAllByRole('row')).toHaveLength(9);
   });
 
   it('links on to the progress page', () => {
-    renderRoute('/evidence');
+    renderRoute('/evidence/');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/progress');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/progress/');
   });
 });
 
 describe('Videos page', () => {
-  const videoBase = 'https://coconutearth.foundation/src/assets';
+  const videoBase = '/media/videos';
 
-  it('plays all six videos, the two films first, from the GitHub repository rather than the bundle', () => {
-    renderRoute('/videos');
+  it('plays all six videos, the two films first, from the public media folder rather than the bundle', () => {
+    renderRoute('/videos/');
 
     const players = document.querySelectorAll('video');
     expect(Array.from(players).map((player) => player.getAttribute('src'))).toEqual([
@@ -125,7 +125,7 @@ describe('Videos page', () => {
   });
 
   it('gives each video an accessible name and a visible title', () => {
-    renderRoute('/videos');
+    renderRoute('/videos/');
 
     for (const title of [
       'Before the Fire',
@@ -141,7 +141,7 @@ describe('Videos page', () => {
   });
 
   it('groups the films separately from the project clips', () => {
-    renderRoute('/videos');
+    renderRoute('/videos/');
 
     const films = screen.getByRole('region', { name: 'The story behind charcoal' });
     const clips = screen.getByRole('region', { name: 'The kiln and the fuel' });
@@ -155,15 +155,15 @@ describe('Videos page', () => {
   });
 
   it('links on to the clean air program page', () => {
-    renderRoute('/videos');
+    renderRoute('/videos/');
 
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air/');
   });
 });
 
 describe('Coconut focus', () => {
-  it.each(['/', '/why-it-matters', '/evidence', '/approach', '/impact', '/support'])(
+  it.each(['/', '/why-it-matters/', '/evidence/', '/approach/', '/impact/', '/support/'])(
     'does not promote other biomass fuels on %s',
     (path) => {
       renderRoute(path);
@@ -176,7 +176,7 @@ describe('Coconut focus', () => {
 });
 
 describe('Content wording', () => {
-  it.each(['/why-it-matters', '/evidence'])(
+  it.each(['/why-it-matters/', '/evidence/'])(
     'refers to charcoal rather than barbecue charcoal on %s',
     (path) => {
       renderRoute(path);
@@ -197,7 +197,7 @@ describe('Content layout', () => {
 
 describe('Meet the team page', () => {
   it('leads with the founders rather than a collapsed section', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     expect(
       screen.getByRole('heading', {
@@ -212,7 +212,7 @@ describe('Meet the team page', () => {
   });
 
   it("gives Eric's profile an anchor, descriptive alt text and a cropped, named photo", () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const ericProfile = screen.getByRole('article', { name: 'Skipper Eric James Leitzke' });
     expect(ericProfile.id).toBe('eric-james-leitzke');
@@ -227,7 +227,7 @@ describe('Meet the team page', () => {
   });
 
   it('shows Captain Britt Reynolds in a separate profile', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const brittProfile = screen.getByRole('article', { name: 'Captain Britt Reynolds' });
     expect(brittProfile.id).toBe('captain-britt-reynolds');
@@ -237,7 +237,7 @@ describe('Meet the team page', () => {
   });
 
   it('lists Famela Ramos under board members, with her photo credited', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const board = screen.getByRole('region', { name: 'Board members' });
     const famela = within(board).getByRole('article', { name: 'Famela Ramos' });
@@ -251,7 +251,7 @@ describe('Meet the team page', () => {
   });
 
   it('lists Lindsey Kat Leitzke under board members as Head of Administration', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const board = screen.getByRole('region', { name: 'Board members' });
     const lindsey = within(board).getByRole('article', { name: 'Lindsey Kat Leitzke' });
@@ -266,7 +266,7 @@ describe('Meet the team page', () => {
   });
 
   it('lists Thomas E. Ichim under board members, with his photo credited', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const board = screen.getByRole('region', { name: 'Board members' });
     const thomas = within(board).getByRole('article', { name: 'Thomas E. Ichim, Ph.D.' });
@@ -281,7 +281,7 @@ describe('Meet the team page', () => {
   });
 
   it('lists Chris Crellin as a contributor and IT advisor, without a photo credit', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const contributorGroup = screen.getByRole('region', { name: 'Contributors' });
     const chris = within(contributorGroup).getByRole('article', { name: 'Chris Crellin' });
@@ -298,7 +298,7 @@ describe('Meet the team page', () => {
   });
 
   it('keeps board members and contributors out of the founders list', () => {
-    renderRoute('/meet-the-team');
+    renderRoute('/meet-the-team/');
 
     const founderGrid = screen.getByRole('main').querySelector('.founder-grid') as HTMLElement;
     expect(within(founderGrid).queryByText('Famela Ramos')).toBeNull();
@@ -310,7 +310,7 @@ describe('Meet the team page', () => {
 
 describe('Our approach page', () => {
   it('shows the factory concept image with its illustrative status', () => {
-    renderRoute('/approach');
+    renderRoute('/approach/');
 
     expect(
       screen.getByRole('img', { name: /Illustrative layout of a small coconut-shell charcoal/ }),
@@ -322,7 +322,7 @@ describe('Our approach page', () => {
 
 describe('Progress page', () => {
   it('reports the factory as under construction and the California site as purchased', () => {
-    renderRoute('/progress');
+    renderRoute('/progress/');
 
     const factory = screen
       .getByRole('heading', { name: 'Thailand eco-factory' })
@@ -340,14 +340,14 @@ describe('Progress page', () => {
 
 describe('Clean air program page', () => {
   it('presents the program as a preliminary proposal for the Thai government', () => {
-    renderRoute('/clean-air');
+    renderRoute('/clean-air/');
 
     expect(screen.getByText(/preliminary proposal for discussion with the Thai/)).toBeDefined();
     expect(screen.getByRole('heading', { name: 'The problem' })).toBeDefined();
   });
 
   it('explains which parts of the sugarcane plant can be used', () => {
-    renderRoute('/clean-air');
+    renderRoute('/clean-air/');
 
     const parts = screen.getByText('Which parts of the sugarcane plant can be used');
     expect(parts.closest('details')?.open).toBe(true);
@@ -355,7 +355,7 @@ describe('Clean air program page', () => {
   });
 
   it('shows the phases, candidate regions and government partners', () => {
-    renderRoute('/clean-air');
+    renderRoute('/clean-air/');
 
     const phases = screen
       .getByRole('heading', { name: 'How the program would grow' })
@@ -369,7 +369,7 @@ describe('Clean air program page', () => {
   });
 
   it('closes with the research priorities and long-term vision', () => {
-    renderRoute('/clean-air');
+    renderRoute('/clean-air/');
 
     const priorities = screen
       .getByRole('heading', { name: 'Next research priorities' })
@@ -379,20 +379,20 @@ describe('Clean air program page', () => {
   });
 
   it('sits between the videos page and the science page', () => {
-    renderRoute('/videos');
+    renderRoute('/videos/');
     let callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air/');
     cleanup();
 
-    renderRoute('/clean-air');
+    renderRoute('/clean-air/');
     callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air-research');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air-research/');
   });
 });
 
 describe('Clean air science page', () => {
   it('charts crop-residue charcoal against the coconut-shell reference sample', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     const chart = screen.getByRole('figure', { name: /Reported heating values/ });
     expect(within(chart).getByText('27.9 MJ/kg · 6,668 kcal')).toBeDefined();
@@ -401,7 +401,7 @@ describe('Clean air science page', () => {
   });
 
   it('describes the four studies, noting that Study B measured fast-pyrolysis char', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     for (const study of [
       'Study A results',
@@ -415,7 +415,7 @@ describe('Clean air science page', () => {
   });
 
   it('shows the process flow, temperature profile and energy loop diagrams', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     const flow = screen.getByRole('figure', { name: 'How a plant would work' });
     expect(within(flow).getByRole('list', { name: 'Production steps' }).children).toHaveLength(7);
@@ -426,7 +426,7 @@ describe('Clean air science page', () => {
   });
 
   it('covers emissions control, performance targets and by-products', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     expect(
       within(screen.getByRole('table', { name: 'Pollutants to monitor' })).getAllByRole('row'),
@@ -439,7 +439,7 @@ describe('Clean air science page', () => {
   });
 
   it('lists the pilot samples, trial temperatures and laboratory tests', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     expect(
       within(screen.getByRole('table', { name: 'Samples to test' })).getAllByRole('row'),
@@ -453,20 +453,20 @@ describe('Clean air science page', () => {
   });
 
   it('links every source and continues to the impact page', () => {
-    renderRoute('/clean-air-research');
+    renderRoute('/clean-air-research/');
 
     const sources = screen.getByRole('region', { name: 'Sources' });
     const links = within(sources).getAllByRole('link');
     expect(links).toHaveLength(9);
     links.forEach((link) => expect(link.getAttribute('href')).toMatch(/^https:\/\//));
     const callout = screen.getByRole('complementary', { name: 'Continue exploring' });
-    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/impact');
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/impact/');
   });
 });
 
 describe('Due diligence page', () => {
   it('shows health and donation caveats with source links', () => {
-    renderRoute('/due-diligence');
+    renderRoute('/due-diligence/');
 
     expect(screen.getByText(/not evidence of Coconut Earth Foundation outcomes/)).toBeDefined();
     expect(
@@ -479,17 +479,17 @@ describe('Due diligence page', () => {
   });
 
   it('links to the funding priorities', () => {
-    renderRoute('/due-diligence');
+    renderRoute('/due-diligence/');
 
     expect(
       screen.getByRole('link', { name: 'Review funding priorities' }).getAttribute('href'),
-    ).toBe('/support');
+    ).toBe('/support/');
   });
 });
 
 describe('Downloads page', () => {
   it('serves the one-pager and full slide deck from the site', () => {
-    renderRoute('/downloads');
+    renderRoute('/downloads/');
 
     const onePagerLink = screen.getByRole('link', { name: 'Download One-pager PDF' });
     const slideDeckLink = screen.getByRole('link', { name: 'Download Full slide deck PDF' });
@@ -504,7 +504,7 @@ describe('Downloads page', () => {
 });
 
 describe('Expandable sections', () => {
-  it.each(['/clean-air', '/clean-air-research'])('are open by default on %s', (path) => {
+  it.each(['/clean-air/', '/clean-air-research/'])('are open by default on %s', (path) => {
     renderRoute(path);
 
     const disclosures = screen.getByRole('main').querySelectorAll('details');
@@ -515,11 +515,14 @@ describe('Expandable sections', () => {
 
 describe('Titled content sections', () => {
   it.each([
-    ['/approach', ['Community collection pilot', 'Factory production concept', 'When to expand']],
-    ['/progress', ['California headquarters']],
-    ['/impact', ['Independent evidence and reporting plan', 'Restoration and research safeguards']],
+    ['/approach/', ['Community collection pilot', 'Factory production concept', 'When to expand']],
+    ['/progress/', ['California headquarters']],
     [
-      '/support',
+      '/impact/',
+      ['Independent evidence and reporting plan', 'Restoration and research safeguards'],
+    ],
+    [
+      '/support/',
       [
         'Proposed initial funding stage',
         'Later activities and separate campaigns',
@@ -527,7 +530,7 @@ describe('Titled content sections', () => {
       ],
     ],
     [
-      '/due-diligence',
+      '/due-diligence/',
       ['Charcoal, indoor air, and health claims', 'Public-health context', 'Sources'],
     ],
   ])('are always visible and named by their heading on %s', (path, titles) => {

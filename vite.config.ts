@@ -8,6 +8,15 @@ export default defineConfig(({ isSsrBuild }) => ({
   root: 'src',
   plugins: [react()],
   publicDir: false,
+  server: {
+    // The development server only sees src/, so videos and PDFs come from the live site.
+    proxy: Object.fromEntries(
+      ['/media', '/docs'].map((path) => [
+        path,
+        { target: 'https://coconutearth.foundation', changeOrigin: true },
+      ]),
+    ),
+  },
   build: isSsrBuild
     ? {
         // Server bundle used only by scripts/prerender.mjs; deleted after pre-rendering.

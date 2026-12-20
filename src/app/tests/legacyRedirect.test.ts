@@ -5,11 +5,11 @@ describe('legacyRedirectPath', () => {
   it.each([
     ['/dev', '', '/'],
     ['/dev/', '', '/'],
-    ['/dev/evidence', '', '/evidence'],
+    ['/dev/evidence', '', '/evidence/'],
     ['/dev/evidence/', '', '/evidence/'],
-    ['/dev/overview', '', '/meet-the-team'],
-    ['/overview/', '', '/meet-the-team'],
-    ['/', '#/dev/support', '/support'],
+    ['/dev/overview', '', '/meet-the-team/'],
+    ['/overview/', '', '/meet-the-team/'],
+    ['/', '#/dev/support', '/support/'],
     ['/', '#/', '/'],
   ])('sends %s%s to %s', (pathname, hash, expected) => {
     expect(legacyRedirectPath({ pathname, hash })).toBe(expected);
