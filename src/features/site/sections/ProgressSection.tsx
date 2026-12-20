@@ -51,8 +51,8 @@ export function ProgressSection() {
         </p>
       </Disclosure>
       <NextPageCard
-        description="The impact section outlines proposed measures and the verification needed to support future claims."
-        pageId="impact"
+        description="Read the proposal to recover crop waste that Thai farmers now burn, and turn it into charcoal instead."
+        pageId="clean-air"
       />
     </>
   );

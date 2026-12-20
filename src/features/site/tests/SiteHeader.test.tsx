@@ -34,6 +34,7 @@ describe('SiteHeader', () => {
       'Meet the team',
       'Our approach',
       'Progress',
+      'Clean air initiative',
       'Impact',
       'Support',
       'Due diligence',

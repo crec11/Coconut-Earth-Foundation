@@ -632,7 +632,8 @@
   margin-top: 0.85rem;
 }
 
-.content-block .callout-note {
+.content-block .callout-note,
+.tab-intro-copy .callout-note {
   margin-top: 1.1rem;
   padding: 1rem 1.2rem;
   border-left: 4px solid var(--forest);

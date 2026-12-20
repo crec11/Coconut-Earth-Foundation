@@ -4,6 +4,7 @@ export type SectionId =
   | 'meet-the-team'
   | 'approach'
   | 'progress'
+  | 'clean-air'
   | 'impact'
   | 'support'
   | 'due-diligence'
@@ -44,6 +45,12 @@ export const sections: readonly SectionInfo[] = [
     label: 'Progress',
     summary:
       'The Thailand eco-factory under construction and the newly purchased California headquarters.',
+  },
+  {
+    id: 'clean-air',
+    label: 'Clean air initiative',
+    summary:
+      'A proposal to collect crop waste that Thai farmers now burn and turn it into charcoal in controlled plants, cutting PM2.5 pollution.',
   },
   {
     id: 'impact',

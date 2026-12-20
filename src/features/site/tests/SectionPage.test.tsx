@@ -25,6 +25,7 @@ const pages = [
     'The proposed model has three stages, with expansion based on results.',
   ],
   ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
+  ['/clean-air', 'Clean air initiative', 'Recovering crop waste instead of burning it.'],
   ['/impact', 'Impact', 'Results should be measurable and verifiable.'],
   ['/support', 'Support', 'Funding priorities are tied to evidence.'],
   [

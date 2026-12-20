@@ -34,6 +34,7 @@ describe('appRoutes', () => {
     ['/meet-the-team', 'Meet the team'],
     ['/approach', 'Our approach'],
     ['/progress', 'Progress'],
+    ['/clean-air', 'Clean air initiative'],
     ['/impact', 'Impact'],
     ['/support', 'Support'],
     ['/due-diligence', 'Due diligence'],

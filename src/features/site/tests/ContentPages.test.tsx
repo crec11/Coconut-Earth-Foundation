@@ -255,6 +255,59 @@ describe('Progress page', () => {
   });
 });
 
+describe('Clean air initiative page', () => {
+  it('presents the program as a preliminary proposal', () => {
+    renderRoute('/clean-air');
+
+    expect(screen.getByText(/It has not been agreed with the Thai government/)).toBeDefined();
+  });
+
+  it('compares crop-residue charcoal with the coconut-shell reference sample', () => {
+    renderRoute('/clean-air');
+
+    const table = screen.getByRole('table', { name: /Reported heating values/ });
+    expect(within(table).getByRole('rowheader', { name: 'Sugarcane bagasse' })).toBeDefined();
+    expect(within(table).getByText('27.9 MJ/kg (6,668 kcal/kg)')).toBeDefined();
+    expect(screen.getByText(/not a side-by-side test/)).toBeDefined();
+  });
+
+  it('describes the process, emissions controls and four phases', () => {
+    renderRoute('/clean-air');
+
+    expect(screen.getByText('From field to charcoal').closest('details')?.open).toBe(true);
+    expect(
+      screen.getByRole('table', { name: 'Proposed pilot carbonization conditions' }),
+    ).toBeDefined();
+    expect(screen.getByText(/Fabric \(baghouse\) filters/)).toBeDefined();
+    const phases = screen
+      .getByRole('heading', { name: 'How the program would grow' })
+      .closest('section') as HTMLElement;
+    expect(within(phases).getAllByRole('article')).toHaveLength(4);
+  });
+
+  it('lists potential government partners and what still needs proving', () => {
+    renderRoute('/clean-air');
+
+    const partners = screen.getByRole('table', { name: 'Potential government partners' });
+    expect(within(partners).getByText('Pollution Control Department')).toBeDefined();
+    const unproven = screen
+      .getByRole('heading', { name: 'What still needs proving' })
+      .closest('section') as HTMLElement;
+    expect(within(unproven).getAllByRole('listitem')).toHaveLength(4);
+  });
+
+  it('is linked from the progress page and links on to impact', () => {
+    renderRoute('/progress');
+    let callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/clean-air');
+    cleanup();
+
+    renderRoute('/clean-air');
+    callout = screen.getByRole('complementary', { name: 'Continue exploring' });
+    expect(within(callout).getByRole('link').getAttribute('href')).toBe('/impact');
+  });
+});
+
 describe('Due diligence page', () => {
   it('shows health and donation caveats with source links', () => {
     renderRoute('/due-diligence');
@@ -298,7 +351,7 @@ describe('Downloads page', () => {
 });
 
 describe('Expandable sections', () => {
-  it.each(['/approach', '/progress', '/impact', '/support', '/due-diligence'])(
+  it.each(['/approach', '/progress', '/clean-air', '/impact', '/support', '/due-diligence'])(
     'are open by default on %s',
     (path) => {
       renderRoute(path);
