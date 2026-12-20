@@ -131,8 +131,8 @@ describe('Videos page', () => {
       'Before the Fire',
       'Before the Fire: Ulingan, Manila',
       'Kiln',
-      'Burning log, clip 1',
-      'Burning log, clip 2',
+      'Coconut-shell charcoal log, clip 1',
+      'Coconut-shell charcoal log, clip 2',
       'Burning square briquette',
     ]) {
       expect(screen.getByRole('heading', { level: 4, name: title })).toBeDefined();
@@ -147,7 +147,11 @@ describe('Videos page', () => {
     const clips = screen.getByRole('region', { name: 'The kiln and the fuel' });
     expect(films.querySelectorAll('video')).toHaveLength(2);
     expect(clips.querySelectorAll('video')).toHaveLength(4);
-    expect(within(clips).getByText(/for illustration only/)).toBeDefined();
+    expect(
+      within(clips).getByText(
+        "These clips show the Foundation's own coconut-shell charcoal burning, not ordinary wood charcoal.",
+      ),
+    ).toBeDefined();
   });
 
   it('links on to the clean air program page', () => {

@@ -24,7 +24,7 @@ const pages = [
   ],
   ['/evidence', 'The evidence', 'What the research shows so far.'],
   ['/progress', 'Progress', 'Building in Thailand, preparing in California.'],
-  ['/videos', 'Videos', 'Where charcoal comes from, and how it burns.'],
+  ['/videos', 'Videos', 'Where charcoal comes from, and how ours burns.'],
   ['/clean-air', 'Clean air program', 'Recovering crop waste instead of burning it.'],
   ['/clean-air-research', 'Clean air science', 'How crop waste becomes charcoal.'],
   ['/impact', 'Impact', 'Results should be measurable and verifiable.'],

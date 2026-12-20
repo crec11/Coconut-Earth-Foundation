@@ -33,13 +33,13 @@ const clips: readonly Video[] = [
   {
     id: 'burning-log-1',
     fileName: 'burning_log_1.mp4',
-    title: 'Burning log, clip 1',
+    title: 'Coconut-shell charcoal log, clip 1',
     duration: '37 seconds',
   },
   {
     id: 'burning-log-2',
     fileName: 'burning_log_2.mp4',
-    title: 'Burning log, clip 2',
+    title: 'Coconut-shell charcoal log, clip 2',
     duration: '18 seconds',
   },
   {
@@ -53,9 +53,9 @@ const clips: readonly Video[] = [
 export function VideosSection() {
   return (
     <>
-      <PanelIntro eyebrow="Videos" title="Where charcoal comes from, and how it burns.">
-        Two short films on the forests and people behind charcoal, followed by clips of a kiln and
-        charcoal burning.
+      <PanelIntro eyebrow="Videos" title="Where charcoal comes from, and how ours burns.">
+        Two short films on the forests and people behind charcoal, followed by clips of the
+        Foundation&apos;s own coconut-shell charcoal burning.
       </PanelIntro>
 
       <ContentBlock id="films-title" title="The story behind charcoal">
@@ -65,8 +65,8 @@ export function VideosSection() {
 
       <ContentBlock id="clips-title" title="The kiln and the fuel">
         <p>
-          Short clips from the project, for illustration only. Planned independent testing is
-          described on the evidence page.
+          These clips show the Foundation&apos;s own coconut-shell charcoal burning, not ordinary
+          wood charcoal.
         </p>
         <VideoGrid videos={clips} />
       </ContentBlock>
