@@ -293,7 +293,7 @@ describe('Meet the team page', () => {
       /chris-crellin-coconut-earth-foundation/,
     );
     expect(chris.querySelector('figcaption')).toBeNull();
-    expect(within(chris).getByText('Technology & Data Advisor')).toBeDefined();
+    expect(within(chris).getByText('Technology Advisor')).toBeDefined();
     expect(
       within(chris).getByText(/^Chris Crellin is a Principal Enterprise Architect/),
     ).toBeDefined();

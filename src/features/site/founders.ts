@@ -118,7 +118,7 @@ export const contributors: readonly TeamMember[] = [
   {
     id: 'chris-crellin',
     name: 'Chris Crellin',
-    role: 'Technology & Data Advisor',
+    role: 'Technology Advisor',
     bio: [
       'Chris Crellin is a Principal Enterprise Architect and technology advisor based in San Diego, California, with over a decade of experience in software engineering, data architecture and enterprise technology, primarily within the financial services industry.',
       'Originally from the United Kingdom, Chris holds a postgraduate degree in Economics and Econometrics from the University of Manchester. His career has spanned Manchester, London and the United States.',
