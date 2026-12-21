@@ -128,6 +128,6 @@ export const contributors: readonly TeamMember[] = [
     photoAlt:
       'Chris Crellin, technology and data advisor to Coconut Earth Foundation, smiling outdoors with palm trees and the ocean behind him',
     photoWidth: 480,
-    photoHeight: 640,
+    photoHeight: 526,
   },
 ];
