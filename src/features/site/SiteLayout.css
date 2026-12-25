@@ -280,34 +280,32 @@
 }
 
 .site-footer-main {
-  display: grid;
-  gap: var(--space-5);
-  padding-bottom: var(--space-6);
-}
-
-.site-footer strong {
-  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-bottom: var(--space-5);
 }
 
 .footer-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+}
+
+.social-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin-left: var(--space-2);
 }
 
 .site-credit {
-  max-width: none;
   padding-top: var(--space-5);
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--font-size-caption);
-}
-
-@media (min-width: 800px) {
-  .site-footer-main {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: var(--space-7);
-  }
 }
 
 /* Keep in step with wideScreenQuery in SiteHeader.tsx. */

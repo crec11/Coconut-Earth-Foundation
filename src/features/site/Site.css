@@ -467,11 +467,6 @@
     gap: var(--space-8);
   }
 
-  .content-block {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    column-gap: var(--space-7);
-  }
-
   .page-intro h2 {
     letter-spacing: -0.03em;
     line-height: 1.1;
@@ -479,18 +474,10 @@
 
   /* Bold reads as heavy at this width, so the lead is lighter than on small screens. */
   .page-intro .lead {
-    max-width: none;
     color: var(--text-muted);
     font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.55;
-    /* Avoids leaving one word alone on the last line. */
-    text-wrap: pretty;
-  }
-
-  .section-page-content > .detail-disclosure,
-  .page-stack > .detail-disclosure {
-    margin-left: calc((100% - var(--space-7)) / 3 + var(--space-7));
   }
 
   .next-page {

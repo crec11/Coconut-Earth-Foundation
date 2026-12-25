@@ -73,8 +73,9 @@ ol {
   list-style: none;
 }
 
+/* Text fills its container; pretty avoids leaving one word alone on the last line. */
 p {
-  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 img {

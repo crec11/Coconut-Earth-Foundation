@@ -94,6 +94,7 @@ describe('SectionPage', () => {
     );
     expect(instagram.getAttribute('target')).toBe('_blank');
     expect(instagram.getAttribute('rel')).toBe('me noreferrer');
+    expect(instagram.lastElementChild?.matches('svg[aria-hidden="true"]')).toBe(true);
   });
 
   it('ends the footer with the copyright and website credit', () => {

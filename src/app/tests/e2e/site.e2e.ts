@@ -69,6 +69,53 @@ for (const path of paths) {
   });
 }
 
+test('section titles sit above content that fills the page width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of paths) {
+    await page.goto(path);
+    const problems = await page
+      .locator('.content-block, .section-heading, .member-copy, .detail-disclosure')
+      .evaluateAll((blocks) =>
+        blocks.flatMap((block) => {
+          const frame = block.getBoundingClientRect();
+          const parent = block.parentElement;
+          const parentEnd =
+            parent &&
+            parent.getBoundingClientRect().right -
+              parseFloat(getComputedStyle(parent).paddingRight);
+          const title = block.querySelector('h2, h3, h4, summary')?.getBoundingClientRect();
+          const texts = [
+            ...block.querySelectorAll(
+              ':scope > p:not(.eyebrow), .content-block-body > :is(p, ul, .table-scroll)',
+            ),
+          ].map((text) => text.getBoundingClientRect());
+          const fits =
+            parentEnd !== null &&
+            title !== undefined &&
+            Math.abs(frame.right - parentEnd) <= 1 &&
+            texts.every(
+              (text) => text.top >= title.bottom && Math.abs(text.width - frame.width) <= 1,
+            );
+          return fits ? [] : [block.textContent.slice(0, 60)];
+        }),
+      );
+    expect(problems, path).toEqual([]);
+  }
+});
+
+test('the footer lines up its logo and links on one row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const centres = await page.locator('.site-footer .brand, .footer-links a').evaluateAll((items) =>
+    items.map((item) => {
+      const { top, height } = item.getBoundingClientRect();
+      return top + height / 2;
+    }),
+  );
+  expect(centres).toHaveLength(3);
+  expect(Math.max(...centres) - Math.min(...centres)).toBeLessThanOrEqual(1);
+});
+
 test('addresses without the slash redirect once, keeping the query', async ({ request }) => {
   for (const path of paths.filter((item) => item !== '/')) {
     const response = await request.get(`${path.slice(0, -1)}?a=1`, { maxRedirects: 0 });

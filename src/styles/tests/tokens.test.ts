@@ -27,7 +27,9 @@ describe('design tokens', () => {
     expect([...new Set(used)].filter((name) => !defined.has(name))).toEqual([]);
   });
 
-  it('keep long text to a comfortable reading measure', () => {
-    expect(tokens).toMatch(/--measure:\s*62ch;/);
+  it('let paragraphs fill their container', () => {
+    const base = others.find(({ file }) => file.endsWith('base.css'))?.text ?? '';
+    expect(base).toMatch(/\np \{/);
+    expect(base).not.toMatch(/\np \{[^}]*max-width/);
   });
 });

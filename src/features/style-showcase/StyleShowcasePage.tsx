@@ -47,7 +47,7 @@ export function StyleShowcasePage() {
         </PageIntro>
         <div>
           <SectionHeading eyebrow="Eyebrow" id="showcase-heading" title="Section heading">
-            Description beside the headline.
+            Description below the headline.
           </SectionHeading>
           <StatGrid label="Sample statistics" stats={stats} />
         </div>

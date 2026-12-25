@@ -7,7 +7,7 @@ interface ContentBlockProps {
   title: string;
 }
 
-/** A titled section of page content: heading beside the text, stacked on small screens. */
+/** A titled section of page content: heading stacked above the full-width content. */
 export function ContentBlock({ children, id, title }: ContentBlockProps) {
   return (
     <section aria-labelledby={id} className="content-block">

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 interface SectionHeadingProps {
-  /** Description shown beside the headline, or below it on small screens. */
+  /** Description shown below the headline. */
   children?: ReactNode;
   eyebrow?: string;
   /** Id of the heading, so the section can be named by it. */
