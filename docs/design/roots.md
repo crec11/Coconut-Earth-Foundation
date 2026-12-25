@@ -36,6 +36,8 @@ development.
 - `--chart-green`, `--chart-blue`, `--chart-amber`: the brand greens and gold alone are too close
   together for colour-blind readers, so charts add a blue. Every value is also printed as text.
 - `--color-moss`: small labels (eyebrows) on light surfaces; they stay gold on dark ones.
+- Content page intros stack the lead under the headline. From 800px the lead is regular weight and
+  muted, where the style guide asks for semi-bold; small screens keep semi-bold.
 - The full navigation starts at 1050px (it was 1024px).
 
 ## Home page artwork

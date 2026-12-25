@@ -9,7 +9,7 @@ interface PageIntroProps {
   title: string;
 }
 
-/** Opens a page below its H1: a headline, then the lead in line with the content column. */
+/** Opens a page below its H1: a headline with the lead stacked beneath it. */
 export function PageIntro({ children, eyebrow, lead, title }: PageIntroProps) {
   return (
     <div className="page-intro">
