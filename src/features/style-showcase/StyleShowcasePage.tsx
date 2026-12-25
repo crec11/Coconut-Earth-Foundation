@@ -8,8 +8,14 @@ import { Disclosure } from '../site/components/Disclosure';
 import { PageIntro } from '../site/components/PageIntro';
 
 const stats = [
-  { id: 'a', value: '00 units', description: 'Sample description.', source: 'Sample source' },
-  { id: 'b', value: '00%', description: 'Sample description without a source.' },
+  {
+    id: 'a',
+    value: '00',
+    unit: ' units',
+    description: 'Sample description.',
+    source: 'Sample source',
+  },
+  { id: 'b', value: '00', unit: '%', description: 'Sample description without a source.' },
 ];
 
 function Buttons() {

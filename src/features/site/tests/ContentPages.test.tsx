@@ -19,8 +19,9 @@ describe('Why it matters page', () => {
       screen.getByRole('list', { name: 'The scale of the problem' }),
     ).getAllByRole('listitem');
     expect(facts).toHaveLength(4);
-    expect(screen.getByText('54M tonnes')).toBeDefined();
-    expect(screen.getByText('2.9M')).toBeDefined();
+    expect([...document.querySelectorAll('.stat-value')].map((value) => value.textContent)).toEqual(
+      ['54M tonnes', '~60%', '~50%', '2.9M'],
+    );
   });
 
   it('explains why production damages forests and where charcoal ends up', () => {

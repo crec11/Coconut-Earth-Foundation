@@ -42,8 +42,8 @@ h1 {
 
 h2 {
   font-size: var(--font-size-h2);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
 }
 
 h3 {

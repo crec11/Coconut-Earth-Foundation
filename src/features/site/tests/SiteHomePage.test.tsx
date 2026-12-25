@@ -71,7 +71,7 @@ describe('SiteHomePage', () => {
 
     expect(stats).toHaveLength(4);
     stats.forEach((stat) => expect(within(stat).getByText(/^Source:/)).toBeDefined());
-    expect(within(statsSection).getByText('54M tonnes')).toBeDefined();
+    expect(stats[0].querySelector('.stat-value')?.textContent).toBe('54M tonnes');
   });
 
   it('compares current charcoal practice with the proposed model', () => {

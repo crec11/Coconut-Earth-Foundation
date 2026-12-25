@@ -16,7 +16,7 @@
 
 /* Text */
 .eyebrow {
-  color: var(--accent);
+  color: var(--eyebrow);
   font-size: var(--font-size-eyebrow);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -48,8 +48,8 @@
   font-weight: 700;
   line-height: 1.35;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
 }
 
 .text-link:hover {
@@ -68,6 +68,7 @@
 }
 
 .section-heading-intro {
+  font-size: 1.125rem;
   color: var(--text-muted);
 }
 
@@ -171,20 +172,41 @@
   line-height: 1.4;
 }
 
-/* Statistics */
+/* Statistics: one ruled frame with a line between figures */
+.stat-grid {
+  --stat-inset: clamp(var(--space-5), 2.4vw, var(--space-6));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--border);
+}
+
 .stat {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-control-border);
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4) var(--space-6) 0;
+}
+
+.stat + .stat {
+  border-top: 1px solid var(--border);
 }
 
 .stat-value {
   font-family: var(--font-display);
   font-size: var(--font-size-stat);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.stat-unit {
+  color: var(--accent);
+  font-size: 0.45em;
+  letter-spacing: -0.02em;
+}
+
+.stat-description {
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 /* Notices */
@@ -304,6 +326,19 @@ ol.plain-list {
 }
 
 @media (min-width: 480px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(2) {
+    border-top: 0;
+  }
+
+  .stat:nth-child(even) {
+    padding-left: var(--stat-inset);
+    border-left: 1px solid var(--border);
+  }
+
   .card-grid[data-columns='2'],
   .card-grid[data-columns='4'] {
     --columns: 2;
@@ -323,6 +358,19 @@ ol.plain-list {
 }
 
 @media (min-width: 1050px) {
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(n) {
+    border-top: 0;
+  }
+
+  .stat + .stat {
+    padding-left: var(--stat-inset);
+    border-left: 1px solid var(--border);
+  }
+
   .card-grid[data-columns='4'] {
     --columns: 4;
   }

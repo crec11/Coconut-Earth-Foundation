@@ -10,26 +10,30 @@ import type { Source } from '../components/SourceList';
 const scaleFacts: readonly Stat[] = [
   {
     id: 'production',
-    value: '54M tonnes',
+    value: '54',
+    unit: 'M tonnes',
     description: 'of wood charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
     source: 'FAO',
   },
   {
     id: 'africa',
-    value: '~60%',
+    value: '~60',
+    unit: '%',
     description: 'of the world’s charcoal is produced in Africa, where urban demand keeps rising.',
     source: 'FAO',
   },
   {
     id: 'wood-burned',
-    value: '~50%',
+    value: '~50',
+    unit: '%',
     description:
       'of all wood used worldwide is burned for cooking and heating; 17% of that is first turned into charcoal.',
     source: 'WWF Germany, 2018',
   },
   {
     id: 'deaths',
-    value: '2.9M',
+    value: '2.9',
+    unit: 'M',
     description:
       'deaths in 2021 linked to household air pollution from cooking with polluting fuels.',
     source: 'World Health Organization',

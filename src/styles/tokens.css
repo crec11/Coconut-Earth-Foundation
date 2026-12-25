@@ -14,6 +14,7 @@
   --color-paper-alt: #f1f2e9;
   --color-sage: #e5eddf;
   --color-ink: #18392c;
+  --color-moss: #4f6b4f;
   --color-muted: #55665b;
   --color-line: #d8dfd1;
   --color-control-border: #7c8d80;
@@ -40,12 +41,12 @@
   --font-body: Arial, Helvetica, sans-serif;
   --font-size-home-display: clamp(3.0625rem, 5.7vw, 6rem);
   --font-size-h1: clamp(2.75rem, 5vw, 4.5rem);
-  --font-size-h2: clamp(2.125rem, 4.4vw, 4rem);
+  --font-size-h2: clamp(2.125rem, 5.2vw, 4.6875rem);
   /* Second-level headings below an interior page's H1. */
   --font-size-h2-interior: clamp(2.125rem, 3.3vw, 2.75rem);
   --font-size-h3: clamp(1.4375rem, 2.5vw, 1.75rem);
   --font-size-h4: 1.25rem;
-  --font-size-stat: clamp(2.125rem, 3.2vw, 2.875rem);
+  --font-size-stat: clamp(3.5rem, 5.6vw, 5.25rem);
   --font-size-lead: clamp(1.125rem, 1.6vw, 1.375rem);
   --font-size-body: 1.0625rem;
   --font-size-ui: 0.9375rem;
@@ -85,6 +86,7 @@
   --text: var(--color-ink);
   --text-muted: var(--color-muted);
   --accent: var(--color-gold-ink);
+  --eyebrow: var(--color-moss);
   --border: var(--color-line);
   --control-border: var(--color-forest);
   --primary-bg: var(--color-forest);
@@ -100,6 +102,7 @@
   --text: var(--color-on-dark);
   --text-muted: var(--color-on-dark-muted);
   --accent: var(--color-gold);
+  --eyebrow: var(--color-gold);
   --border: rgb(154 171 153 / 45%);
   --control-border: var(--color-on-dark-border);
   --primary-bg: var(--color-gold);

@@ -8,27 +8,31 @@ import { sectionPath } from '../sectionList';
 const missionStats: readonly Stat[] = [
   {
     id: 'global-production',
-    value: '54M tonnes',
+    value: '54',
+    unit: 'M tonnes',
     description: 'of charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
     source: 'FAO',
   },
   {
     id: 'germany-imports',
-    value: '70%+',
+    value: '70',
+    unit: '%+',
     description:
       'of the charcoal sold in Germany is imported, mainly from Poland, Ukraine, Nigeria and Paraguay.',
     source: 'WWF Germany, 2018',
   },
   {
     id: 'chaco-clearance',
-    value: '30 a day',
+    value: '30',
+    unit: ' a day',
     description:
       "football pitches' worth of Paraguay's Chaco forest estimated to be cleared daily to supply Europe with charcoal.",
     source: 'Earthsight, Choice Cuts, 2017 estimate',
   },
   {
     id: 'coconut-supply',
-    value: '~60M tonnes',
+    value: '~60',
+    unit: 'M tonnes',
     description:
       'of coconuts grown worldwide each year, leaving hard shells that are often discarded.',
     source: 'Statista, 2019',
