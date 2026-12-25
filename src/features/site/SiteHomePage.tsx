@@ -10,8 +10,10 @@ import { SupportCallout } from './components/SupportCallout';
 export function SiteHomePage() {
   return (
     <>
-      <SiteHero />
-      <MissionStrip />
+      <div className="first-screen">
+        <SiteHero />
+        <MissionStrip />
+      </div>
       <MissionStats />
       <RootsConnection />
       <ModelComparison />

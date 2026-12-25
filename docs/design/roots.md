@@ -38,6 +38,8 @@ development.
 - `--color-moss`: small labels (eyebrows) on light surfaces; they stay gold on dark ones.
 - Content page intros stack the lead under the headline. From 800px the lead is regular weight and
   muted, where the style guide asks for semi-bold; small screens keep semi-bold.
+- The home hero runs edge to edge instead of inset with rounded corners. From 800px it shares the
+  first screen with the three goals, set large (`--font-size-goal`) on a sage band.
 - The full navigation starts at 1050px (it was 1024px).
 
 ## Home page artwork

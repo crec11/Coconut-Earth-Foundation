@@ -2,13 +2,7 @@
 
 /* Home: hero */
 .hero {
-  padding-top: clamp(var(--space-4), 2vw, var(--space-5));
-}
-
-.hero-panel {
   display: grid;
-  overflow: hidden;
-  border-radius: var(--radius-hero);
   background-image: radial-gradient(
     circle at 20% 15%,
     var(--color-forest-glow),
@@ -22,7 +16,7 @@
   align-items: flex-start;
   justify-content: center;
   gap: var(--space-5);
-  padding: clamp(var(--space-6), 4.4vw, var(--space-8)) clamp(var(--space-5), 4.4vw, var(--space-8));
+  padding: clamp(var(--space-7), 4.4vw, var(--space-8)) var(--page-gutter);
 }
 
 .hero h1 {
@@ -75,12 +69,21 @@
 
 /* Home: goals */
 .mission-strip {
-  display: grid;
-  gap: var(--space-2);
-  padding-top: var(--space-6);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--color-sage);
   font-family: var(--font-display);
-  font-size: var(--font-size-h4);
-  line-height: 1.3;
+  font-size: var(--font-size-goal);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.mission-strip li {
+  padding-block: var(--space-4);
+}
+
+.mission-strip li + li {
+  border-top: 1px solid var(--color-control-border);
 }
 
 /* Home: roots band */
@@ -377,11 +380,6 @@
 }
 
 @media (min-width: 600px) {
-  .mission-strip {
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-  }
-
   .mission-index,
   .founder-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -394,13 +392,49 @@
 }
 
 @media (min-width: 800px) {
-  .hero-panel {
-    min-height: clamp(36rem, 52vw, 47rem);
+  /* The hero and goals fill the first screen together, except where a narrow, tall one would stretch it. */
+  .first-screen {
+    display: grid;
+    min-height: min(100svh - var(--header-height) - 1px, 90vw);
+    grid-template-rows: 1fr auto;
+  }
+
+  .hero {
     grid-template-columns: 52fr 48fr;
+  }
+
+  .hero-copy {
+    /* Lines the text up with the page frame on very wide screens. */
+    padding-left: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2 + var(--page-gutter)));
+  }
+
+  .mission-strip {
+    padding-block: clamp(var(--space-5), 2.6vw, var(--space-6));
+  }
+
+  .mission-strip ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .mission-strip li {
+    padding-block: var(--space-3);
+  }
+
+  .mission-strip li + li {
+    padding-left: clamp(var(--space-5), 3vw, var(--space-7));
+    border-top: 0;
+    border-left: 1px solid var(--color-control-border);
   }
 
   .hero-image {
     aspect-ratio: auto;
+  }
+
+  /* Sits higher than on small screens: a wide, shallow crop must keep the head and the roots. */
+  .hero-image img {
+    object-position: center 36%;
   }
 
   .roots {
@@ -472,5 +506,21 @@
 @media (min-width: 1050px) {
   .mission-index {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Laptops: tighten the hero so the goals still fit on the first screen. */
+@media (min-width: 1050px) and (max-height: 860px) {
+  .hero-copy {
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .hero h1 {
+    font-size: min(var(--font-size-home-display), 4.5rem);
+  }
+
+  .mission-strip {
+    padding-block: var(--space-3);
   }
 }

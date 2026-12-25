@@ -2,10 +2,12 @@ const goals = ['Protect forests', 'Recover coconut waste', 'Build a cleaner futu
 
 export function MissionStrip() {
   return (
-    <ul aria-label="Our goals" className="mission-strip container">
-      {goals.map((goal) => (
-        <li key={goal}>{goal}</li>
-      ))}
-    </ul>
+    <div className="mission-strip">
+      <ul aria-label="Our goals" className="container">
+        {goals.map((goal) => (
+          <li key={goal}>{goal}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
