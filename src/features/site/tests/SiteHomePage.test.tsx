@@ -35,7 +35,7 @@ describe('SiteHomePage', () => {
     const hero = screen.getByRole('img', { name: /meditating between two coconut palms/ });
     expect(hero.getAttribute('src')).toMatch(/coconut-earth-roots-original.*\.jpeg/);
     const roots = screen.getByRole('region', { name: 'Everything is connected.' });
-    expect(roots.querySelector('img')?.getAttribute('src')).toMatch(/coconut-earth-roots-detail/);
+    expect(roots.querySelector('img')?.getAttribute('src')).toMatch(/coconut-earth-root-network/);
     expect(roots.querySelector('img')?.getAttribute('alt')).toBe('');
 
     const original = readFileSync('src/assets/coconut-earth-roots-original.jpeg');
@@ -71,7 +71,12 @@ describe('SiteHomePage', () => {
 
     expect(stats).toHaveLength(4);
     stats.forEach((stat) => expect(within(stat).getByText(/^Source:/)).toBeDefined());
-    expect(stats[0].querySelector('.stat-value')?.textContent).toBe('54M tonnes');
+    expect(stats.map((stat) => stat.querySelector('.stat-value')?.textContent)).toEqual([
+      '54M',
+      '70%+',
+      '30 a day',
+      'About 60M',
+    ]);
   });
 
   it('compares current charcoal practice with the proposed model', () => {

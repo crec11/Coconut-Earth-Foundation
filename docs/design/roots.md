@@ -25,7 +25,8 @@ development.
   and buttons, links and focus rings inside it adapt.
 - Gold is never body text on paper; use `--color-gold-ink` there. Text on gold is deep forest.
 - One primary button per group. Links say what they do and carry no decorative arrows.
-- Numbers mark real sequences only. Figures keep their unit, year and source.
+- Numbers mark real sequences only. Figures keep their unit, year and source, and
+  estimates say "About" or "Nearly" rather than "~".
 - The artwork belongs to the home page. Never use it as evidence or on other pages.
 - Content must be visible without JavaScript and with reduced motion.
 
@@ -50,7 +51,9 @@ development.
 checks it). Every other version was made from it with ImageMagick, with no retouching:
 
 - `coconut-earth-roots-{480,768,1086}.{avif,webp}`: resized.
-- `coconut-earth-roots-detail-{640,1086}.{avif,webp}`: the bottom 648 rows
-  (`-crop 1086x648+0+800`), resized.
+
+The "Everything is connected" band uses a second supplied picture,
+`src/assets/coconut-earth-root-network-original.png` (byte for byte), as
+`coconut-earth-root-network-{800,1280,1774}.{avif,webp}`: resized, not cropped.
 
 The darkening behind the caption and beside the roots is CSS.

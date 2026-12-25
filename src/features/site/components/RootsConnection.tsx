@@ -1,14 +1,16 @@
 import { Link } from 'react-router';
-import detail640Avif from '../../../assets/coconut-earth-roots-detail-640.avif';
-import detail1086Avif from '../../../assets/coconut-earth-roots-detail-1086.avif';
-import detail640 from '../../../assets/coconut-earth-roots-detail-640.webp';
-import detail1086 from '../../../assets/coconut-earth-roots-detail-1086.webp';
+import network800Avif from '../../../assets/coconut-earth-root-network-800.avif';
+import network1280Avif from '../../../assets/coconut-earth-root-network-1280.avif';
+import network1774Avif from '../../../assets/coconut-earth-root-network-1774.avif';
+import network800 from '../../../assets/coconut-earth-root-network-800.webp';
+import network1280 from '../../../assets/coconut-earth-root-network-1280.webp';
+import network1774 from '../../../assets/coconut-earth-root-network-1774.webp';
 import { useParallax } from '../../../hooks/useParallax';
 import { sectionPath } from '../sectionList';
 
 const imageSizes = '(max-width: 799px) 100vw, 55vw';
 
-/** Full-width band that joins waste, forests and air, beside the roots of the hero artwork. */
+/** Full-width band that joins waste, forests and air, beside a picture of a glowing root network. */
 export function RootsConnection() {
   // Keep in step with the spare height of .roots-image picture in Site.css.
   const imageRef = useParallax<HTMLElement>(16);
@@ -34,18 +36,18 @@ export function RootsConnection() {
         <picture ref={imageRef}>
           <source
             sizes={imageSizes}
-            srcSet={`${detail640Avif} 640w, ${detail1086Avif} 1086w`}
+            srcSet={`${network800Avif} 800w, ${network1280Avif} 1280w, ${network1774Avif} 1774w`}
             type="image/avif"
           />
-          {/* Decorative: the hero shows and describes the whole picture. */}
+          {/* Decorative: the text beside it carries the meaning. */}
           <img
             alt=""
-            height={648}
+            height={887}
             loading="lazy"
             sizes={imageSizes}
-            src={detail1086}
-            srcSet={`${detail640} 640w, ${detail1086} 1086w`}
-            width={1086}
+            src={network1774}
+            srcSet={`${network800} 800w, ${network1280} 1280w, ${network1774} 1774w`}
+            width={1774}
           />
         </picture>
       </div>

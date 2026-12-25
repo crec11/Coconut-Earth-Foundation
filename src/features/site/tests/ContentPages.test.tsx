@@ -20,7 +20,7 @@ describe('Why it matters page', () => {
     ).getAllByRole('listitem');
     expect(facts).toHaveLength(4);
     expect([...document.querySelectorAll('.stat-value')].map((value) => value.textContent)).toEqual(
-      ['54M tonnes', '~60%', '~50%', '2.9M'],
+      ['54M', 'Nearly 60%', 'About 50%', '2.9M'],
     );
   });
 

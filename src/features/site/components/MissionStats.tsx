@@ -9,8 +9,9 @@ const missionStats: readonly Stat[] = [
   {
     id: 'global-production',
     value: '54',
-    unit: 'M tonnes',
-    description: 'of charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
+    unit: 'M',
+    description:
+      'tonnes of charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
     source: 'FAO',
   },
   {
@@ -31,10 +32,11 @@ const missionStats: readonly Stat[] = [
   },
   {
     id: 'coconut-supply',
-    value: '~60',
-    unit: 'M tonnes',
+    qualifier: 'About',
+    value: '60',
+    unit: 'M',
     description:
-      'of coconuts grown worldwide each year, leaving hard shells that are often discarded.',
+      'tonnes of coconuts grown worldwide each year, leaving hard shells that are often discarded.',
     source: 'Statista, 2019',
   },
 ];
