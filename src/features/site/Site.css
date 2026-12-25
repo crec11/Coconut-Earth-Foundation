@@ -265,10 +265,6 @@
   gap: var(--space-5);
 }
 
-.page-intro-heading {
-  max-width: 48rem;
-}
-
 .page-intro-heading .eyebrow {
   margin-bottom: var(--space-3);
 }
@@ -481,16 +477,15 @@
     line-height: 1.1;
   }
 
-  .page-intro-body {
-    max-width: 48rem;
-  }
-
   /* Bold reads as heavy at this width, so the lead is lighter than on small screens. */
   .page-intro .lead {
+    max-width: none;
     color: var(--text-muted);
     font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.55;
+    /* Avoids leaving one word alone on the last line. */
+    text-wrap: pretty;
   }
 
   .section-page-content > .detail-disclosure,
