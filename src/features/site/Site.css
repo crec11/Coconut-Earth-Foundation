@@ -403,7 +403,7 @@
   font-size: 1.05rem;
 }
 
-.founder-copy > p:last-child {
+.founder-copy > h3 ~ p {
   margin: 0.55rem 0 0;
   color: var(--body);
   font-size: 0.9rem;

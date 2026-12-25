@@ -201,7 +201,7 @@ export function buildStructuredData(): StructuredData {
         name: founder.name,
         alternateName: founder.alternateNames,
         jobTitle: founder.role,
-        description: founder.bio,
+        description: founder.bio[0],
         image: new URL(founder.photo, siteUrl).href,
         url: founderId(founder.id),
         worksFor: { '@id': organizationId },

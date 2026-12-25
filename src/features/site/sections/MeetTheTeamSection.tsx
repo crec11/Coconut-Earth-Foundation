@@ -35,7 +35,9 @@ export function MeetTheTeamSection() {
             <div className="founder-copy">
               <p className="eyebrow">{founder.role}</p>
               <h3 id={`${founder.id}-name`}>{founder.displayName}</h3>
-              <p>{founder.bio}</p>
+              {founder.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </article>
         ))}
