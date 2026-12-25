@@ -166,7 +166,7 @@ export function ProductionModel() {
           );
         })}
         <button
-          className="text-button model-reset"
+          className="button button-secondary model-reset"
           disabled={Object.entries(defaultProductionInputs).every(
             ([key, value]) => inputs[key as keyof ProductionInputs] === value,
           )}

@@ -1,6 +1,7 @@
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
 import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 
 const progressItems = [
   {
@@ -25,20 +26,18 @@ const progressItems = [
 export function ProgressSection() {
   return (
     <>
-      <SectionIntro
+      <PageIntro
         eyebrow="Current activity and plans"
         lead="The eco-factory in Thailand is under construction, and the California headquarters site has been purchased."
         title="Building in Thailand, preparing in California."
       />
-      <div className="progress-grid">
+      <CardGrid columns={3}>
         {progressItems.map((item) => (
-          <article className="progress-card" key={item.title}>
-            <span className="status-pill">{item.status}</span>
-            <h3>{item.title}</h3>
+          <Card key={item.title} status={item.status} title={item.title}>
             <p>{item.description}</p>
-          </article>
+          </Card>
         ))}
-      </div>
+      </CardGrid>
       <ContentBlock id="headquarters-title" title="California headquarters">
         <p>The headquarters is a site of about seven acres in El Cajon, California.</p>
         <p>

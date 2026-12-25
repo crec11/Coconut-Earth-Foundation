@@ -37,11 +37,11 @@ export function SectionPage({ sectionId }: SectionPageProps) {
   const label = sections.find((section) => section.id === sectionId)?.label;
 
   return (
-    <article className="section-page" aria-labelledby="section-page-title">
+    <article className="section-page container" aria-labelledby="section-page-title">
       <header className="section-page-header">
         <h1 id="section-page-title">{label}</h1>
       </header>
-      <div className="section-page-panel">{content[sectionId]}</div>
+      <div className="section-page-content">{content[sectionId]}</div>
     </article>
   );
 }

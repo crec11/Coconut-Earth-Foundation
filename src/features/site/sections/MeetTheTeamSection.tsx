@@ -1,22 +1,21 @@
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 import { TeamGroup } from '../components/TeamGroup';
 import { boardMembers, contributors, founders } from '../founders';
 
 export function MeetTheTeamSection() {
   return (
     <>
-      <SectionIntro
-        eyebrow="Meet the team"
+      <PageIntro
         lead="Captain Britt Reynolds and Skipper Eric James Leitzke founded Coconut Earth Foundation to reduce pressure on forests by recovering discarded coconut shells, testing soil and tree-restoration approaches, and sharing evidence that communities and businesses can adapt."
         title="The founders behind Coconut Earth Foundation."
       >
-        <p className="callout-note">
+        <p className="notice">
           <strong>Initial objective.</strong> The Foundation intends to test a responsible,
           measurable model in Thailand and publish lessons that could inform local adaptation
           elsewhere.
         </p>
-      </SectionIntro>
+      </PageIntro>
       <div className="founder-grid">
         {founders.map((founder) => (
           <article
@@ -32,17 +31,19 @@ export function MeetTheTeamSection() {
               src={founder.photo}
               width={founder.photoWidth}
             />
-            <div className="founder-copy">
+            <div className="founder-copy flow">
               <p className="eyebrow">{founder.role}</p>
               <h3 id={`${founder.id}-name`}>{founder.displayName}</h3>
-              <p>{founder.bio}</p>
+              {founder.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </article>
         ))}
       </div>
       <TeamGroup members={boardMembers} title="Board members" titleId="board-members-title" />
       <TeamGroup members={contributors} title="Contributors" titleId="contributors-title" />
-      <p className="founder-note">
+      <p>
         The mission is currently self-funded. Subject to approved budgets, the majority of incoming
         support is intended to advance program work.
       </p>

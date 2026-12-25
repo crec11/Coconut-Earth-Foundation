@@ -11,7 +11,7 @@ interface VideoGridProps {
 /** Video players in a grid, each with its title, length, description, transcript and download. */
 export function VideoGrid({ videos }: VideoGridProps) {
   return (
-    <ul className="video-grid">
+    <ul className="card-grid" data-columns={2}>
       {videos.map((video) => {
         const videoUrl = `${videoBaseUrl}/${video.fileName}.mp4`;
 
@@ -36,21 +36,21 @@ export function VideoGrid({ videos }: VideoGridProps) {
                 />
               ) : null}
             </video>
-            <div className="video-copy">
+            <div className="video-copy flow">
               <h4>{video.title}</h4>
-              <p>{video.duration}</p>
-              <p className="video-description">{video.description}</p>
+              <p className="caption">{video.duration}</p>
+              <p>{video.description}</p>
               {video.captions ? (
-                <details className="detail-disclosure video-transcript">
+                <details className="detail-disclosure">
                   <summary>
                     Transcript<span className="visually-hidden"> of {video.title}</span>
                   </summary>
-                  <div className="disclosure-content">
+                  <div className="disclosure-content flow">
                     <p>{captionText(video.captions).join(' ')}</p>
                   </div>
                 </details>
               ) : null}
-              <a className="section-link" download href={videoUrl}>
+              <a className="text-link" download href={videoUrl}>
                 Download {video.title} (MP4)
               </a>
             </div>

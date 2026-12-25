@@ -1,3 +1,5 @@
+import { ContentBlock } from './ContentBlock';
+
 export interface Source {
   id: string;
   text: string;
@@ -10,9 +12,8 @@ interface SourceListProps {
 
 export function SourceList({ sources }: SourceListProps) {
   return (
-    <section className="page-sources" aria-labelledby="page-sources-title">
-      <h3 id="page-sources-title">Sources</h3>
-      <ul>
+    <ContentBlock id="page-sources-title" title="Sources">
+      <ul className="plain-list caption">
         {sources.map((source) => (
           <li key={source.id}>
             {source.href ? (
@@ -25,6 +26,6 @@ export function SourceList({ sources }: SourceListProps) {
           </li>
         ))}
       </ul>
-    </section>
+    </ContentBlock>
   );
 }

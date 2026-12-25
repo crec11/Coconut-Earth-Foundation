@@ -53,7 +53,9 @@ export function DesktopNavigation() {
             return (
               <li key={group.id}>
                 <NavLink
-                  className="desktop-nav-item"
+                  className={
+                    group.isAction ? 'desktop-nav-item desktop-nav-action' : 'desktop-nav-item'
+                  }
                   end
                   onClick={() => setOpenGroup(null)}
                   to={sectionPath(group.pages[0])}

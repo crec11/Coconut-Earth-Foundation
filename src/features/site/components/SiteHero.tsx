@@ -1,50 +1,62 @@
-import { Link } from 'react-router';
-import coconutCanopy from '../../../assets/coconut-canopy.jpg';
-import coconutCanopy640 from '../../../assets/coconut-canopy-640.webp';
-import coconutCanopy800 from '../../../assets/coconut-canopy-800.webp';
-import coconutCanopy1000 from '../../../assets/coconut-canopy-1000.webp';
+import roots480Avif from '../../../assets/coconut-earth-roots-480.avif';
+import roots768Avif from '../../../assets/coconut-earth-roots-768.avif';
+import roots1086Avif from '../../../assets/coconut-earth-roots-1086.avif';
+import roots480 from '../../../assets/coconut-earth-roots-480.webp';
+import roots768 from '../../../assets/coconut-earth-roots-768.webp';
+import roots1086 from '../../../assets/coconut-earth-roots-1086.webp';
+import rootsOriginal from '../../../assets/coconut-earth-roots-original.jpeg';
+import { ButtonLink } from '../../../components/ui/ButtonLink';
 import { sectionPath } from '../sectionList';
+
+const imageSizes = '(max-width: 799px) 100vw, 48vw';
 
 export function SiteHero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title" data-theme="dark">
       <div className="hero-copy">
-        <p className="hero-kicker">A practical, self-funded mission</p>
-        <h1 className="hero-title-long" id="hero-title">
-          Most charcoal starts as a tree.
-          <br />
-          <span>The future is coconut shells.</span>
+        <p className="eyebrow">A practical, self-funded mission</p>
+        <h1 id="hero-title">
+          Change begins at the <em>roots.</em>
         </h1>
-        <p className="hero-description">
-          Coconut shells are routinely thrown away while forests are cut down for fuel. We are
-          working to turn that waste into cleaner charcoal, starting in Thailand, and testing the
-          results in the open so others can copy what works.
+        <p className="lead">Most charcoal starts as a tree. The future is coconut&nbsp;shells.</p>
+        <p className="muted">
+          We&apos;re working to turn discarded coconut shells into an alternative to hardwood
+          charcoal, starting in Thailand. Protecting forests, exploring cleaner fuel and sharing
+          what we learn.
         </p>
-        <div className="hero-actions">
-          <Link className="primary-button" to={sectionPath('approach')}>
-            See the plan <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="secondary-button" to={sectionPath('support')}>
+        <div className="button-group">
+          <ButtonLink to={sectionPath('approach')}>Explore our approach</ButtonLink>
+          <ButtonLink to={sectionPath('support')} variant="secondary">
             Ways to support
-          </Link>
+          </ButtonLink>
         </div>
-        <p className="hero-founders">
+        <p className="caption">
           Founded by Captain Britt Reynolds, a San Diego-born boat captain, and Skipper Eric James
           Leitzke.
         </p>
       </div>
-      <div className="hero-image">
-        <img
-          src={coconutCanopy}
-          srcSet={`${coconutCanopy640} 640w, ${coconutCanopy800} 800w, ${coconutCanopy1000} 1000w`}
-          sizes="(max-width: 640px) calc(100vw - 1.5rem), 48vw"
-          width={1000}
-          height={750}
-          alt="A dense canopy of coconut palms in a tropical forest"
-          fetchPriority="high"
-        />
-        <span className="image-caption">A model beginning in Thailand</span>
-      </div>
+      <figure className="hero-image">
+        <picture>
+          <source
+            sizes={imageSizes}
+            srcSet={`${roots480Avif} 480w, ${roots768Avif} 768w, ${roots1086Avif} 1086w`}
+            type="image/avif"
+          />
+          <source
+            sizes={imageSizes}
+            srcSet={`${roots480} 480w, ${roots768} 768w, ${roots1086} 1086w`}
+            type="image/webp"
+          />
+          <img
+            alt="Illustration of a person in a straw hat meditating between two coconut palms, with coloured lights along the body and glowing golden roots joining the trees underground"
+            fetchPriority="high"
+            height={1448}
+            src={rootsOriginal}
+            width={1086}
+          />
+        </picture>
+        <figcaption>Everything is connected.</figcaption>
+      </figure>
     </section>
   );
 }

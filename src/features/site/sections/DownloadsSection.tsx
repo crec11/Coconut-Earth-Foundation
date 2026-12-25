@@ -1,4 +1,5 @@
-import { PanelIntro } from '../components/PanelIntro';
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
+import { PageIntro } from '../components/PageIntro';
 
 const downloads = [
   {
@@ -22,28 +23,28 @@ const downloads = [
 export function DownloadsSection() {
   return (
     <>
-      <PanelIntro eyebrow="Project documents" title="Review the available materials.">
-        These documents summarize the Foundation&apos;s mission and proposed work. Prospective
-        funders should also review the due diligence information on this site.
-      </PanelIntro>
-      <div className="download-grid">
+      <PageIntro
+        eyebrow="Project documents"
+        title="Review the available materials."
+        lead="These documents summarize the Foundation's mission and proposed work. Prospective funders should also review the due diligence information on this site."
+      />
+      <CardGrid columns={2}>
         {downloads.map((document) => (
-          <article className="download-card" key={document.fileName}>
-            <p className="download-format">PDF document, {document.size}</p>
-            <h3>{document.title}</h3>
-            <p className="download-description">{document.description}</p>
+          <Card key={document.fileName} title={document.title}>
+            <p className="caption">PDF document, {document.size}</p>
+            <p>{document.description}</p>
             <a
-              className="download-button"
+              className="button button-primary"
               download={document.fileName}
               href={document.href}
               rel="noreferrer"
               target="_blank"
             >
-              Download {document.title} PDF <span aria-hidden="true">↓</span>
+              Download {document.title} PDF
             </a>
-          </article>
+          </Card>
         ))}
-      </div>
+      </CardGrid>
     </>
   );
 }

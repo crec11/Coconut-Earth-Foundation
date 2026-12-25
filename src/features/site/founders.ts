@@ -15,7 +15,8 @@ export interface Founder {
   /** Other names people may search for. */
   alternateNames: readonly string[];
   role: string;
-  bio: string;
+  /** Biography, one string per paragraph. The first paragraph also describes the person to search engines. */
+  bio: readonly string[];
   photo: string;
   photoAlt: string;
   /** Intrinsic photo size in pixels, so the browser can reserve space before it loads. */
@@ -30,7 +31,11 @@ export const founders = [
     name: 'Britt Reynolds',
     alternateNames: ['Captain Britt Reynolds'],
     role: 'Co-founder',
-    bio: 'Captain Britt Reynolds contributes international relationships and hands-on product experience to the founding team.',
+    bio: [
+      'Britt Reynolds is co-founder of Coconut Earth Foundation. He grew up around boats in Mission Beach, San Diego, and at 25 set sail from the United States on a seven-year voyage that gave him a lasting appreciation for coastal communities, different cultures and the natural world.',
+      'Britt later settled in Thailand, where he ran a boat charter company. A love of outdoor cooking led him to handcraft a clay barbecue, which grew into a company manufacturing ceramic kamado-style grills. That work introduced him to charcoal made from discarded coconut shells, and he set up a small facility in Thailand to produce it without harvested wood.',
+      "Today he is back in Thailand helping advance the Foundation's plans for cleaner coconut-shell charcoal production. His goal is simple: stop cutting down trees for charcoal.",
+    ],
     photo: captainBrittPhoto,
     photoAlt:
       'Captain Britt Reynolds, co-founder of Coconut Earth Foundation, beside a coconut-shell charcoal product display',
@@ -43,7 +48,9 @@ export const founders = [
     name: 'Eric James Leitzke',
     alternateNames: ['Skipper Eric James Leitzke', 'Eric Leitzke'],
     role: 'Co-founder',
-    bio: 'Skipper Eric James Leitzke contributes investment and operations experience to Coconut Earth Foundation.',
+    bio: [
+      'Skipper Eric James Leitzke contributes investment and operations experience to Coconut Earth Foundation.',
+    ],
     photo: ericPhoto,
     photoAlt:
       'Skipper Eric James Leitzke, co-founder of Coconut Earth Foundation, surfing a breaking wave',

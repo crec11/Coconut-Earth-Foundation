@@ -1,8 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { App } from './app/App';
 import { legacyRedirectPath } from './app/legacyRedirect';
-import './styles/global.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/components.css';
+import { App } from './app/App';
 
 const rootElement = document.getElementById('root');
 

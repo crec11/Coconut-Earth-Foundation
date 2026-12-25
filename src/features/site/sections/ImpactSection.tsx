@@ -1,6 +1,7 @@
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
 import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 
 const impactMeasures = [
   'Shell recovery would be reported by weight and processing yield.',
@@ -12,20 +13,19 @@ const impactMeasures = [
 export function ImpactSection() {
   return (
     <>
-      <SectionIntro
+      <PageIntro
         eyebrow="How we will measure success"
         lead="The Foundation intends to report verified results rather than projected outcomes, with measures developed as the work advances."
         title="Results should be measurable and verifiable."
       />
-      <ul className="measure-grid">
-        {impactMeasures.map((measure, index) => (
-          <li className="measure-card" key={measure}>
-            <span className="measure-index">{String(index + 1).padStart(2, '0')}</span>
-            <span>{measure}</span>
-          </li>
+      <CardGrid as="ul" columns={4}>
+        {impactMeasures.map((measure) => (
+          <Card as="li" key={measure}>
+            <p>{measure}</p>
+          </Card>
         ))}
-      </ul>
-      <p className="impact-detail">
+      </CardGrid>
+      <p>
         Depending on the pilot design and available data, evaluation may also examine potential wood
         demand displaced, local employment, restored land, tree survival, and household exposure.
         These indicators would require defined baselines and appropriate verification.

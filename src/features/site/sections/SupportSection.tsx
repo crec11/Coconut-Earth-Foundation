@@ -1,6 +1,7 @@
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
 import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 
 const supportAreas = [
   {
@@ -28,19 +29,18 @@ const supportAreas = [
 export function SupportSection() {
   return (
     <>
-      <SectionIntro
+      <PageIntro
         eyebrow="Potential funding priorities"
         lead="Funding could support pilot work, independent testing, and transparent reporting; expansion would depend on the results."
         title="Funding priorities are tied to evidence."
       />
-      <div className="step-grid step-grid-four">
+      <CardGrid columns={4}>
         {supportAreas.map((area) => (
-          <article className="step-card" key={area.title}>
-            <h3>{area.title}</h3>
+          <Card key={area.title} title={area.title}>
             <p>{area.description}</p>
-          </article>
+          </Card>
         ))}
-      </div>
+      </CardGrid>
       <ContentBlock id="initial-funding-title" title="Proposed initial funding stage">
         <p>
           Initial funding could support local consultation, a shell-supply and logistics assessment,
@@ -82,7 +82,7 @@ export function SupportSection() {
           survival, together with limitations and next steps.
         </p>
       </ContentBlock>
-      <div className="partner-callout">
+      <div className="notice flow" data-theme="dark">
         <p className="eyebrow">An invitation to partner</p>
         <p>
           Prospective funders can request a project-specific scope, budget, timeline, and reporting

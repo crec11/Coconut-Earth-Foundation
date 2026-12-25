@@ -23,7 +23,7 @@ describe('appRoutes', () => {
     renderAt('/');
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /Most charcoal starts as a tree\./ }),
+      screen.getByRole('heading', { level: 1, name: 'Change begins at the roots.' }),
     ).toBeDefined();
     expect(screen.queryByRole('tablist')).toBeNull();
   });

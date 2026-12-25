@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderRoute } from './renderRoute';
@@ -21,8 +19,9 @@ describe('Why it matters page', () => {
       screen.getByRole('list', { name: 'The scale of the problem' }),
     ).getAllByRole('listitem');
     expect(facts).toHaveLength(4);
-    expect(screen.getByText('54M tonnes')).toBeDefined();
-    expect(screen.getByText('2.9M')).toBeDefined();
+    expect([...document.querySelectorAll('.stat-value')].map((value) => value.textContent)).toEqual(
+      ['54M', 'Nearly 60%', 'About 50%', '2.9M'],
+    );
   });
 
   it('explains why production damages forests and where charcoal ends up', () => {
@@ -184,15 +183,6 @@ describe('Content wording', () => {
       expect(screen.queryByText(/barbecue|bbq/i)).toBeNull();
     },
   );
-});
-
-describe('Content layout', () => {
-  it('does not cap the width of body text on the content pages', () => {
-    const css = readFileSync(resolve(__dirname, '../SiteLayout.css'), 'utf8');
-
-    expect(css).not.toMatch(/max-width:\s*52rem/);
-    expect(css).toMatch(/\.section-page-panel \.panel-lead\s*\{\s*max-width:\s*none;/);
-  });
 });
 
 describe('Meet the team page', () => {
