@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, NavLink } from 'react-router';
 import { sectionPath, sections } from '../sectionList';
+import { Brand } from './Brand';
 import { DesktopNavigation } from './DesktopNavigation';
 
 /** Matches the width in SiteLayout.css where the full navigation replaces the menu button. */
-const wideScreenQuery = '(min-width: 64em)';
+const wideScreenQuery = '(min-width: 65.625em)';
 
 function menuLinkClassName({ isActive }: { isActive: boolean }) {
   return isActive ? 'menu-link menu-link-active' : 'menu-link';
@@ -92,16 +93,9 @@ export function SiteHeader() {
   return (
     <>
       <header className="top-bar">
-        <div className="top-bar-inner">
+        <div className="top-bar-inner container">
           <Link className="brand" onClick={() => closeMenu()} to="/">
-            <span className="brand-mark" aria-hidden="true">
-              CE
-            </span>
-            <span className="brand-name">
-              Coconut Earth <br />
-              Foundation
-            </span>{' '}
-            <span className="visually-hidden">home</span>
+            <Brand /> <span className="visually-hidden">home</span>
           </Link>
           <DesktopNavigation />
           <button
@@ -122,7 +116,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Outside the header: its backdrop blur would otherwise trap these fixed layers. */}
+      {/* Outside the header, so its stacking order does not limit these fixed layers. */}
       <div
         aria-hidden="true"
         className={isOpen ? 'menu-backdrop menu-backdrop-open' : 'menu-backdrop'}

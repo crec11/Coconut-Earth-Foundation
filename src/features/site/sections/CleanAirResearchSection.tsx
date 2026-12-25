@@ -7,8 +7,9 @@ import { ProductionModel } from '../clean-air/ProductionModel';
 import { BulletList, SimpleTable } from '../clean-air/SimpleTable';
 import { TemperatureProfile } from '../clean-air/TemperatureProfile';
 import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 import { SourceList } from '../components/SourceList';
 import type { Source } from '../components/SourceList';
 
@@ -293,28 +294,29 @@ const sources: readonly Source[] = [
 
 export function CleanAirResearchSection() {
   return (
-    <div className="clean-air-charts">
-      <SectionIntro
+    <div className="page-stack">
+      <PageIntro
         eyebrow="Evidence and technical process"
         lead="Published studies, some carried out in Thailand, show that sugarcane and other crop residues can be turned into charcoal with real energy value. This page sets out those results, how a plant would turn residue into industrial charcoal, and how it would keep its emissions under control."
         title="How crop waste becomes charcoal."
       />
 
-      <section className="content-block" aria-labelledby="research-comparison-title">
-        <h3 id="research-comparison-title">Sugarcane charcoal compared with coconut shell</h3>
+      <ContentBlock
+        id="research-comparison-title"
+        title="Sugarcane charcoal compared with coconut shell"
+      >
         <SimpleTable
           caption="Indicative charcoal quality"
           columns={['Property', 'Coconut-shell charcoal', 'Sugarcane charcoal']}
           rows={qualityComparison}
         />
-        <p className="table-note">
+        <p className="caption">
           Indicative ranges, not laboratory results. Residue that carries soil makes charcoal with
           much more ash.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-studies-title">
-        <h3 id="research-studies-title">What published research shows</h3>
+      <ContentBlock id="research-studies-title" title="What published research shows">
         <p>
           Charcoal from sugarcane residues reached about 66–84% of the heating value of the
           Foundation&apos;s coconut-shell reference sample.
@@ -325,19 +327,19 @@ export function CleanAirResearchSection() {
           note="Heating value of the finished charcoal, dry basis. Results come from separate studies using different methods, not a side-by-side test."
           title="Reported heating values of charcoal made from crop residues"
         />
-      </section>
+      </ContentBlock>
 
       <Disclosure summary="The four studies">
-        <article className="study">
+        <article className="study flow">
           <h4>Study A: sugarcane slow pyrolysis (2022)</h4>
           <p>
             Published in <em>Chemical Engineering and Processing</em>. Researchers carbonized
             sugarcane bagasse and straw and assessed them as alternative fuels.
           </p>
           <SimpleTable caption="Study A results" columns={['Measure', 'Result']} rows={studyA} />
-          <p className="table-note">Elemental carbon is not the same measure as fixed carbon.</p>
+          <p className="caption">Elemental carbon is not the same measure as fixed carbon.</p>
         </article>
-        <article className="study">
+        <article className="study flow">
           <h4>Study B: crop residues in Thailand (IEA Bioenergy)</h4>
           <p>
             Thai researchers tested several local residues. These heating values are for the char
@@ -350,7 +352,7 @@ export function CleanAirResearchSection() {
             rows={studyB}
           />
         </article>
-        <article className="study">
+        <article className="study flow">
           <h4>Study C: sugarcane harvest residue (2020)</h4>
           <p>
             Published in <em>ACS Omega</em>. These are the raw residues before carbonization, on a
@@ -363,7 +365,7 @@ export function CleanAirResearchSection() {
             rows={studyC}
           />
         </article>
-        <article className="study">
+        <article className="study flow">
           <h4>Study D: bagasse charcoal against Thai standards (2026)</h4>
           <p>
             This study found ash too high for cooking and grilling charcoal under Thai standards,
@@ -373,8 +375,7 @@ export function CleanAirResearchSection() {
         </article>
       </Disclosure>
 
-      <section className="content-block" aria-labelledby="research-process-title">
-        <h3 id="research-process-title">From field to charcoal</h3>
+      <ContentBlock id="research-process-title" title="From field to charcoal">
         <p>
           Unlike open burning, controlled carbonization heats the residue with little oxygen. Most
           of it becomes charcoal, and the gases it gives off are captured and burned to heat the
@@ -382,7 +383,7 @@ export function CleanAirResearchSection() {
           by-product recovery, heat recycling and emissions treatment in one process.
         </p>
         <ProcessFlow />
-      </section>
+      </ContentBlock>
 
       <Disclosure summary="Stages 1 to 3: collect, clean and dry">
         <p>
@@ -446,8 +447,7 @@ export function CleanAirResearchSection() {
         </p>
       </Disclosure>
 
-      <section className="content-block" aria-labelledby="research-energy-title">
-        <h3 id="research-energy-title">Gas recovery and energy recycling</h3>
+      <ContentBlock id="research-energy-title" title="Gas recovery and energy recycling">
         <p>
           The gases and vapours given off during carbonization hold a lot of energy. Capturing them
           is one of the most important features of the Foundation&apos;s plant design.
@@ -464,10 +464,9 @@ export function CleanAirResearchSection() {
           need electricity and start-up energy, and surplus heat could go to crop drying, hot water
           or electricity.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-emissions-title">
-        <h3 id="research-emissions-title">Emissions control</h3>
+      <ContentBlock id="research-emissions-title" title="Emissions control">
         <p>
           The aim is to cut air pollution, not move it from the fields to a factory chimney, so
           emissions control is built into the process.
@@ -489,10 +488,9 @@ export function CleanAirResearchSection() {
           production. The Foundation intends to publish its independently verified emissions
           results.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-finishing-title">
-        <h3 id="research-finishing-title">Cooling and finishing</h3>
+      <ContentBlock id="research-finishing-title" title="Cooling and finishing">
         <p>
           Fresh charcoal is hot enough to catch fire in air, so it is cooled in enclosed chambers,
           with temperature monitoring, carbon monoxide detectors, fire protection and automatic
@@ -501,10 +499,9 @@ export function CleanAirResearchSection() {
         </p>
         <BulletList items={productForms} />
         <p>Fines from production would go into briquettes instead of being thrown away.</p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-performance-title">
-        <h3 id="research-performance-title">Expected charcoal performance</h3>
+      <ContentBlock id="research-performance-title" title="Expected charcoal performance">
         <SimpleTable
           caption="Preliminary targets for sugarcane charcoal"
           columns={['Property', 'Target']}
@@ -520,30 +517,28 @@ export function CleanAirResearchSection() {
           columns={['Use', 'Suitability']}
           rows={applications}
         />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-model-title">
-        <h3 id="research-model-title">What a network of plants could produce</h3>
+      <ContentBlock id="research-model-title" title="What a network of plants could produce">
         <BarChart
           data={charcoalYields}
           max={40}
           note="Slow pyrolysis at 450°C, as a share of dry feed, from Study A. The model below uses 30% as a conservative starting point."
           title="Charcoal yield from sugarcane residues"
         />
-        <p className="model-lead">
+        <p>
           Move the sliders to see how much residue a group of plants could take in, and how much
           charcoal it could make. The starting example is three plants each receiving 100 tonnes a
           day.
         </p>
         <ProductionModel />
-        <p className="table-note">
+        <p className="caption">
           An illustration, not a forecast. It leaves out processing losses, binder and moisture in
           the finished product, and the heat figure is not the same as electricity.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-circular-title">
-        <h3 id="research-circular-title">Using every by-product</h3>
+      <ContentBlock id="research-circular-title" title="Using every by-product">
         <p>
           The Foundation aims to recover as much material and energy as possible, which would set
           its plants apart from ordinary charcoal factories.
@@ -553,10 +548,9 @@ export function CleanAirResearchSection() {
           columns={['By-product', 'Use']}
           rows={circularEconomy}
         />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-pilot-title">
-        <h3 id="research-pilot-title">The proposed pilot study</h3>
+      <ContentBlock id="research-pilot-title" title="The proposed pilot study">
         <p>
           Before building at scale, an accredited laboratory would carbonize real Thai residues side
           by side, with coconut shell as the control.
@@ -566,13 +560,13 @@ export function CleanAirResearchSection() {
           columns={['Sample', 'Material']}
           rows={pilotSamples}
         />
-        <p className="trial-heading">Each residue would be carbonized at seven temperatures:</p>
+        <p>Each residue would be carbonized at seven temperatures:</p>
         <ul aria-label="Trial temperatures" className="chip-list">
           {trialTemperatures.map((temperature) => (
             <li key={temperature}>{temperature}°C</li>
           ))}
         </ul>
-        <p className="table-note">Blends F to H would be mixed after carbonization.</p>
+        <p className="caption">Blends F to H would be mixed after carbonization.</p>
         <SimpleTable
           caption="Laboratory tests"
           columns={['Test', 'What it shows']}
@@ -583,10 +577,9 @@ export function CleanAirResearchSection() {
           without harming soil or future harvests. The emissions comparison would cover:
         </p>
         <BulletList items={emissionsComparison} ordered />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-conclusion-title">
-        <h3 id="research-conclusion-title">Conclusion for the government proposal</h3>
+      <ContentBlock id="research-conclusion-title" title="Conclusion for the government proposal">
         <p>
           Published research shows sugarcane residues can be turned into charcoal worth about
           5,200–6,700 kcal/kg, while recovering much of the process energy. The Foundation proposes
@@ -594,7 +587,7 @@ export function CleanAirResearchSection() {
           alternative to burning, and could bring:
         </p>
         <BulletList items={conclusionBenefits} />
-        <p className="callout-note">
+        <p className="notice">
           This is an agricultural waste and clean-air program that also makes valuable products, not
           simply a charcoal factory.
         </p>
@@ -603,7 +596,7 @@ export function CleanAirResearchSection() {
           the published studies did not test, and confirm Thailand&apos;s industrial emission limits
           for the plants.
         </p>
-      </section>
+      </ContentBlock>
 
       <SourceList sources={sources} />
 

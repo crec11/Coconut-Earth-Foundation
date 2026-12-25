@@ -1,8 +1,10 @@
 import '../clean-air/CleanAir.css';
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
 import { BulletList, SimpleTable } from '../clean-air/SimpleTable';
 import { Disclosure } from '../components/Disclosure';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 
 const problemCards = [
   {
@@ -195,39 +197,36 @@ const researchPriorities = [
 
 export function CleanAirSection() {
   return (
-    <div className="clean-air-charts">
-      <SectionIntro
+    <div className="page-stack">
+      <PageIntro
         eyebrow="A proposed third program"
         lead="After each harvest, Thai farmers burn large quantities of sugarcane leaves, stalks and other crop residues, adding to the country's seasonal PM2.5 pollution. The Foundation proposes to collect these residues and turn them into charcoal in controlled plants, and to offer the program to the Government of Thailand as part of the solution."
         title="Recovering crop waste instead of burning it."
       >
-        <p className="callout-note">
+        <p className="notice">
           This is a preliminary proposal for discussion with the Thai government, subject to
           research, feasibility studies and regulatory approval.
         </p>
-      </SectionIntro>
+      </PageIntro>
 
-      <div className="step-grid step-grid-four">
+      <CardGrid columns={4}>
         {problemCards.map((card) => (
-          <article className="step-card" key={card.title}>
-            <h3>{card.title}</h3>
+          <Card key={card.title} title={card.title}>
             <p>{card.description}</p>
-          </article>
+          </Card>
         ))}
-      </div>
+      </CardGrid>
 
-      <section className="content-block" aria-labelledby="clean-air-goals-title">
-        <h3 id="clean-air-goals-title">What the program aims to do</h3>
+      <ContentBlock id="clean-air-goals-title" title="What the program aims to do">
         <p>
           The program would be the Foundation&apos;s third major initiative, alongside coconut-shell
           recovery and coconut tree planting. Together they would protect existing forests, plant
           new trees, recover crop waste and cut air pollution across Thailand.
         </p>
         <BulletList items={objectives} />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-materials-title">
-        <h3 id="clean-air-materials-title">Residues to study</h3>
+      <ContentBlock id="clean-air-materials-title" title="Residues to study">
         <p>
           Only surplus residue would be collected: material that can be removed without harming soil
           fertility, erosion protection or the next crop.
@@ -237,7 +236,7 @@ export function CleanAirSection() {
           columns={['Residue', 'Where it comes from']}
           rows={materials}
         />
-      </section>
+      </ContentBlock>
 
       <Disclosure summary="Which parts of the sugarcane plant can be used">
         <ul className="term-list">
@@ -253,8 +252,7 @@ export function CleanAirSection() {
         </p>
       </Disclosure>
 
-      <section className="content-block" aria-labelledby="clean-air-collection-title">
-        <h3 id="clean-air-collection-title">Regional collection</h3>
+      <ContentBlock id="clean-air-collection-title" title="Regional collection">
         <p>
           Regional collection centres would give farmers an alternative to burning. The program
           would include:
@@ -264,10 +262,9 @@ export function CleanAirSection() {
           The Foundation will design payments so that selling residue pays farmers better than
           burning it.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-plants-title">
-        <h3 id="clean-air-plants-title">The recycling plants</h3>
+      <ContentBlock id="clean-air-plants-title" title="The recycling plants">
         <p>
           The Foundation intends to support several modern carbonization plants across Thailand,
           engineered to limit their environmental impact, recover energy and control emissions.
@@ -275,10 +272,9 @@ export function CleanAirSection() {
         </p>
         <BulletList items={plantObjectives} />
         <p>Emission reductions will be independently measured before they are claimed.</p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-products-title">
-        <h3 id="clean-air-products-title">What the plants could make</h3>
+      <ContentBlock id="clean-air-products-title" title="What the plants could make">
         <p>
           Recovered residue could become non-wood barbecue briquettes, campfire fuel, industrial
           fuel and agricultural biochar. Suitable products could also go to the Foundation&apos;s
@@ -289,36 +285,31 @@ export function CleanAirSection() {
           columns={['Product', 'Suitability']}
           rows={products}
         />
-        <p className="table-note">
+        <p className="caption">
           Coconut shells remain the preferred material for premium charcoal.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-research-areas-title">
-        <h3 id="clean-air-research-areas-title">Research before building</h3>
+      <ContentBlock id="clean-air-research-areas-title" title="Research before building">
         <p>
           Before large-scale operations, the Foundation would run a research program with Thai
           universities, independent laboratories and environmental engineers, covering:
         </p>
         <BulletList items={researchAreas} />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-phases-title">
-        <h3 id="clean-air-phases-title">How the program would grow</h3>
+      <ContentBlock id="clean-air-phases-title" title="How the program would grow">
         <p>Each phase would begin once the one before it has shown results.</p>
-        <div className="step-grid step-grid-four">
+        <CardGrid columns={2}>
           {phases.map((phase) => (
-            <article className="step-card" key={phase.number}>
-              <p className="step-number">{phase.number}</p>
-              <h3>{phase.title}</h3>
+            <Card headingLevel="h4" key={phase.number} step={phase.number} title={phase.title}>
               <p>{phase.description}</p>
-            </article>
+            </Card>
           ))}
-        </div>
-      </section>
+        </CardGrid>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-regions-title">
-        <h3 id="clean-air-regions-title">Candidate regions</h3>
+      <ContentBlock id="clean-air-regions-title" title="Candidate regions">
         <p>
           Six provinces are candidate regions for research. They are not confirmed plant locations.
           Lop Buri and Nakhon Ratchasima are the likely starting points.
@@ -328,10 +319,9 @@ export function CleanAirSection() {
             <li key={region}>{region}</li>
           ))}
         </ul>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-government-title">
-        <h3 id="clean-air-government-title">Working with the Thai government</h3>
+      <ContentBlock id="clean-air-government-title" title="Working with the Thai government">
         <p>
           The Foundation would welcome the chance to work with the Government of Thailand on
           practical, long-term solutions to crop burning and air pollution, including:
@@ -342,22 +332,19 @@ export function CleanAirSection() {
           columns={['Agency', 'Possible role']}
           rows={partners}
         />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-measures-title">
-        <h3 id="clean-air-measures-title">What would be measured</h3>
+      <ContentBlock id="clean-air-measures-title" title="What would be measured">
         <p>The Foundation would keep open records of:</p>
         <BulletList items={measures} />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-priorities-title">
-        <h3 id="clean-air-priorities-title">Next research priorities</h3>
+      <ContentBlock id="clean-air-priorities-title" title="Next research priorities">
         <p>Six supporting reports would accompany the proposal to the Thai government:</p>
         <BulletList items={researchPriorities} ordered />
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="clean-air-vision-title">
-        <h3 id="clean-air-vision-title">The long-term vision</h3>
+      <ContentBlock id="clean-air-vision-title" title="The long-term vision">
         <p>
           Crop waste should be treated as a valuable renewable resource, not something to burn.
           Working with the Thai government, farmers, scientists and environmental groups, the
@@ -369,7 +356,7 @@ export function CleanAirSection() {
           Stop cutting trees for charcoal. Stop burning valuable agricultural waste. Protect our
           air, our forests and our future.
         </p>
-      </section>
+      </ContentBlock>
 
       <NextPageCard
         description="See the published studies, the production process, emissions controls and a model of what a network of plants could produce."

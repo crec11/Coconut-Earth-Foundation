@@ -1,7 +1,7 @@
-import { Link } from 'react-router';
+import { ButtonLink } from '../../../components/ui/ButtonLink';
 import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 import { SourceList } from '../components/SourceList';
 import type { Source } from '../components/SourceList';
 import { sectionPath } from '../sectionList';
@@ -27,16 +27,16 @@ const sources: readonly Source[] = [
 export function DueDiligenceSection() {
   return (
     <>
-      <SectionIntro
+      <PageIntro
         eyebrow="Safety, evidence, and responsible funding"
         lead="Review the safety information, evidence, and contribution terms before committing funds."
         title="Funding decisions should account for evidence, risks, and open questions."
       >
-        <p className="callout-note">
+        <p className="notice">
           Before committing funds, verify the receiving entity, contribution terms, and any tax
           treatment directly with the Foundation or an appropriate adviser.
         </p>
-      </SectionIntro>
+      </PageIntro>
       <ContentBlock id="health-claims-title" title="Charcoal, indoor air, and health claims">
         <p>
           Coconut-shell charcoal remains charcoal: burning it can produce carbon monoxide and
@@ -60,9 +60,9 @@ export function DueDiligenceSection() {
         </p>
       </ContentBlock>
       <SourceList sources={sources} />
-      <Link className="primary-button" to={sectionPath('support')}>
-        Review funding priorities
-      </Link>
+      <div className="button-group">
+        <ButtonLink to={sectionPath('support')}>Review funding priorities</ButtonLink>
+      </div>
       <NextPageCard
         description="Review the one-pager and full presentation for additional detail on the mission and proposed work."
         pageId="downloads"

@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
+import { Reveal } from '../../../components/ui/Reveal';
+import { SectionHeading } from '../../../components/ui/SectionHeading';
+import { StatGrid } from '../../../components/ui/StatGrid';
+import type { Stat } from '../../../components/ui/StatGrid';
 import { sectionPath } from '../sectionList';
 
-const missionStats = [
+const missionStats: readonly Stat[] = [
   {
     id: 'global-production',
     value: '54M tonnes',
@@ -33,29 +37,23 @@ const missionStats = [
 
 export function MissionStats() {
   return (
-    <section className="mission-stats" aria-labelledby="mission-stats-title">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">Why this matters</p>
-          <h2 id="mission-stats-title">Charcoal is costing the world its forests.</h2>
-        </div>
-        <p className="section-intro">
+    <section className="container section" aria-labelledby="mission-stats-title">
+      <Reveal>
+        <SectionHeading
+          eyebrow="Why this matters"
+          id="mission-stats-title"
+          title="Charcoal is costing the world its forests."
+        >
           Demand for charcoal keeps growing, and much of it is made from trees cut with little
           record of where they came from.
+        </SectionHeading>
+        <StatGrid stats={missionStats} />
+        <p className="section-action">
+          <Link className="text-link" to={sectionPath('why-it-matters')}>
+            Read why it matters
+          </Link>
         </p>
-      </div>
-      <ul className="stat-grid">
-        {missionStats.map((stat) => (
-          <li className="stat-card" key={stat.id}>
-            <p className="stat-value">{stat.value}</p>
-            <p className="stat-description">{stat.description}</p>
-            <p className="stat-source">Source: {stat.source}</p>
-          </li>
-        ))}
-      </ul>
-      <Link className="section-link" to={sectionPath('why-it-matters')}>
-        Read why it matters <span aria-hidden="true">→</span>
-      </Link>
+      </Reveal>
     </section>
   );
 }

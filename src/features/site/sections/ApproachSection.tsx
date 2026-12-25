@@ -1,7 +1,8 @@
 import factoryProductionConcept from '../../../assets/factory-production-concept.jpg';
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
 import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
-import { SectionIntro } from '../components/SectionIntro';
+import { PageIntro } from '../components/PageIntro';
 
 const approachSteps = [
   {
@@ -27,20 +28,18 @@ const approachSteps = [
 export function ApproachSection() {
   return (
     <>
-      <SectionIntro
+      <PageIntro
         eyebrow="How the work comes together"
         lead="The Foundation intends to begin with local collection partnerships and expand only after operating, safety, and financial performance are documented."
         title="The proposed model has three stages, with expansion based on results."
       />
-      <div className="step-grid">
+      <CardGrid columns={3}>
         {approachSteps.map((step) => (
-          <article className="step-card" key={step.number}>
-            <p className="step-number">{step.number}</p>
-            <h3>{step.title}</h3>
+          <Card key={step.number} step={step.number} title={step.title}>
             <p>{step.description}</p>
-          </article>
+          </Card>
         ))}
-      </div>
+      </CardGrid>
       <ContentBlock id="collection-pilot-title" title="Community collection pilot">
         <p>
           The proposed pilot would prioritize fallen or discarded coconuts, respect existing local
@@ -72,7 +71,7 @@ export function ApproachSection() {
             loading="lazy"
             src={factoryProductionConcept}
           />
-          <figcaption>
+          <figcaption className="caption">
             This illustration is a proposed production layout, not a photograph of an operating
             facility.
           </figcaption>

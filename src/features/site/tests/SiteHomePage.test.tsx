@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderRoute } from './renderRoute';
@@ -12,16 +14,34 @@ afterEach(() => {
 });
 
 describe('SiteHomePage', () => {
-  it('leads with the tree-to-coconut-shell hook', () => {
+  it('leads with the roots headline and keeps the tree-to-coconut-shell hook', () => {
     renderRoute('/');
 
     const heroHeading = screen.getByRole('heading', {
       level: 1,
-      name: /Most charcoal starts as a tree\. ?The future is coconut shells\./,
+      name: 'Change begins at the roots.',
     });
-    expect(heroHeading.querySelector('br')).not.toBeNull();
+    expect(heroHeading.querySelector('em')?.textContent).toBe('roots.');
+    expect(
+      screen.getByText(/Most charcoal starts as a tree\. The future is coconut\sshells\./),
+    ).toBeDefined();
     expect(screen.getByText(/testing the results in the open/)).toBeDefined();
     expect(screen.getByText(/Founded by Captain Britt Reynolds/)).toBeDefined();
+  });
+
+  it('uses the supplied artwork, unaltered, for the hero and the roots detail', () => {
+    renderRoute('/');
+
+    const hero = screen.getByRole('img', { name: /meditating between two coconut palms/ });
+    expect(hero.getAttribute('src')).toMatch(/coconut-earth-roots-original.*\.jpeg/);
+    const roots = screen.getByRole('region', { name: 'Everything is connected.' });
+    expect(roots.querySelector('img')?.getAttribute('src')).toMatch(/coconut-earth-roots-detail/);
+    expect(roots.querySelector('img')?.getAttribute('alt')).toBe('');
+
+    const original = readFileSync('src/assets/coconut-earth-roots-original.jpeg');
+    expect(createHash('sha256').update(original).digest('hex')).toBe(
+      'f385ded104419cdb8d0e5ca6bb0c75764d65835e5dcd569dca9be22ddc01676a',
+    );
   });
 
   it('refers to charcoal rather than barbecue charcoal', () => {
@@ -33,7 +53,7 @@ describe('SiteHomePage', () => {
   it('links the hero actions to the approach and support pages', () => {
     renderRoute('/');
 
-    expect(screen.getByRole('link', { name: /See the plan/ }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'Explore our approach' }).getAttribute('href')).toBe(
       '/approach/',
     );
     expect(screen.getByRole('link', { name: 'Ways to support' }).getAttribute('href')).toBe(
@@ -79,12 +99,14 @@ describe('SiteHomePage', () => {
     expect(within(promise).getAllByRole('listitem')).toHaveLength(6);
   });
 
-  it('closes with the mission text and a link to every section page in order', () => {
+  it('ends with the mission text and a link to every section page in order', () => {
     renderRoute('/');
 
     const index = screen.getByRole('region', { name: 'One mission, clearly told.' });
     expect(within(index).getByText(/Explore Coconut Earth Foundation's purpose/)).toBeDefined();
-    expect(screen.getByRole('main').lastElementChild).toBe(index);
+    const support = screen.getByRole('region', { name: 'Help test the idea.' });
+    expect(screen.getByRole('main').lastElementChild).toBe(support);
+    expect(support.previousElementSibling).toBe(index);
 
     const hrefs = within(index)
       .getAllByRole('link')

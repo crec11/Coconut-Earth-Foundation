@@ -1,41 +1,26 @@
-/* Charts and diagrams on the clean air science page. Palette checked for colour-vision
-   separation: charcoal/process green, water/emissions blue, recovered-energy amber. */
-.clean-air-charts {
-  --chart-green: #2a7a50;
-  --chart-green-tint: #eef5f0;
-  --chart-blue: #2f6ccf;
-  --chart-blue-tint: #eef3fb;
-  --chart-amber: #c27420;
-  /* Amber dark enough for small text. */
-  --chart-amber-text: #8f5212;
-  --chart-amber-tint: #fbf3ea;
-  --chart-reference: #9aaba1;
-  --chart-surface: #ffffff;
-}
-
+/* Charts and diagrams on the clean air pages. Colours come from the chart tokens in tokens.css. */
 .flow-figure,
 .temperature-figure,
 .bar-chart,
 .production-model {
-  margin: 1.25rem 0 0;
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--chart-surface);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-alt);
 }
 
 .chart-title,
 .model-balance-title {
   margin: 0 0 1rem;
-  color: var(--forest);
-  font-size: 0.95rem;
-  font-weight: 750;
+  color: var(--text);
+  font-size: var(--font-size-ui);
+  font-weight: 700;
 }
 
-.clean-air-charts .chart-note {
+.chart-note {
   margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-size: var(--font-size-eyebrow);
   line-height: 1.5;
 }
 
@@ -47,7 +32,7 @@
   gap: 0.2rem;
   padding: 0.7rem 0.9rem;
   border: 1.5px solid var(--chart-green);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-card);
   background: var(--chart-green-tint);
   text-align: center;
 }
@@ -64,15 +49,15 @@
 
 .flow-box-title {
   overflow-wrap: break-word;
-  color: var(--forest);
-  font-size: 0.95rem;
-  font-weight: 750;
+  color: var(--text);
+  font-size: var(--font-size-ui);
+  font-weight: 700;
   line-height: 1.3;
 }
 
 .flow-box-detail {
-  color: var(--body);
-  font-size: 0.82rem;
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
   line-height: 1.4;
 }
 
@@ -114,7 +99,7 @@
 .flow-side-gas::before {
   position: absolute;
   left: 50%;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 1rem;
   line-height: 1;
   transform: translateX(-50%);
@@ -155,9 +140,9 @@
   grid-row: 6;
   align-items: flex-start;
   justify-content: center;
-  color: var(--body);
-  font-size: 0.88rem;
-  font-weight: 650;
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 700;
 }
 
 .flow-link {
@@ -251,8 +236,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  color: var(--chart-amber-text);
-  font-size: 0.8rem;
+  color: var(--color-gold-ink);
+  font-size: var(--font-size-eyebrow);
   font-weight: 700;
 }
 
@@ -270,8 +255,8 @@
 .temperature-axis span {
   position: absolute;
   right: 0.5rem;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--font-size-eyebrow);
   font-variant-numeric: tabular-nums;
   transform: translateY(-50%);
 }
@@ -288,27 +273,27 @@
 }
 
 .temperature-band-drying {
-  fill: #eef3fb;
-  background: #dbe6f7;
+  fill: color-mix(in srgb, var(--chart-blue) 10%, var(--color-paper));
+  background: color-mix(in srgb, var(--chart-blue) 24%, var(--color-paper));
 }
 
 .temperature-band-heating {
-  fill: #fbf6ec;
-  background: #f3e2c4;
+  fill: color-mix(in srgb, var(--chart-amber) 10%, var(--color-paper));
+  background: color-mix(in srgb, var(--chart-amber) 30%, var(--color-paper));
 }
 
 .temperature-band-pyrolysis {
-  fill: #fbf0e4;
-  background: #e9c39a;
+  fill: color-mix(in srgb, var(--chart-amber) 24%, var(--color-paper));
+  background: color-mix(in srgb, var(--chart-amber) 65%, var(--color-paper));
 }
 
 .temperature-band-finishing {
-  fill: #eef5f0;
-  background: #bfdccb;
+  fill: color-mix(in srgb, var(--chart-green) 10%, var(--color-paper));
+  background: color-mix(in srgb, var(--chart-green) 34%, var(--color-paper));
 }
 
 .temperature-grid {
-  stroke: var(--line);
+  stroke: var(--border);
   stroke-width: 1;
 }
 
@@ -322,9 +307,9 @@
 .temperature-peak {
   position: absolute;
   right: 0.25rem;
-  color: var(--forest);
-  font-size: 0.8rem;
-  font-weight: 750;
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 700;
   transform: translateY(-140%);
 }
 
@@ -335,9 +320,9 @@
 }
 
 .temperature-stages span {
-  color: var(--body);
-  font-size: 0.8rem;
-  font-weight: 650;
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 700;
   text-align: center;
 }
 
@@ -346,9 +331,9 @@
   gap: 0.6rem;
   margin: 1.25rem 0 0;
   padding: 1rem 0 0;
-  border-top: 1px solid var(--line);
-  color: var(--body);
-  font-size: 0.88rem;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
   line-height: 1.55;
   list-style: none;
 }
@@ -359,7 +344,7 @@
 }
 
 .stage-legend strong {
-  color: var(--forest);
+  color: var(--text);
 }
 
 .stage-swatch {
@@ -384,12 +369,12 @@
   grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 11.5rem;
   gap: 0.75rem;
   align-items: center;
-  font-size: 0.86rem;
+  font-size: var(--font-size-eyebrow);
 }
 
 .bar-label {
-  color: var(--forest);
-  font-weight: 650;
+  color: var(--text);
+  font-weight: 700;
 }
 
 .bar-track {
@@ -409,7 +394,7 @@
 }
 
 .bar-value {
-  color: var(--body);
+  color: var(--text);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -431,21 +416,20 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.35rem;
-  color: var(--body);
-  font-size: 0.86rem;
+  color: var(--text);
+  font-size: var(--font-size-eyebrow);
 }
 
 .model-control-label output {
-  color: var(--forest);
-  font-weight: 750;
+  color: var(--text);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .model-control input[type='range'] {
   width: 100%;
-  height: 1.5rem;
+  height: 2.75rem;
   margin: 0;
   background: transparent;
   cursor: pointer;
@@ -455,13 +439,13 @@
 .model-control input[type='range']::-webkit-slider-runnable-track {
   height: 0.375rem;
   border-radius: 99rem;
-  background: var(--line);
+  background: var(--color-control-border);
 }
 
 .model-control input[type='range']::-moz-range-track {
   height: 0.375rem;
   border-radius: 99rem;
-  background: var(--line);
+  background: var(--color-control-border);
 }
 
 .model-control input[type='range']::-moz-range-progress {
@@ -474,34 +458,29 @@
   width: 1.125rem;
   height: 1.125rem;
   margin-top: -0.375rem;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-paper);
   border-radius: 50%;
-  background: var(--forest);
-  box-shadow: 0 0 0 1px var(--forest);
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
   appearance: none;
 }
 
 .model-control input[type='range']::-moz-range-thumb {
   width: 1.125rem;
   height: 1.125rem;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-paper);
   border-radius: 50%;
-  background: var(--forest);
-  box-shadow: 0 0 0 1px var(--forest);
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
 }
 
 .model-control input[type='range']:focus-visible {
-  outline: 2px solid var(--forest);
+  outline: 3px solid var(--focus-color);
   outline-offset: 4px;
 }
 
 .model-reset {
   justify-self: start;
-}
-
-.model-reset:disabled {
-  cursor: default;
-  opacity: 0.5;
 }
 
 .model-stats {
@@ -513,13 +492,13 @@
 
 .model-stat {
   padding: 0.9rem 1rem;
-  border-radius: 0.4rem;
-  background: var(--sage);
+  border-radius: var(--radius-card);
+  background: var(--color-sage);
 }
 
 .model-stat dt {
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-size: var(--font-size-eyebrow);
 }
 
 .model-stat dd {
@@ -528,16 +507,16 @@
 
 .model-stat-value {
   display: block;
-  color: var(--forest);
+  color: var(--text);
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 
 .model-stat-unit {
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-size: var(--font-size-eyebrow);
 }
 
 .model-balance {
@@ -576,7 +555,7 @@
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
+  font-size: var(--font-size-eyebrow);
 }
 
 .chart-legend li {
@@ -593,12 +572,12 @@
 }
 
 .legend-label {
-  color: var(--body);
+  color: var(--text);
 }
 
 .legend-value {
   margin-left: auto;
-  color: var(--forest);
+  color: var(--text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -616,11 +595,11 @@
 .chip-list li {
   min-width: 5.5rem;
   padding: 0.6rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--chart-amber-tint);
-  color: var(--forest);
-  font-weight: 750;
+  color: var(--text);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -653,7 +632,7 @@
   .process-flow .flow-side {
     margin-top: var(--flow-gap);
     padding-top: var(--flow-gap);
-    border-top: 1px dashed var(--line);
+    border-top: 1px dashed var(--border);
   }
 
   .flow-side-heat,
@@ -683,11 +662,11 @@
   }
 
   .flow-box-title {
-    font-size: 0.82rem;
+    font-size: var(--font-size-eyebrow);
   }
 
   .flow-box-detail {
-    font-size: 0.75rem;
+    font-size: var(--font-size-eyebrow);
   }
 
   .temperature-chart {
@@ -702,7 +681,7 @@
   .loop-link {
     flex-direction: column;
     gap: 0;
-    font-size: 0.72rem;
+    font-size: var(--font-size-eyebrow);
   }
 
   .bar-row {
@@ -720,67 +699,14 @@
   }
 }
 
-.disclosure-content figure + p,
-.disclosure-content p + figure {
-  margin-top: 1rem;
-}
-
-.content-block > .trial-heading,
-.content-block > .model-lead,
-.content-block > .table-scroll + p,
-.content-block > .plain-list + p,
-.content-block > .plain-list + .table-scroll,
-.content-block > figure + p,
-.content-block > figure + .table-scroll,
-.content-block > .table-scroll + .table-scroll,
-.content-block > .table-scroll + figure {
-  margin-top: 1.25rem;
-}
-
-.content-block > .table-scroll + .table-note {
-  margin-top: 0.75rem;
-}
-
-/* Term and explanation lists, such as the parts of the sugarcane plant */
-.term-list {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.term-list strong {
-  color: var(--forest);
-}
-
 /* Published studies inside the studies disclosure */
 .study + .study {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
 }
 
-.study h4 {
-  margin: 0 0 0.4rem;
-  color: var(--forest);
-  font-size: 0.98rem;
-}
-
-.disclosure-content .term-list + p,
-.disclosure-content .study .table-scroll + p,
-.disclosure-content .table-scroll + .table-scroll {
-  margin-top: 0.75rem;
-}
-
-.content-block > p.vision-quote {
-  margin-top: 1.25rem;
-  padding: 1.1rem 1.25rem;
-  border-left: 4px solid var(--pink);
-  border-radius: 0.3rem;
-  background: var(--sage);
-  color: var(--forest);
-  font-size: 1.05rem;
-  font-weight: 750;
-  line-height: 1.5;
+.vision-quote {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h3);
+  line-height: 1.3;
 }

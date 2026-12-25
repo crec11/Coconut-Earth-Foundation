@@ -1,3 +1,8 @@
+import { Link } from 'react-router';
+import { Reveal } from '../../../components/ui/Reveal';
+import { SectionHeading } from '../../../components/ui/SectionHeading';
+import { sectionPath } from '../sectionList';
+
 interface ModelStep {
   id: string;
   title: string;
@@ -56,34 +61,48 @@ const modelRows: ModelRow[] = [
 
 export function ModelComparison() {
   return (
-    <section className="model-comparison" aria-labelledby="model-comparison-title">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">The idea</p>
-          <h2 id="model-comparison-title">From felled trees to recovered shells.</h2>
-        </div>
-        <p className="section-intro">
+    <section className="container section" aria-labelledby="model-comparison-title">
+      <Reveal>
+        <SectionHeading
+          eyebrow="The idea"
+          id="model-comparison-title"
+          title="From felled trees to recovered shells."
+        >
           The aim is to keep trees standing by making charcoal from a waste stream instead.
-        </p>
-      </div>
-      <div className="model-rows">
-        {modelRows.map((row) => (
-          <article className={`model-row model-row-${row.id}`} key={row.id}>
-            <header className="model-row-header">
-              <h3>{row.label}</h3>
-              <span className="model-status">{row.status}</span>
-            </header>
-            <ol className="model-steps">
-              {row.steps.map((step) => (
-                <li className="model-step" key={step.id}>
-                  <p className="model-step-title">{step.title}</p>
-                  <p className="model-step-detail">{step.detail}</p>
-                </li>
-              ))}
-            </ol>
-          </article>
-        ))}
-      </div>
+        </SectionHeading>
+        <div className="comparison">
+          {modelRows.map((row) => (
+            <article
+              className={
+                row.id === 'proposed' ? 'comparison-column card-sage' : 'comparison-column'
+              }
+              key={row.id}
+            >
+              <header className="comparison-header">
+                <h3>{row.label}</h3>
+                <span className="status">{row.status}</span>
+              </header>
+              <ol className="comparison-steps">
+                {row.steps.map((step) => (
+                  <li key={step.id}>
+                    <p className="comparison-step-title">{step.title}</p>
+                    <p className="muted">{step.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+        <div className="section-action flow">
+          <p className="caption">
+            The proposed model is a design, not yet an operating process. The eco-factory in
+            Thailand is being built and is not yet producing charcoal.
+          </p>
+          <Link className="text-link" to={sectionPath('approach')}>
+            Read how the model would work
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }

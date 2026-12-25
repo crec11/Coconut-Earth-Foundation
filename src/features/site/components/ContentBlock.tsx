@@ -7,12 +7,12 @@ interface ContentBlockProps {
   title: string;
 }
 
-/** A titled section of page content, separated from the one above by a rule. */
+/** A titled section of page content: heading beside the text, stacked on small screens. */
 export function ContentBlock({ children, id, title }: ContentBlockProps) {
   return (
     <section aria-labelledby={id} className="content-block">
       <h3 id={id}>{title}</h3>
-      {children}
+      <div className="content-block-body flow">{children}</div>
     </section>
   );
 }

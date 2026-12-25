@@ -1,30 +1,38 @@
-import { PanelIntro } from '../components/PanelIntro';
+import { Card, CardGrid } from '../../../components/ui/CardGrid';
+import { StatGrid } from '../../../components/ui/StatGrid';
+import type { Stat } from '../../../components/ui/StatGrid';
+import { PageIntro } from '../components/PageIntro';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SourceList } from '../components/SourceList';
 import type { Source } from '../components/SourceList';
 
-const scaleFacts = [
+const scaleFacts: readonly Stat[] = [
   {
     id: 'production',
     value: '54M tonnes',
     description: 'of wood charcoal produced worldwide in 2019, up from 36 million tonnes in 1995.',
+    source: 'FAO',
   },
   {
     id: 'africa',
     value: '~60%',
     description: 'of the world’s charcoal is produced in Africa, where urban demand keeps rising.',
+    source: 'FAO',
   },
   {
     id: 'wood-burned',
     value: '~50%',
     description:
       'of all wood used worldwide is burned for cooking and heating; 17% of that is first turned into charcoal.',
+    source: 'WWF Germany, 2018',
   },
   {
     id: 'deaths',
     value: '2.9M',
     description:
       'deaths in 2021 linked to household air pollution from cooking with polluting fuels.',
+    source: 'World Health Organization',
   },
 ];
 
@@ -83,41 +91,28 @@ const sources: readonly Source[] = [
 export function WhyItMattersSection() {
   return (
     <>
-      <PanelIntro
-        eyebrow="Why it matters"
+      <PageIntro
         title="Charcoal demand is growing, and forests are paying for it."
-      >
-        Charcoal remains an everyday fuel for billions of people and a popular import in wealthier
-        countries. Much of it is made from trees felled with little record of where they grew.
-      </PanelIntro>
+        lead="Charcoal remains an everyday fuel for billions of people and a popular import in wealthier countries. Much of it is made from trees felled with little record of where they grew."
+      />
 
-      <ul className="fact-grid" aria-label="The scale of the problem">
-        {scaleFacts.map((fact) => (
-          <li className="fact-card" key={fact.id}>
-            <p className="fact-value">{fact.value}</p>
-            <p>{fact.description}</p>
-          </li>
-        ))}
-      </ul>
+      <StatGrid label="The scale of the problem" stats={scaleFacts} />
 
-      <section className="content-block" aria-labelledby="forest-pressures-title">
-        <h3 id="forest-pressures-title">Why charcoal production damages forests</h3>
+      <ContentBlock id="forest-pressures-title" title="Why charcoal production damages forests">
         <p>
           Researchers tracing the global charcoal supply chain found that forest loss persists
           because of how charcoal is made, not just how much is used.
         </p>
-        <ul className="point-grid">
+        <CardGrid as="ul" columns={2}>
           {forestPressures.map((pressure) => (
-            <li className="point-card" key={pressure.id}>
-              <p className="point-title">{pressure.title}</p>
+            <Card as="li" headingLevel="h4" key={pressure.id} title={pressure.title}>
               <p>{pressure.text}</p>
-            </li>
+            </Card>
           ))}
-        </ul>
-      </section>
+        </CardGrid>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="where-it-goes-title">
-        <h3 id="where-it-goes-title">Where the charcoal ends up</h3>
+      <ContentBlock id="where-it-goes-title" title="Where the charcoal ends up">
         <p>
           A 2018 WWF Germany investigation found that over 70% of the charcoal sold in Germany is
           imported, mainly from Poland, Ukraine, Nigeria and Paraguay. Much of the charcoal arriving
@@ -131,16 +126,15 @@ export function WhyItMattersSection() {
           forest were being cleared every day to supply Europe, with about 22,000 bags a day
           entering Germany in early 2017.
         </p>
-        <p className="callout-note">
+        <p className="notice">
           <strong>The rules are changing.</strong> The EU Deforestation Regulation applies from 30
           December 2026 for large and medium companies, and from 30 June 2027 for smaller ones. Wood
           charcoal is among the covered products, so importers will need to show it is not linked to
           deforestation.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="health-title">
-        <h3 id="health-title">Smoke harms health</h3>
+      <ContentBlock id="health-title" title="Smoke harms health">
         <p>
           The World Health Organization estimates that household air pollution caused about 2.9
           million deaths in 2021, including more than 309,000 children under five. Around 2.1
@@ -157,17 +151,16 @@ export function WhyItMattersSection() {
           households did not know smoke causes illness, wood was cheap or free, and cleaner options
           were unaffordable or not made locally. Any community program needs to address all three.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="coconut-title">
-        <h3 id="coconut-title">A waste stream in plain sight</h3>
+      <ContentBlock id="coconut-title" title="A waste stream in plain sight">
         <p>
           Around 60 million tonnes of coconuts are grown worldwide each year. Their hard shells are
           dense and carbonize well, yet they are often treated as waste. Turning them into charcoal
           could meet some of the demand that currently falls on living trees. The next section sets
           out how we plan to do it.
         </p>
-      </section>
+      </ContentBlock>
 
       <SourceList sources={sources} />
 

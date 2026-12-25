@@ -1,4 +1,5 @@
-import { PanelIntro } from '../components/PanelIntro';
+import { PageIntro } from '../components/PageIntro';
+import { ContentBlock } from '../components/ContentBlock';
 import { NextPageCard } from '../components/NextPageCard';
 import { SourceList } from '../components/SourceList';
 import { TableScroll } from '../components/TableScroll';
@@ -106,14 +107,12 @@ const sources: readonly Source[] = [
 export function EvidenceSection() {
   return (
     <>
-      <PanelIntro eyebrow="The evidence" title="What the research shows so far.">
-        The Foundation intends to rely on measured results rather than marketing claims. This page
-        sets out what independent tests and published studies show, and how we plan to test our own
-        fuel.
-      </PanelIntro>
+      <PageIntro
+        title="What the research shows so far."
+        lead="The Foundation intends to rely on measured results rather than marketing claims. This page sets out what independent tests and published studies show, and how we plan to test our own fuel."
+      />
 
-      <section className="content-block" aria-labelledby="lab-results-title">
-        <h3 id="lab-results-title">An independent laboratory test</h3>
+      <ContentBlock id="lab-results-title" title="An independent laboratory test">
         <p>
           In 2018, SGS tested a sample of coconut-shell charcoal using ASTM methods. The results
           show a dense, high-carbon fuel with very little ash or sulfur.
@@ -137,14 +136,13 @@ export function EvidenceSection() {
             </tbody>
           </table>
         </TableScroll>
-        <p className="table-note">
+        <p className="caption">
           The sample was supplied by a charcoal-machinery manufacturer, and SGS notes that results
           apply only to the sample tested. It is not a test of the Foundation&apos;s own fuel.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="comparison-title">
-        <h3 id="comparison-title">How coconut compares with wood charcoal</h3>
+      <ContentBlock id="comparison-title" title="How coconut compares with wood charcoal">
         <p>
           FAO data show that well-made coconut-shell charcoal is comparable to good hardwood
           charcoal, which is why like-for-like testing matters.
@@ -174,19 +172,17 @@ export function EvidenceSection() {
             </tbody>
           </table>
         </TableScroll>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="research-title">
-        <h3 id="research-title">What published research suggests</h3>
+      <ContentBlock id="research-title" title="What published research suggests">
         <ul className="plain-list">
           {researchFindings.map((finding) => (
             <li key={finding.id}>{finding.text}</li>
           ))}
         </ul>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="smoke-title">
-        <h3 id="smoke-title">Where the smoke goes</h3>
+      <ContentBlock id="smoke-title" title="Where the smoke goes">
         <p>
           Charcoal burns with little smoke because most of the smoke is released when it is made.
           Traditional earth kilns vent those gases straight into the air. Retort kilns capture the
@@ -200,10 +196,9 @@ export function EvidenceSection() {
           heat sources these include 320 mg/Nm³ of particulate matter, 60 ppm of sulfur dioxide and
           200 ppm of nitrogen oxides.
         </p>
-      </section>
+      </ContentBlock>
 
-      <section className="content-block" aria-labelledby="testing-title">
-        <h3 id="testing-title">Planned independent testing</h3>
+      <ContentBlock id="testing-title" title="Planned independent testing">
         <p>
           The Foundation intends to compare its coconut-shell charcoal with commercial hardwood lump
           charcoal and briquettes, using the same equipment, airflow and cooking loads for every
@@ -228,7 +223,7 @@ export function EvidenceSection() {
             </tbody>
           </table>
         </TableScroll>
-      </section>
+      </ContentBlock>
 
       <SourceList sources={sources} />
 

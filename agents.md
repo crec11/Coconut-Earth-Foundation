@@ -55,11 +55,16 @@ Use a feature-oriented structure for the React application. Keep shared applicat
 
 ## Website Design Guidelines
 
+The site uses the Roots design system. Where the general guidance below differs, Roots wins. Read
+`docs/design/roots.md` before changing how anything looks: values live in `src/styles/tokens.css`,
+shared styles in `src/styles/components.css`, and shared components in `src/components/ui/`. Do not
+write colours, fonts or one-off button and card styles in page-level code; a test checks this.
+
 ### Design Philosophy
 
 Build polished, modern, production-quality interfaces. Prioritize clarity, consistency, usability, and visual hierarchy over decoration.
 
-The interface should feel like a carefully designed commercial SaaS product, not a generic AI-generated dashboard.
+The interface should feel grounded, thoughtful and trustworthy: an editorial site for a foundation, not a corporate product or a generic dashboard.
 
 ### Visual Design
 
